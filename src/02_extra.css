@@ -122,3 +122,11 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
 .solbox m,.tfs m,.tfw m,.verd m,.qt m,.opt m,.kv m{white-space:normal}
 @media (max-width:600px){ m{white-space:normal} }
 .sq2.static .c{display:grid;place-items:center;cursor:default}
+#tSvg text{font-family:var(--f-body,inherit);unicode-bidi:plaintext}
+#tSvg .tedge{stroke:var(--muted);stroke-width:1.6}
+#tSvg .tedge.hit{stroke:var(--accent);stroke-width:2.4}
+#tSvg .tnode{fill:var(--ink)}
+#tSvg text.tp{font-family:var(--f-math);font-size:13px;fill:var(--muted)}
+#tSvg text.tn{font-size:14px;fill:var(--ink)}
+#tSvg text.tn.hit,#tSvg text.tprod.hit{fill:var(--accent);font-weight:700}
+#tSvg text.tprod{font-family:var(--f-math);font-size:14px;fill:var(--muted)}

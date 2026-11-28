@@ -1,0 +1,293 @@
+
+<!-- ================= UNIT 6 · week 6 ================= -->
+<template id="unit-6">
+<p class="intro muted">טבלת ההתפלגות היא כל המידע על משתנה, אבל לפעמים צריך מספר אחד שמסכם אותה: מדד המחירים לצרכן, התשואה הצפויה של מניה. התוחלת אומרת איפה ״המרכז״, והשונות כמה המשתנה מתפזר סביבו. הנושא הזה מופיע בכל שאלה בבחינה, ולכן היחידה ארוכה, עם הרבה תרגול.</p>
+
+<section class="step" data-t="תוחלת: ממוצע משוקלל">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>איך משווים את התפלגות הציונים השנה להתפלגות בשנה שעברה? צריך מספר אחד לכל שנה. ממוצע רגיל נותן לכל ציון אותו משקל. תוחלת נותנת לכל ערך משקל לפי <b>ההסתברות</b> שלו.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · שבוע 6</span>
+    <p class="mb">𝔼(X) = Σ_{k ∈ Supp(X)} k · p(k) = μ</p>
+    <p>מסומנת גם <m>μ</m> (מיו). בדף הנוסחאות: <m>E[X] = Σ k·Pr(X=k)</m>. זה אותו דבר.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: הקובייה</span>
+    <p>קובייה הוגנת: <m>𝔼(X) = 1·⅙ + 2·⅙ + ⋯ + 6·⅙ = 21/6 = 3.5</m>. התוחלת לא חייבת להיות ערך אפשרי.</p>
+    <p>מחליפים את הפאה 1 בפאה 6: <m>𝔼(X) = (2+3+4+5+6+6)/6 = 26/6 ≈ 4.33</m>. זה לא ממוצע ערכי התומך <m>(2+…+6)/5 = 4</m>, כי ל־6 יש עכשיו משקל כפול.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>ממוצע של ערכי התומך בלי משקלים נכון <b>רק</b> כשכל ההסתברויות שוות. אם אחת שונה, חייבים לשקלל.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>p(0) = 0.5</m>, <m>p(1) = 0.3</m>, <m>p(2) = 0.2</m>. מה <m>𝔼(X)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>0.7</m></button>
+      <button data-fb="זה ממוצע הערכים בלי משקלים, (0+1+2)/3."><m>1</m></button>
+      <button data-fb="זה סכום ההסתברויות של 1 ו־2. צריך להכפיל כל ערך בהסתברות שלו."><m>0.5</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>0·0.5 + 1·0.3 + 2·0.2 = 0.7</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="משחק הקלפים: מה התוחלת אומרת">
+  <div class="box ex"><span class="lab">מהשיעור</span>
+    <p>שולפים קלף. תמונה: מרוויחים 10 ₪. אחרת: מפסידים 2 ₪. מיחידה 5: <m>p(10) = 3/13</m>, <m>p(−2) = 10/13</m>.</p>
+    <p class="mb">𝔼(X) = 10·3/13 + (−2)·10/13 = 30/13 − 20/13 = 10/13 ≈ 0.77</p>
+    <p>התוחלת חיובית: בטווח הארוך המשחק משתלם, בערך 0.77 ₪ למשחק, אף שברוב המשחקים מפסידים.</p>
+  </div>
+  <div class="box def"><span class="lab">תוחלת כממוצע של הרבה חזרות · מהשיעור</span>
+    <p>בשבוע 2: הסתברות היא בערך השכיחות היחסית בהרבה חזרות. לתוחלת משמעות דומה: חוזרים על הניסוי <m>n</m> פעמים, וכש־<m>n</m> גדול, הממוצע <m>x̄ₙ</m> של התוצאות מתקרב ל־<m>𝔼(X)</m>.</p>
+  </div>
+  <p class="small">ב<a href="#labs" data-golab="lln">חוק המספרים הגדולים</a> רואים את הממוצע מתקרב לתוחלת.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״ממוצע״ מחושב על <b>תצפיות</b> (<m>x̄ = (x₁+…+xₙ)/n</m>, משקל <m>1/n</m> לכל תצפית). ״תוחלת״ מחושבת על <b>משתנה מקרי</b>, ומשקל כל ערך הוא ההסתברות שלו.</p>
+  </div>
+  <div class="try">
+    <p class="tq">משלמים 4 ₪, מטילים קובייה ומקבלים בשקלים את התוצאה. מה תוחלת הרווח?</p>
+    <div class="tops">
+      <button data-ok><m>−0.5</m></button>
+      <button data-fb="זו תוחלת התוצאה. מהרווח צריך להחסיר את 4 ₪ ששילמת."><m>3.5</m></button>
+      <button data-fb="ההפרש בין 3.5 ל־4 הוא חצי, בסימן שלילי."><m>0.5</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>3.5 − 4 = −0.5</m> לכל משחק. המשחק לא הוגן.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="נקודת שיווי המשקל">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>אם כל עמודה בגרף היא משקולת, התוחלת היא הנקודה שבה צריך לשים את האצבע כדי שהגרף יתאזן. ערך עם הרבה הסתברות ״מושך״ אותה אליו.</p>
+  </div>
+  <div class="pmfmini" data-d="0:0.1,5:0.4,10:0.1,15:0.2,20:0.2" data-mean="1"></div>
+  <div class="box ex"><span class="lab">כובע התלושים מיחידה 5</span>
+    <p>בטבלת חישוב: עמודה של <m>k·p(k)</m>, וסוכמים.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th class="n">k</th><th class="n">p(k)</th><th class="n">k·p(k)</th></tr></thead>
+      <tbody><tr><td class="n">0</td><td class="n">0.1</td><td class="n">0</td></tr><tr><td class="n">5</td><td class="n">0.4</td><td class="n">2</td></tr><tr><td class="n">10</td><td class="n">0.1</td><td class="n">1</td></tr><tr><td class="n">15</td><td class="n">0.2</td><td class="n">3</td></tr><tr><td class="n">20</td><td class="n">0.2</td><td class="n">4</td></tr>
+      <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">𝔼(W) = 10</td></tr></tbody>
+    </table></div>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הערך הכי סביר (כאן 5, בהסתברות 0.4) הוא לא התוחלת. התוחלת שוקלת את <b>כל</b> הערכים.</p>
+  </div>
+  <div class="try">
+    <p class="tq">משלמים 10 ₪ כדי למשוך מהכובע, ומקבלים W. מה תוחלת הרווח?</p>
+    <div class="tops">
+      <button data-ok><m>0</m>: משחק הוגן</button>
+      <button data-fb="זו תוחלת הזכייה, לפני שמחסירים את מחיר הכניסה.">10</button>
+      <button data-fb="5 הוא הערך הכי סביר של W, לא התוחלת. ובכל מקרה צריך להחסיר את 10.">−5</button>
+    </div>
+    <div class="twhy" hidden><span><m>𝔼(W − 10) = 10 − 10 = 0</m>. משחק שתוחלת הרווח שלו 0 נקרא הוגן.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תכונות התוחלת: לינאריות וחיבוריות">
+  <div class="box def"><span class="lab">שלוש תכונות · שבוע 6</span>
+    <ol class="steps">
+      <li><span><b>תוחלת של קבוע:</b> <m>𝔼(a) = a</m>.</span></li>
+      <li><span><b>לינאריות:</b> <m>𝔼(bX + a) = b·𝔼(X) + a</m>. הוכחה: <m>Σ(bk + a)p(k) = b·Σk·p(k) + a·Σp(k) = b𝔼(X) + a</m>.</span></li>
+      <li><span><b>חיבוריות:</b> <m>𝔼(X + Y) = 𝔼(X) + 𝔼(Y)</m> לכל שני משתנים, גם תלויים.</span></li>
+    </ol>
+    <p class="small">בדף הנוסחאות הלינאריות כתובה <m>E[aX + b] = aE[X] + b</m>: האותיות מתחלפות, הכלל זהה. a ו־b הם פשוט ״המכפיל״ ו״המוסף״.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: סכום שלוש קוביות</span>
+    <p>X = סכום שלוש הטלות. <m>X = X₁ + X₂ + X₃</m>, ולכל אחת <m>𝔼(Xᵢ) = 3.5</m>. לכן <m>𝔼(X) = 3·3.5 = 10.5</m>. לסכום יש 16 ערכים אפשריים והתפלגות לא פשוטה, ולא היינו צריכים אותה.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>חיבוריות עובדת <b>תמיד</b>, בלי שום דרישה לאי־תלות. דרישת אי־התלות מגיעה רק בשונות (בהמשך).</p>
+  </div>
+  <div class="fill" data-ans="5">
+    <p class="tq">ב־5 משפחות עם שני ילדים, מה תוחלת סך מספר הבנות? (מיחידה 5: לכל משפחה <m>p(0)=¼, p(1)=½, p(2)=¼</m>)</p>
+    <div class="twhy" hidden><span>לכל משפחה <m>𝔼 = 0·¼ + 1·½ + 2·¼ = 1</m>. בחיבוריות, לחמש משפחות: <m>5·1 = 5</m>. לא צריך את ההתפלגות של הסכום.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תוחלת של פונקציה: 𝔼(g(X))">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>אם X הוא רווח, אז <m>X²</m> הוא משתנה מקרי חדש: מקבל 100 כש־<m>X = 10</m>, ו־4 כש־<m>X = −2</m>. <b>באותן הסתברויות</b>. לא צריך לבנות לו טבלה חדשה.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · שבוע 6</span>
+    <p class="mb">𝔼(g(X)) = Σ_k g(k) · p(k)</p>
+    <p>אותן הסתברויות <m>p(k)</m>, רק הערכים מוחלפים ב־<m>g(k)</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: משחק הקלפים</span>
+    <p><m>𝔼(X²) = 100·3/13 + 4·10/13 = 340/13 ≈ 26.2</m>, ואילו <m>[𝔼(X)]² = (10/13)² ≈ 0.59</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">הטעות הכי נפוצה ביחידה</span>
+    <p>בדרך כלל <m>𝔼(g(X)) ≠ g(𝔼(X))</m>, ובפרט <m>𝔼(X²) ≠ [𝔼(X)]²</m>. ההפרש ביניהם הוא בדיוק השונות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מהשיעור: <m>p(0) = 0.6</m>, <m>p(−1) = 0.1</m>, <m>p(1) = 0.3</m>. מה <m>𝔼(X²)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>0.4</m></button>
+      <button data-fb="זה [𝔼(X)]² = 0.2². צריך לסכום k²·p(k)."><m>0.04</m></button>
+      <button data-fb="(−1)² = 1, לא −1. ריבוע תמיד אי־שלילי."><m>0.2</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>Y = X²</m> שווה 0 בהסתברות 0.6 ו־1 בהסתברות <m>0.1 + 0.3 = 0.4</m>. לכן <m>𝔼(X²) = 0.4</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="למה צריך שונות">
+  <div class="box ex"><span class="lab">שאלה לדיון מהשיעור</span>
+    <p>אפשרות א׳: לקבל 1,000 ₪. אפשרות ב׳: להטיל מטבע, ולקבל 2,000 ₪ אם יוצא עץ (ואחרת כלום). לשתיהן תוחלת 1,000 ₪, ועדיין רוב האנשים לא אדישים ביניהן.</p>
+  </div>
+  <div class="figs2">
+    <div><div class="pmfmini" data-d="1000:1" data-mean="1" data-lo="-200" data-hi="2200"></div><p class="figcap">אפשרות א׳</p></div>
+    <div><div class="pmfmini" data-d="0:0.5,2000:0.5" data-mean="1" data-lo="-200" data-hi="2200"></div><p class="figcap">אפשרות ב׳</p></div>
+  </div>
+  <div class="box def"><span class="lab">המסקנה</span>
+    <p>לא רק התוחלת חשובה, אלא גם <b>הפיזור</b>: המרחק של הערכים האפשריים מהתוחלת. באפשרות א׳ המרחק תמיד 0, ובאפשרות ב׳ תמיד 1,000.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>ממוצע המרחקים <m>𝔼(X − μ)</m> תמיד 0: המרחקים החיוביים והשליליים מבטלים זה את זה. לכן מעלים בריבוע.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מה <m>𝔼(X − μ)</m> לכל משתנה מקרי?</p>
+    <div class="tops">
+      <button data-ok><m>0</m></button>
+      <button data-fb="זה מתבטל: 𝔼(X) − μ = μ − μ.">השונות</button>
+      <button data-fb="לינאריות נותנת תשובה מדויקת.">תלוי במשתנה</button>
+    </div>
+    <div class="twhy" hidden><span>לינאריות: <m>𝔼(X − μ) = 𝔼(X) − μ = 0</m>. בגלל זה מודדים פיזור עם ריבוע המרחק.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="שונות וסטיית תקן">
+  <div class="box def"><span class="lab">הגדרה · שבוע 6</span>
+    <p class="mb">V(X) = 𝔼[(X − μ)²] &nbsp;&nbsp;&nbsp; σ(X) = √V(X)</p>
+    <p>השונות היא תוחלת <b>ריבוע הסטייה</b> מהתוחלת. סטיית התקן מחזירה ליחידות המקוריות (שקלים, מעלות). השונות מסומנת גם <m>σ²(X)</m> ו־<m>var(X)</m>, ובדף הנוסחאות <m>Var(X)</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור · לפי ההגדרה</span>
+    <p>אותה טבלה: <m>p(0) = 0.6</m>, <m>p(−1) = 0.1</m>, <m>p(1) = 0.3</m>.</p>
+    <ol class="steps">
+      <li><span>תוחלת: <m>0·0.6 + (−1)·0.1 + 1·0.3 = 0.2</m>.</span></li>
+      <li><span>המרחקים מהתוחלת: <m>−0.2, −1.2, 0.8</m>. הריבועים: <m>0.04, 1.44, 0.64</m>.</span></li>
+      <li><span>שונות: <m>0.04·0.6 + 1.44·0.1 + 0.64·0.3 = 0.36</m>. סטיית תקן: <m>√0.36 = 0.6</m>.</span></li>
+    </ol>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>יחידות: אם X בשקלים, השונות ב״שקלים בריבוע״ וסטיית התקן בשקלים. בשאלה שמבקשת סטיית תקן, אל תעצור בשונות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">אפשרות ב׳ (0 או 2,000 ₪ בחצי־חצי): מה סטיית התקן?</p>
+    <div class="tops">
+      <button data-ok><m>1,000</m></button>
+      <button data-fb="זו השונות. סטיית התקן היא השורש שלה."><m>1,000,000</m></button>
+      <button data-fb="זו אפשרות א׳, שבה אין פיזור."><m>0</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>V = (0−1000)²·½ + (2000−1000)²·½ = 1,000,000</m>, ולכן <m>σ = 1,000</m>: תמיד 1,000 מהתוחלת.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="נוסחת הקיצור">
+  <div class="box def"><span class="lab">הנוסחה · שבוע 6 ודף הנוסחאות</span>
+    <p class="mb">V(X) = 𝔼(X²) − μ²</p>
+    <p><b>הוכחה:</b> פותחים את הריבוע ומשתמשים בלינאריות: <m>𝔼[X² − 2μX + μ²] = 𝔼(X²) − 2μ·𝔼(X) + μ² = 𝔼(X²) − μ²</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">אותה טבלה, בקיצור</span>
+    <p><m>𝔼(X²) = 0.4</m>, <m>μ² = 0.2² = 0.04</m>, ולכן <m>V(X) = 0.4 − 0.04 = 0.36</m>. אותה תשובה, בפחות חישוב.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>שונות לעולם לא שלילית. אם יצא לך <m>𝔼(X²) &lt; μ²</m>, יש טעות (בדרך כלל <m>𝔼(X²)</m> חושב בלי משקלים).</p>
+  </div>
+  <div class="try">
+    <p class="tq">נתון <m>𝔼(X) = 3</m> ו־<m>𝔼(X²) = 13</m>. מה <m>σ(X)</m>?</p>
+    <div class="tops">
+      <button data-fb="זו השונות. סטיית התקן היא השורש."><m>4</m></button>
+      <button data-ok><m>2</m></button>
+      <button data-fb="שכחת להעלות את 𝔼(X) בריבוע."><m>√10</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>V = 13 − 9 = 4</m>, ולכן <m>σ = 2</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="שאלה מודרכת: המניה (חוברת פרק 6 שאלה 1)">
+  <p>שערי התשואה השנתיים של מניה: <m>15%</m> (0.10), <m>10%</m> (0.15), <m>8%</m> (0.50), <m>−2%</m> (0.20), <m>−7%</m> (0.05). חשב תוחלת ושונות.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th class="n">k (%)</th><th class="n">p(k)</th><th class="n">k·p(k)</th><th class="n">k²·p(k)</th></tr></thead>
+    <tbody>
+      <tr><td class="n">−7</td><td class="n">0.05</td><td class="n">−0.35</td><td class="n">2.45</td></tr>
+      <tr><td class="n">−2</td><td class="n">0.20</td><td class="n">−0.40</td><td class="n">0.80</td></tr>
+      <tr><td class="n">8</td><td class="n">0.50</td><td class="n">4.00</td><td class="n">32.00</td></tr>
+      <tr><td class="n">10</td><td class="n">0.15</td><td class="n">1.50</td><td class="n">15.00</td></tr>
+      <tr><td class="n">15</td><td class="n">0.10</td><td class="n">1.50</td><td class="n">22.50</td></tr>
+      <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">6.25</td><td class="n">72.75</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mb">𝔼(X) = 6.25% &nbsp;&nbsp; V(X) = 72.75 − 6.25² = 33.6875 (%²) &nbsp;&nbsp; σ ≈ 5.80%</p>
+  <p class="small">בודקים את זה ב<a href="#labs" data-golab="dist">מעבדת ההתפלגות</a> (דוגמת ״מניה״).</p>
+  <div class="fill" data-ans="5.8">
+    <p class="tq">מה סטיית התקן, בעיגול לספרה אחת אחרי הנקודה?</p>
+    <div class="twhy" hidden><span><m>√33.6875 ≈ 5.80</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תכונות השונות">
+  <div class="tf">
+    <p class="tq">נכון או לא נכון? (שאלת הדיון מהשיעור)</p>
+    <div class="tfi" data-v="0" data-why="לקבוע אין פיזור: V(a) = 0.">V(a) = a</div>
+    <div class="tfi" data-v="0" data-why="הזזה לא משנה את המרחקים מהתוחלת: V(X + a) = V(X).">V(X + a) = V(X) + a</div>
+    <div class="tfi" data-v="1" data-why="כל מרחק נכפל ב־b, ולכן כל ריבוע מרחק ב־b².">V(bX) = b²·V(X)</div>
+    <div class="tfi" data-v="0" data-why="זה נכון רק כשהמשתנים בלתי תלויים (ובאופן כללי יש עוד 2Cov(X,Y), שבוע 8).">V(X + Y) = V(X) + V(Y) לכל שני משתנים</div>
+  </div>
+  <div class="box def"><span class="lab">הסיכום · שבוע 6</span>
+    <p class="mb">V(bX + a) = b²·V(X) &nbsp;&nbsp;&nbsp; σ(bX + a) = |b|·σ(X)</p>
+    <p><b>הוכחה:</b> התוחלת של <m>bX + a</m> היא <m>bμ + a</m>, ולכן <m>V(bX+a) = 𝔼[(bX + a − bμ − a)²] = 𝔼[b²(X − μ)²] = b²V(X)</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הסימן נעלם בריבוע: <m>V(−3X) = 9V(X)</m>, לא <m>−9V(X)</m>. וסטיית תקן מקבלת <m>|b|</m>, לא <m>b²</m>.</p>
+  </div>
+</section>
+
+<section class="step" data-t="שינוי יחידות: צלסיוס ופרנהייט">
+  <div class="box ex"><span class="lab">שאלה לדיון מהשיעור</span>
+    <p>הטמפרטורה הממוצעת ביוני בבאר שבע: תוחלת 25°C, סטיית תקן 5°C. פרנהייט: <m>F = 1.8·C + 32</m>.</p>
+    <p class="mb">𝔼(F) = 1.8·25 + 32 = 77 &nbsp;&nbsp; V(F) = 1.8²·25 = 81 &nbsp;&nbsp; σ(F) = 9</p>
+    <p>ההזזה ב־32 לא נוגעת בפיזור. המכפיל 1.8 מכפיל את סטיית התקן, ובשונות נכנס בריבוע.</p>
+  </div>
+  <p class="small">ב<a href="#labs" data-golab="lin">מעבדת bX+a</a> רואים מתיחה והזזה.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>יחידות לפני הכל: מחיר באגורות? <m>b = 0.4</m> ולא 40. נתונה סטיית תקן? מעלים בריבוע לפני שמכפילים ב־<m>b²</m>.</p>
+  </div>
+  <div class="fill" data-ans="2200">
+    <p class="tq">תרגיל הבונוס מהשיעור: תוחלת השכר 10,000 ₪, סטיית תקן 2,000 ₪. כל העובדים מקבלים העלאה של 10% ועוד 500 ₪. מה סטיית התקן של השכר החדש?</p>
+    <div class="twhy" hidden><span>השכר החדש: <m>1.1·X + 500</m>. <m>σ = 1.1·2,000 = 2,200</m> (ה־500 לא משפיע). והתוחלת: <m>1.1·10,000 + 500 = 11,500</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="רווח במשחק וסכום של ניסיונות">
+  <div class="box def"><span class="lab">שני כלים</span>
+    <p><b>רווח לפי מספר הצלחות:</b> כשמקבלים g על הצלחה ומשלמים l על כישלון ב־n ניסיונות, עם K הצלחות: <m>gK − l(n − K) = (g + l)·K − l·n</m>. פותחים סוגריים עד לצורה <m>bK + a</m>.</p>
+    <p><b>סכום של ב״ת:</b> אם <m>X₁,…,Xₙ</m> בלתי תלויים, <m>V(X₁+⋯+Xₙ) = V(X₁)+⋯+V(Xₙ)</m>.</p>
+    <p><b>מחוון:</b> <m>Iᵢ = 1</m> אם ניסיון i הצליח, 0 אחרת. <m>𝔼(Iᵢ) = p</m>, <m>V(Iᵢ) = p − p² = p(1−p)</m>. ולכן ל־<m>K = I₁+⋯+Iₙ</m>: <m>𝔼(K) = np</m>, <m>V(K) = np(1−p)</m> (ההתפלגות הבינומית של יחידה 7).</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>4 הטלות של מטבע הוגן, 2 ₪ על כל עץ ותשלום 1 ₪ על כל פלי. רווח: <m>2K − (4 − K) = 3K − 4</m>. <m>𝔼(K) = 2</m>, <m>V(K) = 4·½·½ = 1</m>. לכן <m>𝔼 = 3·2 − 4 = 2</m>, <m>V = 9·1 = 9</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>אסור להפעיל <m>b²</m> בנפרד על כל חלק של <m>2K − (4 − K)</m>, כי שני החלקים תלויים (שניהם תלויים ב־K). קודם מאחדים ל־<m>3K − 4</m>.</p>
+  </div>
+  <div class="try">
+    <p class="tq">10 ניסיונות ב״ת, הסתברות הצלחה 0.3. מה <m>V(K)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>2.1</m></button>
+      <button data-fb="זו התוחלת np."><m>3</m></button>
+      <button data-fb="חסר הגורם n = 10."><m>0.21</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>np(1−p) = 10·0.3·0.7 = 2.1</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="הזהות 𝔼(X − c)² והשיטה של שתי משוואות">
+  <div class="box def"><span class="lab">הזהות</span>
+    <p class="mb">𝔼[(X − c)²] = 𝔼(X²) − 2c·𝔼(X) + c² = V(X) + (𝔼(X) − c)²</p>
+    <p>כפונקציה של c זו פרבולה, שהמינימום שלה ב־<m>c = 𝔼(X)</m> וגובהו <m>V(X)</m>. הזז את c (X = המניה):</p>
+  </div>
+  <div class="parab" data-d="-7:0.05,-2:0.2,8:0.5,10:0.15,15:0.1"></div>
+  <div class="box ex"><span class="lab">השיטה (חוברת פרק 6 שאלה 3, מספרים אחרים)</span>
+    <p>נתון <m>𝔼(X−1)² = 5</m> ו־<m>𝔼(X−3)² = 9</m>. לפי הזהות: <m>𝔼(X²) − 2𝔼(X) + 1 = 5</m> ו־<m>𝔼(X²) − 6𝔼(X) + 9 = 9</m>. מחסירים: <m>4𝔼(X) − 8 = −4</m>, ולכן <m>𝔼(X) = 1</m>, <m>𝔼(X²) = 6</m>, <m>V(X) = 5</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>בחוברת מבקשים סטיית תקן ובמודל מבקשים שונות. ענה על מה שמבקשים.</p>
+  </div>
+</section>
+</template>

@@ -55,9 +55,9 @@ function drawDist(){
   piece += '       ⎧ ' + pad('0') + 'x < ' + r4(merged[0][0]) + '\n';
   merged.forEach(([k,p],i) => { cum += p; const nx = merged[i+1]; const br = i===merged.length-1 ? '⎩' : (i===Math.floor((merged.length-1)/2) ? '⎨' : '⎪');
     piece += (br==='⎨' ? 'F(x) = ' : '       ') + br + ' ' + pad(r4(Math.min(1,cum))) + (nx ? r4(k)+' ≤ x < '+r4(nx[0]) : 'x ≥ '+r4(k)) + '\n'; });
-  out.innerHTML = '<h3>טבלת החישוב</h3><div class="tbl-wrap"><table><thead><tr><th class="n">k</th><th class="n">Pr(X=k)</th><th class="n">k·Pr</th><th class="n">k²·Pr</th><th class="n">F(k)</th></tr></thead><tbody>'+rowsH+
-    '<tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">E[X] = '+r4(E)+'</td><td class="n">E[X²] = '+r4(E2)+'</td><td></td></tr></tbody></table></div>'+
-    '<div class="read"><div class="rc"><span class="k">E[X]</span><span class="v">'+r4(E)+'</span></div><div class="rc"><span class="k">Var(X) = E[X²] − (E[X])²</span><span class="v">'+r4(E2)+' − '+r4(E*E)+' = '+r4(V)+'</span></div><div class="rc"><span class="k">σ(X)</span><span class="v">'+r4(Math.sqrt(V))+'</span></div></div>'+
+  out.innerHTML = '<h3>טבלת החישוב</h3><div class="tbl-wrap"><table><thead><tr><th class="n">k</th><th class="n">p(k)</th><th class="n">k·Pr</th><th class="n">k²·Pr</th><th class="n">F(k)</th></tr></thead><tbody>'+rowsH+
+    '<tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">𝔼(X) = '+r4(E)+'</td><td class="n">𝔼(X²) = '+r4(E2)+'</td><td></td></tr></tbody></table></div>'+
+    '<div class="read"><div class="rc"><span class="k">𝔼(X)</span><span class="v">'+r4(E)+'</span></div><div class="rc"><span class="k">V(X) = 𝔼(X²) − (𝔼(X))²</span><span class="v">'+r4(E2)+' − '+r4(E*E)+' = '+r4(V)+'</span></div><div class="rc"><span class="k">σ(X)</span><span class="v">'+r4(Math.sqrt(V))+'</span></div></div>'+
     '<h3>F בפיצול לתחומים</h3><div class="piece">'+piece.replace(/</g,'&lt;')+'</div>';
 }
 $('#dX').addEventListener('input', e => { dX = +e.target.value; drawDist(); });
@@ -148,7 +148,7 @@ function ftNew(){
 }
 function drawFT(){
   const {d,t} = FT;
-  $('#ftTab').innerHTML = '<thead><tr><th>k</th>'+d.map(([k])=>'<th class="n">'+k+'</th>').join('')+'</tr></thead><tbody><tr><td><m>Pr(X=k)</m></td>'+d.map(([,p])=>'<td class="n">'+r4(p)+'</td>').join('')+'</tr></tbody>';
+  $('#ftTab').innerHTML = '<thead><tr><th>k</th>'+d.map(([k])=>'<th class="n">'+k+'</th>').join('')+'</tr></thead><tbody><tr><td><m>p(k)</m></td>'+d.map(([,p])=>'<td class="n">'+r4(p)+'</td>').join('')+'</tr></tbody>';
   $('#ftQ').innerHTML = 'מה <m>'+t.q.replace(/</g,'&lt;')+'</m> ?';
   const box = $('#ftOpts'); box.innerHTML = ''; $('#ftFb').innerHTML = '';
   const L = ['א','ב','ג','ד'];
@@ -187,12 +187,12 @@ function drawLin(){
   d.forEach(([k,p]) => { s += '<rect class="bar ghost" x="'+(f.sx(k)-bw/2)+'" y="'+f.sy(p)+'" width="'+bw+'" height="'+(f.sy(0)-f.sy(p))+'"/>'; });
   const ya = {}; y.forEach(([k,p]) => { ya[k] = (ya[k]||0)+p; });
   Object.keys(ya).forEach(k => { const p = ya[k]; const X = f.sx(+k); s += '<rect class="bar" x="'+(X-bw/2+2)+'" y="'+f.sy(p)+'" width="'+Math.max(2,bw-4)+'" height="'+(f.sy(0)-f.sy(p))+'" opacity=".9"/>'; });
-  s += '<line class="meanline" x1="'+f.sx(mY)+'" x2="'+f.sx(mY)+'" y1="26" y2="'+(H-40)+'"/><text class="mean" x="'+(f.sx(mY)+5)+'" y="38">E[Y]='+r4(mY)+'</text>';
+  s += '<line class="meanline" x1="'+f.sx(mY)+'" x2="'+f.sx(mY)+'" y1="26" y2="'+(H-40)+'"/><text class="mean" x="'+(f.sx(mY)+5)+'" y="38">𝔼(Y)='+r4(mY)+'</text>';
   svg.innerHTML = s;
   $('#lAo').textContent = r4(a); $('#lBo').textContent = r4(b); $('#lA').value = a; $('#lB').value = b;
   $('#lEX').textContent = r4(mX); $('#lVX').textContent = r4(vX); $('#lEY').textContent = r4(mY); $('#lVY').textContent = r4(vY); $('#lSY').textContent = r4(sY);
   let v;
-  if (a===0) v = '<bdi>a = 0</bdi>: Y קבוע ושווה ל־b. אין פיזור בכלל, ולכן <bdi>Var(Y) = 0</bdi>.';
+  if (a===0) v = '<bdi>a = 0</bdi>: Y קבוע ושווה ל־b. אין פיזור בכלל, ולכן <bdi>V(Y) = 0</bdi>.';
   else if (a===1 && b!==0) v = 'רק הזזה ב־<bdi>'+r4(b)+'</bdi>: כל עמודה זזה, התוחלת זזה איתה, והשונות לא השתנתה.';
   else v = 'המרחקים נמתחו פי <bdi>|a| = '+r4(Math.abs(a))+'</bdi>, ולכן השונות גדלה פי <bdi>a² = '+r4(a*a)+'</bdi>'+(b!==0?', וה־<bdi>b = '+r4(b)+'</bdi> רק הזיז':'')+'.'+(a<0?' סימן שלילי הופך את ההתפלגות כמו מראה, אבל השונות לא מרגישה אותו.':'');
   $('#lVerd').innerHTML = v;

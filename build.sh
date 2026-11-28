@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
   cat src/50_sheet.html
   echo '<script>'
   echo '{'
-  cat src/60_units.js src/61_questions.js src/62_questions_new.js src/63_exs.js src/64_problems.js src/80_engine.js src/81_new.js src/85_labs.js
+  cat src/60_units.js src/61_questions.js src/62_questions_new.js src/63_exs.js src/64_problems.js src/q/*.js src/80_engine.js src/81_new.js src/85_labs.js
   echo '}'
   echo '</script>'
   echo '</body>'

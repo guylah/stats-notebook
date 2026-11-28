@@ -9,10 +9,11 @@ function buildPlan(examISO){
   const days = []; for (let d = new Date(today); d < exam; d.setDate(d.getDate()+1)) days.push(new Date(d));
   const D = days.length; if (D < 1) return {days:[], note:'תאריך הבחינה כבר עבר או שהוא היום. בחר תאריך עתידי.'};
   const R = D >= 4 ? Math.max(1, Math.round(D*0.2)) : 0, Sd = D - R;
-  const W = UNITS.reduce((s,u)=>s+UNIT_WEIGHT[u.n],0);
+  const PU = UNITS.filter(u=>!u.review);
+  const W = PU.reduce((s,u)=>s+UNIT_WEIGHT[u.n],0);
   const tasks = days.map(()=>[]);
   let cs = 0;
-  UNITS.forEach(u => {
+  PU.forEach(u => {
     const w = UNIT_WEIGHT[u.n], ce = cs + w;
     const d0 = Math.min(Sd-1, Math.floor(cs/W*Sd)), d1 = Math.min(Sd-1, Math.floor((ce-1e-9)/W*Sd));
     const span = [];
@@ -37,9 +38,9 @@ function buildPlan(examISO){
   return {days: days.map((d,i)=>({d, tasks:tasks[i]})), D, R};
 }
 function renderHomeV2(){
-  const ready = UNITS.filter(u=>u.ready);
-  const done = UNITS.filter(u => S.units[u.n]).length;
-  $('#stUnits').textContent = done + '/' + NU; $('#pgUnits').style.width = (done/NU*100)+'%';
+  const ready = UNITS.filter(u=>u.ready && !u.review);
+  const PU = UNITS.filter(u=>!u.review); const done = PU.filter(u => S.units[u.n]).length;
+  $('#stUnits').textContent = done + '/' + PU.length; $('#pgUnits').style.width = (done/PU.length*100)+'%';
   const right = QS_ALL.filter(q => S.qs[q.id] && S.qs[q.id].last===1).length;
   $('#stQs').textContent = right + '/' + QS_ALL.length; $('#pgQs').style.width = (right/QS_ALL.length*100)+'%';
   const next = ready.find(u => !S.units[u.n]) || ready[0];
@@ -71,8 +72,8 @@ document.addEventListener('change', e => { if (e.target && e.target.id==='examDa
 function unitPlaceholder(u){
   const c = el('div',{class:'stack'});
   c.innerHTML = '<div class="unit-head"><span class="eyebrow">יחידה '+u.n+' מתוך '+NU+' · שבוע '+u.w+' בסילבוס</span><h1>'+u.t+'</h1></div>'+
-   '<div class="card stack"><h3>היחידה בבנייה</h3><p>היחידה תכסה: '+u.s+'.</p><p class="muted small">קודם בונים את יחידה 1, כדי לבדוק שסגנון ההוראה מתאים. בינתיים אפשר לתרגל את הנושא בתרגול ובמעבדות.</p>'+
-   '<div class="row"><a class="btn primary" href="#learn-1">ליחידה 1</a><a class="btn" href="#practice" data-topic="'+u.n+'">לתרגול</a></div></div>';
+   (u.review ? '<div class="card stack"><h3>יחידה לחזרה בלבד</h3><p>ציינת שאת החומר הזה ('+u.s+') אתה כבר מכיר, ולכן היחידה לא נבנתה ולא נכנסת לתוכנית. הנוסחאות שלה נמצאות בדף הנוסחאות, ושאלות עליה מופיעות בתוך היחידות הבאות.</p>' : '<div class="card stack"><h3>היחידה בבנייה</h3><p>היחידה תכסה: '+u.s+'.</p><p class="muted small">בינתיים אפשר לתרגל את הנושא בתרגול ובמעבדות.</p>')+
+   '<div class="row"><a class="btn primary" href="#learn-3">ליחידה 3</a><a class="btn" href="#sheet">לדף הנוסחאות</a><a class="btn" href="#practice" data-topic="'+u.n+'">לתרגול</a></div></div>';
   return c;
 }
 document.addEventListener('click', e => { const a = e.target.closest('[data-pbu]'); if (a) PB.u = +a.dataset.pbu; });
@@ -88,7 +89,7 @@ function initFill(box){
     if (why){ why.innerHTML = '<span class="verdict '+(ok?'ok':'bad')+'">'+(ok?'נכון!':'התשובה:')+'</span>'+base; why.hidden = false; } }
   chk.addEventListener('click', () => {
     const v = parseNum(inp.value); if (!isFinite(v)) { fb.innerHTML = '<span class="muted">כתוב מספר.</span>'; return; }
-    if (Math.abs(v-ans) < 1e-6) { inp.classList.add('ok'); reveal(true); return; }
+    if (Math.abs(v-ans) < 6e-4) { inp.classList.add('ok'); reveal(true); return; }
     tries++; inp.classList.add('bad'); fb.innerHTML = '<b style="color:var(--bad)">עוד לא.</b> '+(tries>=2?'אפשר לנסות שוב, או להציג את הפתרון.':'קרא שוב את הרמז ונסה שוב.'); if (tries>=2) show.hidden = false;
   });
   inp.addEventListener('input', () => inp.classList.remove('bad'));
@@ -294,3 +295,54 @@ function problemCard(p){
 }
 
 document.addEventListener('click', e => { if (e.target && e.target.id==='printBtn'){ try { window.print(); } catch(err){} } });
+
+/* ---------- tree & Bayes lab ---------- */
+const TREE_P = {
+  test:{b:'בדיקה חיובית', rows:[['חולה','0.001','0.95'],['בריא','0.999','0.05']]},
+  fac:{b:'ממשיך לתואר שני', rows:[['משפטים','0.5','0.2'],['מנהל עסקים','0.4','0.3'],['כלכלה','0.1','0.25']]},
+  heat:{b:'הפסקת חשמל', rows:[['שרב','0.1','0.8'],['רגיל','0.9','0.1']]},
+  mc:{b:'עונה נכון', rows:[['יודע','0.6','1'],['מנחש','0.4','1/4']]}
+};
+let TR = JSON.parse(JSON.stringify(TREE_P.test));
+function setTree(k){ TR = JSON.parse(JSON.stringify(TREE_P[k])); renderTreeRows(); drawTree(); }
+function renderTreeRows(){
+  const tb = $('#tRows'); tb.innerHTML = ''; $('#tBname').value = TR.b;
+  TR.rows.forEach((r,i) => { const tr = el('tr');
+    r.forEach((v,j) => { const td = el('td'); const inp = el('input',{type:'text', value:v, 'aria-label':['שם התרחיש','הסתברות התרחיש','הסתברות B בתרחיש'][j]+' '+(i+1)}); if (j===0){ inp.style.direction='rtl'; inp.style.textAlign='right'; }
+      inp.addEventListener('input', () => { r[j] = inp.value; drawTree(); }); td.append(inp); tr.append(td); });
+    tb.append(tr); });
+}
+function drawTree(){
+  const svg = $('#tSvg'); if (!svg) return;
+  const rows = TR.rows.map(r => ({n:r[0]||'?', p:parseNum(r[1]), q:parseNum(r[2])}));
+  const bad = rows.some(r => !(r.p>=0 && r.p<=1) || !(r.q>=0 && r.q<=1));
+  const sp = rows.reduce((s,r)=>s+(isFinite(r.p)?r.p:0),0);
+  const chk = $('#tCheck');
+  if (bad){ chk.innerHTML = '<div class="verd bad">כל הסתברות צריכה להיות מספר בין 0 ל־1 (אפשר גם שבר כמו 1/4).</div>'; svg.innerHTML=''; $('#tOut').innerHTML=''; return; }
+  chk.innerHTML = Math.abs(sp-1)<1e-9 ? '<div class="verd ok">✓ התרחישים הם חלוקה: <bdi>'+rows.map(r=>r4(r.p)).join(' + ')+' = 1</bdi></div>' : '<div class="verd bad">סכום הסתברויות התרחישים הוא <bdi>'+r4(sp)+'</bdi> ולא 1. בהסתברות שלמה התרחישים חייבים להיות חלוקה: חסר תרחיש, או שתרחישים חופפים.</div>';
+  const B = TR.b = $('#tBname').value || 'B';
+  const n = rows.length, H = 70 + n*90, W = 640; svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  let s = ''; const x0 = 30, x1 = 230, x2 = 430, y0 = H/2;
+  s += '<circle cx="'+x0+'" cy="'+y0+'" r="6" class="tnode"/>';
+  rows.forEach((r,i) => {
+    const y1 = 45 + i*90 + 22;
+    s += '<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y1+'" class="tedge"/><text class="tp" x="'+((x0+x1)/2)+'" y="'+((y0+y1)/2-6)+'" text-anchor="middle">'+r4(r.p)+'</text>';
+    s += '<text class="tn" x="'+(x1+10)+'" y="'+(y1+4)+'">'+r.n+'</text><circle cx="'+x1+'" cy="'+y1+'" r="5" class="tnode"/>';
+    [[r.q,B,-22,true],[1-r.q,'לא '+B,22,false]].forEach(([pq,lab,dy,hit]) => {
+      const y2 = y1+dy; const xs = x1+80;
+      s += '<line x1="'+xs+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="tedge'+(hit?' hit':'')+'"/><text class="tp" x="'+((xs+x2)/2)+'" y="'+((y1+y2)/2-5)+'" text-anchor="middle">'+r4(pq)+'</text>';
+      s += '<text class="tn'+(hit?' hit':'')+'" x="'+(x2+8)+'" y="'+(y2+4)+'">'+lab+'</text><text class="tprod'+(hit?' hit':'')+'" x="'+(W-8)+'" y="'+(y2+4)+'" text-anchor="end">'+r4(r.p*pq)+'</text>';
+    });
+  });
+  svg.innerHTML = s;
+  const pb = rows.reduce((s,r)=>s+r.p*r.q,0);
+  let o = '<h3>הסתברות שלמה</h3><p class="small">B = '+B+'</p><p class="mb">Pr(B) = '+rows.map(r=>r4(r.q)+'·'+r4(r.p)).join(' + ')+' = '+r4(pb)+'</p>';
+  if (pb>0){ o += '<h3>בייס: בהינתן ש־'+B+' קרה</h3><div class="tbl-wrap"><table><thead><tr><th>תרחיש</th><th>לפני: <m>Pr(Aᵢ)</m></th><th>המסלול</th><th>אחרי: <m>Pr(Aᵢ|B)</m></th></tr></thead><tbody>'+
+    rows.map(r=>'<tr><td>'+r.n+'</td><td class="n">'+r4(r.p)+'</td><td class="n">'+r4(r.p*r.q)+'</td><td class="n"><b>'+r4(r.p*r.q/pb)+'</b></td></tr>').join('')+'</tbody></table></div>';
+    const up = rows.map(r=>({n:r.n, d:r.p*r.q/pb - r.p})).sort((a,b)=>b.d-a.d)[0];
+    o += '<p class="small">המידע ש־'+B+' קרה העלה הכי הרבה את הסיכוי לתרחיש ״'+up.n+'״. בכל שורה: המסלול חלקי <bdi>'+r4(pb)+'</bdi>.</p>'; }
+  $('#tOut').innerHTML = o;
+}
+$$('[data-tp]').forEach(b => b.addEventListener('click', () => setTree(b.dataset.tp)));
+$('#tBname') && $('#tBname').addEventListener('input', drawTree);
+renderTreeRows();

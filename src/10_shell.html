@@ -70,7 +70,7 @@
       <li><span>אחרי כל יחידה: המעבדה של הנושא, ושאלות בתרגול. ״שאלות שטעיתי״ אוסף את מה שצריך לחזור עליו.</span></li>
       <li><span>בבעיות הבחינה בוחרים בכל שלב את הצעד הבא, עד שהפתרון שלם. ככה לומדים את הדרך, לא רק את התשובה.</span></li>
     </ol>
-    <p class="small muted">הסימון לפי המצגות: <m>Pr</m>, <m>p(k)</m>, <m>Supp(X)</m>, <m>F(t)</m>, <m>𝔼(X)</m>, <m>V(X)</m>. בדף הנוסחאות של הבחינה כתוב <m>E[X]</m> ו־<m>Var(X)</m>: זה אותו דבר.</p>
+    <p class="small muted">הסימון לפי המצגות: <m>Pr</m>, <m>p(k)</m>, <m>Supp(X)</m>, <m>F(t)</m>, <m>𝔼(X)</m>, <m>V(X)</m>. בדף הנוסחאות של הבחינה כתוב <m>𝔼(X)</m> ו־<m>V(X)</m>: זה אותו דבר.</p>
   </div>
 </section>
 
@@ -93,6 +93,7 @@
     <p class="muted">כלים שמחשבים לבד. משנים, לוחצים ורואים את התשובה עם כל שלבי החישוב.</p>
     <div class="lab-tabs" role="tablist" id="labTabs">
       <button class="chip" data-lab="venn" aria-pressed="true">ון והריבוע 2×2</button>
+      <button class="chip" data-lab="tree" aria-pressed="false">עץ ובייס</button>
       <button class="chip" data-lab="dist" aria-pressed="false">מעבדת התפלגות</button>
       <button class="chip" data-lab="urn" aria-pressed="false">מכונת הכד</button>
       <button class="chip" data-lab="ftr" aria-pressed="false">מאמן F</button>
@@ -119,6 +120,25 @@
     <div id="vlBox"></div>
   </div>
 
+  <!-- tree & bayes lab -->
+  <div class="card lab" data-labpane="tree" hidden>
+    <div class="stack">
+      <h2>עץ הסתברויות ובייס</h2>
+      <p class="muted small">מגדירים תרחישים (חלוקה של Ω), את הסיכוי לכל תרחיש, ואת הסיכוי למאורע B בתוך כל תרחיש. המעבדה מציירת את העץ, מחשבת את <m>Pr(B)</m> בהסתברות השלמה, ואת <m>Pr(Aᵢ|B)</m> בבייס.</p>
+    </div>
+    <div class="row"><span class="small muted">דוגמאות:</span>
+      <button class="chip" data-tp="test">בדיקה למחלה</button>
+      <button class="chip" data-tp="fac">חוגים ותואר שני</button>
+      <button class="chip" data-tp="heat">שרב והפסקת חשמל</button>
+      <button class="chip" data-tp="mc">מבחן אמריקאי</button>
+    </div>
+    <div class="tbl-wrap"><table class="dtab"><thead><tr><th>תרחיש</th><th>Pr(Aᵢ)</th><th>Pr(B|Aᵢ)</th></tr></thead><tbody id="tRows"></tbody></table></div>
+    <div class="row"><span class="small muted">B =</span><input type="text" id="tBname" class="num" style="width:12rem;direction:rtl;text-align:right" aria-label="שם המאורע B"></div>
+    <div id="tCheck"></div>
+    <svg class="fig" id="tSvg" viewBox="0 0 640 300" role="img" aria-label="עץ הסתברויות"></svg>
+    <div class="out" id="tOut"></div>
+  </div>
+
   <!-- distribution lab -->
   <div class="card lab" data-labpane="dist" hidden>
     <div class="stack">
@@ -135,7 +155,7 @@
     </div>
     <div class="grid2" style="align-items:start">
       <div class="stack">
-        <div class="tbl-wrap"><table class="dtab"><thead><tr><th>ערך k</th><th>Pr(X=k)</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
+        <div class="tbl-wrap"><table class="dtab"><thead><tr><th>ערך k</th><th>p(k)</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
         <div class="row"><button class="btn sm" id="dAdd" type="button">+ שורה</button><button class="btn sm ghost" id="dSort" type="button">למיין לפי k</button></div>
         <div id="dCheck"></div>
       </div>
@@ -191,7 +211,7 @@
   <div class="card lab" data-labpane="lin" hidden>
     <div class="stack">
       <h2>מתיחה והזזה: <m>Y = aX + b</m></h2>
-      <p class="muted small">ההתפלגות של <m>X</m> מקווקווה באדום, של <m>Y</m> בכחול. הקו האדום הוא <m>E[Y]</m> והרצועה היא <m>E[Y] ± σ(Y)</m>. שימו לב מה משנה את הרוחב של הרצועה ומה רק מזיז אותה.</p>
+      <p class="muted small">ההתפלגות של <m>X</m> מקווקווה באדום, של <m>Y</m> בכחול. הקו האדום הוא <m>𝔼(Y)</m> והרצועה היא <m>𝔼(Y) ± σ(Y)</m>. שימו לב מה משנה את הרוחב של הרצועה ומה רק מזיז אותה.</p>
     </div>
     <div class="row" id="lBase"><span class="small muted">X הוא:</span>
       <button class="chip" data-lb="coins" aria-pressed="true">ראשים ב־3 הטלות</button>
@@ -208,10 +228,10 @@
       <button class="chip" data-la="0" data-lbb="5">a=0</button>
     </div>
     <div class="read">
-      <div class="rc"><span class="k">E[X]</span><span class="v" id="lEX"></span></div>
-      <div class="rc"><span class="k">Var(X)</span><span class="v" id="lVX"></span></div>
-      <div class="rc"><span class="k">E[Y] = aE[X]+b</span><span class="v" id="lEY"></span></div>
-      <div class="rc"><span class="k">Var(Y) = a²Var(X)</span><span class="v" id="lVY"></span></div>
+      <div class="rc"><span class="k">𝔼(X)</span><span class="v" id="lEX"></span></div>
+      <div class="rc"><span class="k">V(X)</span><span class="v" id="lVX"></span></div>
+      <div class="rc"><span class="k">𝔼(Y) = a𝔼(X)+b</span><span class="v" id="lEY"></span></div>
+      <div class="rc"><span class="k">V(Y) = a²V(X)</span><span class="v" id="lVY"></span></div>
       <div class="rc"><span class="k">σ(Y) = |a|σ(X)</span><span class="v" id="lSY"></span></div>
     </div>
     <div class="verd info" id="lVerd"></div>
@@ -236,13 +256,13 @@
       <button class="btn ghost" id="sReset" type="button">איפוס</button>
     </div>
     <div class="figs2">
-      <div><svg class="fig" id="sRun" viewBox="0 0 420 240" role="img" aria-label="הממוצע המצטבר"></svg><div class="figcap">הממוצע של כל ההגרלות עד עכשיו. הקו האדום: <m>E[X]</m></div></div>
+      <div><svg class="fig" id="sRun" viewBox="0 0 420 240" role="img" aria-label="הממוצע המצטבר"></svg><div class="figcap">הממוצע של כל ההגרלות עד עכשיו. הקו האדום: <m>𝔼(X)</m></div></div>
       <div><svg class="fig" id="sHist" viewBox="0 0 420 240" role="img" aria-label="שכיחות מול הסתברות"></svg><div class="figcap">צהוב: שכיחות יחסית. מסגרת כחולה: ההסתברות</div></div>
     </div>
     <div class="read">
       <div class="rc"><span class="k">מספר הגרלות</span><span class="v" id="sN">0</span></div>
       <div class="rc"><span class="k">ממוצע התוצאות</span><span class="v" id="sM">–</span></div>
-      <div class="rc"><span class="k">E[X]</span><span class="v" id="sE">–</span></div>
+      <div class="rc"><span class="k">𝔼(X)</span><span class="v" id="sE">–</span></div>
       <div class="rc"><span class="k">ההפרש</span><span class="v" id="sD">–</span></div>
     </div>
   </div>

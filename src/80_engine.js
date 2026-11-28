@@ -46,11 +46,11 @@ function frame(W,H,P,x0,x1,y0,y1,xt,yt,xl,yl){
 }
 function xticks(d){ if (d.length<=9) return d.map(e=>e[0]); const st=Math.ceil(d.length/8); return d.filter((e,i)=>i%st===0).map(e=>e[0]); }
 function pmfSVG(d, o={}){
-  const W=o.W||420, H=o.H||230;
+  const W=o.W||420, H=(o.H||230)+(o.mean?18:0);
   const lo = o.lo!=null ? o.lo : d[0][0]-1, hi = o.hi!=null ? o.hi : d[d.length-1][0]+1;
   const pmax = Math.max(...d.map(e=>e[1]), .01); const ys = niceStep(pmax*1.15, 4); const ytop = Math.ceil(pmax*1.15/ys)*ys;
   const yt=[]; for (let v=0; v<=ytop+1e-9; v+=ys) yt.push(+v.toFixed(6));
-  const f = frame(W,H,[44,14,26,40],lo,hi,0,ytop,xticks(d),yt,'k','Pr(X=k)');
+  const f = frame(W,H,[44,14,26,o.mean?58:40],lo,hi,0,ytop,xticks(d),yt,'k','p(k)');
   const gaps = d.slice(1).map((e,i)=>e[0]-d[i][0]); const gap = Math.min(...gaps.concat([2]));
   const bw = Math.min(30, Math.max(6, (f.sx(lo+gap)-f.sx(lo))*.55));
   let s = f.g;
@@ -61,12 +61,12 @@ function pmfSVG(d, o={}){
   });
   if (o.x!=null) s += '<line class="guide" x1="'+f.sx(o.x)+'" x2="'+f.sx(o.x)+'" y1="26" y2="'+(H-40)+'"/>';
   if (o.mean){ const m = mean(d), X = f.sx(m), Y = f.sy(0);
-    s += '<path class="fulcrum" d="M'+X+' '+(Y+1)+' l-7 12 h14 z"/><text class="mean" x="'+X+'" y="'+(Y+26)+'" text-anchor="middle">E='+r4(m)+'</text>'; }
+    s += '<path class="fulcrum" d="M'+X+' '+(Y+20)+' l-7 12 h14 z"/><text class="mean" x="'+X+'" y="'+(Y+46)+'" text-anchor="middle">μ='+r4(m)+'</text>'; }
   return '<svg class="fig" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="פונקציית הסתברות">'+s+'</svg>';
 }
 function cdfSVG(d, x, o={}){
   const W=o.W||420, H=o.H||230, lo=d[0][0]-1, hi=d[d.length-1][0]+1;
-  const f = frame(W,H,[44,14,26,40],lo,hi,0,1,xticks(d),[0,.25,.5,.75,1],'x','F(x)');
+  const f = frame(W,H,[44,14,26,40],lo,hi,0,1,xticks(d),[0,.25,.5,.75,1],'t','F(t)');
   let s = f.g, cum = 0; const pts = [[lo,0]]; d.forEach(([k,p]) => { cum += p; pts.push([k, Math.min(1,cum)]); });
   for (let i=0;i<pts.length;i++){
     const [a,v] = pts[i]; const b = i+1<pts.length ? pts[i+1][0] : hi;
@@ -119,7 +119,7 @@ function renderUnitList(){
   UNITS.forEach(u => {
     const N = unitSteps(u.n), k = Math.min(N, S.prog[u.n]||0);
     const a = el('a', {class:'unit-row', href:'#learn-'+u.n});
-    const badge = !u.ready ? '<span class="badge todo">בבנייה</span>' : S.units[u.n] ? '<span class="badge ok">✓ הושלם</span>' : k>0 ? '<span class="badge todo">צעד '+k+' מתוך '+N+'</span>' : '<span class="badge todo">'+N+' צעדים</span>';
+    const badge = u.review ? '<span class="badge ok">מוכר לך · חזרה רשות</span>' : !u.ready ? '<span class="badge todo">בבנייה</span>' : S.units[u.n] ? '<span class="badge ok">✓ הושלם</span>' : k>0 ? '<span class="badge todo">צעד '+k+' מתוך '+N+'</span>' : '<span class="badge todo">'+N+' צעדים</span>';
     a.innerHTML = '<span class="n">'+u.n+'</span><span><div class="t">'+u.t+(u.weak?' <span class="badge todo" title="נקודת חולשה: יותר צעדים ושאלות">★</span>':'')+'</div><div class="s">שבוע '+u.w+' · '+u.s+'</div></span>' + badge;
     list.append(a);
   });
@@ -226,18 +226,18 @@ function initCdfLink(box){
   const d = parseDist(box.dataset.d); let x = d[1] ? d[1][0] : d[0][0];
   const lo = d[0][0]-1, hi = d[d.length-1][0]+1;
   const figs = el('div',{class:'figs2'}); const a = el('div'), b = el('div'); figs.append(a,b);
-  const sl = el('div',{class:'slider'}, '<label>x</label><input type="range" min="'+lo+'" max="'+hi+'" step="0.5" value="'+x+'" aria-label="x"><output></output>');
+  const sl = el('div',{class:'slider'}, '<label>t</label><input type="range" min="'+lo+'" max="'+hi+'" step="0.5" value="'+x+'" aria-label="x"><output></output>');
   const rd = el('div',{class:'read'});
   const vd = el('div',{class:'verd info'});
   box.append(figs, sl, rd, vd);
   const inp = $('input', sl), out = $('output', sl);
   function draw(){
-    a.innerHTML = pmfSVG(d, {x}) + '<p class="figcap">Pr(X = k)</p>';
-    b.innerHTML = cdfSVG(d, x) + '<p class="figcap">F(x) = Pr(X ≤ x)</p>';
+    a.innerHTML = pmfSVG(d, {x}) + '<p class="figcap">p(k) = Pr(X = k)</p>';
+    b.innerHTML = cdfSVG(d, x) + '<p class="figcap">F(t) = Pr(X ≤ t)</p>';
     out.textContent = r4(x);
     const at = d.find(e=>Math.abs(e[0]-x)<1e-9); const Fx = Fat(d,x);
-    rd.innerHTML = '<div class="rc"><span class="k">x</span><span class="v">'+r4(x)+'</span></div><div class="rc"><span class="k">Pr(X = x)</span><span class="v">'+(at?r4(at[1]):'0')+'</span></div><div class="rc"><span class="k">F(x)</span><span class="v">'+r4(Fx)+'</span></div>';
-    vd.innerHTML = x < d[0][0] ? 'x קטן מהערך הקטן ביותר, ולכן <bdi>F(x) = 0</bdi>.' : x >= d[d.length-1][0] ? 'x גדול או שווה לערך הגדול ביותר, ולכן <bdi>F(x) = 1</bdi>.' : at ? 'x הוא ערך של X, נקודת קפיצה. F כבר כוללת את הקפיצה בגובה <bdi>'+r4(at[1])+'</bdi> (נקודה מלאה), בגלל ה־≤.' : 'x נופל בין שני ערכים. F שטוחה כאן: לא נוספה שום הסתברות מאז הערך הקודם.';
+    rd.innerHTML = '<div class="rc"><span class="k">t</span><span class="v">'+r4(x)+'</span></div><div class="rc"><span class="k">p(t) = Pr(X = t)</span><span class="v">'+(at?r4(at[1]):'0')+'</span></div><div class="rc"><span class="k">F(t)</span><span class="v">'+r4(Fx)+'</span></div>';
+    vd.innerHTML = x < d[0][0] ? 't קטן מהערך הקטן ביותר, ולכן <bdi>F(t) = 0</bdi>.' : x >= d[d.length-1][0] ? 't גדול או שווה לערך הגדול ביותר, ולכן <bdi>F(t) = 1</bdi>.' : at ? 't הוא ערך של X, נקודת קפיצה. F כבר כוללת את הקפיצה בגובה <bdi>'+r4(at[1])+'</bdi> (נקודה מלאה), בגלל ה־≤.' : 't נופל בין שני ערכים. F שטוחה כאן: לא נוספה שום הסתברות מאז הערך הקודם.';
   }
   inp.addEventListener('input', () => { x = +inp.value; draw(); });
   draw();
@@ -287,17 +287,17 @@ function initParab(box){
     const W = 640, H = 250, fn = t => V + (m-t)**2;
     const ymax = Math.ceil(Math.max(fn(lo),fn(hi))/50)*50; const yt=[]; for (let v=0; v<=ymax; v+=50) yt.push(v);
     const xt=[]; for (let v=lo; v<=hi; v+=5) xt.push(v);
-    const f = frame(W,H,[48,14,26,40],lo,hi,0,ymax,xt,yt,'c','E[(X−c)²]'); let s = f.g, p='';
+    const f = frame(W,H,[48,14,26,40],lo,hi,0,ymax,xt,yt,'c','𝔼(X−c)²'); let s = f.g, p='';
     for (let i=0;i<=120;i++){ const t = lo+(hi-lo)*i/120; p += (i?'L':'M')+f.sx(t).toFixed(1)+' '+f.sy(fn(t)).toFixed(1); }
     s += '<path class="curve" d="'+p+'"/>';
-    s += '<line class="meanline" x1="'+f.sx(lo)+'" x2="'+f.sx(hi)+'" y1="'+f.sy(V)+'" y2="'+f.sy(V)+'"/><text class="mean" x="'+(f.sx(hi)-4)+'" y="'+(f.sy(V)-6)+'" text-anchor="end">Var(X)='+r4(V)+'</text>';
-    s += '<text class="mean" x="'+f.sx(m)+'" y="'+(f.sy(0)-6)+'" text-anchor="middle">E[X]='+r4(m)+'</text>';
+    s += '<line class="meanline" x1="'+f.sx(lo)+'" x2="'+f.sx(hi)+'" y1="'+f.sy(V)+'" y2="'+f.sy(V)+'"/><text class="mean" x="'+(f.sx(hi)-4)+'" y="'+(f.sy(V)-6)+'" text-anchor="end">V(X)='+r4(V)+'</text>';
+    s += '<text class="mean" x="'+f.sx(m)+'" y="'+(f.sy(0)-6)+'" text-anchor="middle">μ='+r4(m)+'</text>';
     const y = fn(c); s += '<line class="guide" x1="'+f.sx(c)+'" x2="'+f.sx(c)+'" y1="'+f.sy(V)+'" y2="'+f.sy(y)+'"/><circle class="mk" cx="'+f.sx(c)+'" cy="'+f.sy(y)+'" r="5.5"/>';
     const right = f.sx(c) > W-150; s += '<text class="mk" x="'+(f.sx(c)+(right?-10:10))+'" y="'+Math.max(f.sy(y)-8,38)+'" text-anchor="'+(right?'end':'start')+'">'+r4(y)+'</text>';
     fig.innerHTML = '<svg class="fig" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="פרבולה">'+s+'</svg>';
     out.textContent = r4(c);
-    rd.innerHTML = '<div class="rc"><span class="k">E[(X−c)²]</span><span class="v">'+r4(y)+'</span></div><div class="rc"><span class="k">Var(X)</span><span class="v">'+r4(V)+'</span></div><div class="rc"><span class="k">(E[X] − c)²</span><span class="v">'+r4((m-c)**2)+'</span></div>';
-    vd.innerHTML = Math.abs(c-m) < 0.13 ? 'c שווה לתוחלת: המחובר <bdi>(E[X]−c)²</bdi> מתאפס, ונשארת בדיוק השונות. זו נקודת המינימום.' : 'c רחוק <bdi>'+r4(Math.abs(c-m))+'</bdi> מהתוחלת, ולכן הערך גבוה מהשונות ב־<bdi>(E[X]−c)² = '+r4((m-c)**2)+'</bdi>.';
+    rd.innerHTML = '<div class="rc"><span class="k">𝔼(X−c)²</span><span class="v">'+r4(y)+'</span></div><div class="rc"><span class="k">V(X)</span><span class="v">'+r4(V)+'</span></div><div class="rc"><span class="k">(μ − c)²</span><span class="v">'+r4((m-c)**2)+'</span></div>';
+    vd.innerHTML = Math.abs(c-m) < 0.13 ? 'c שווה לתוחלת: המחובר <bdi>(μ−c)²</bdi> מתאפס, ונשארת בדיוק השונות. זו נקודת המינימום.' : 'c רחוק <bdi>'+r4(Math.abs(c-m))+'</bdi> מהתוחלת, ולכן הערך גבוה מהשונות ב־<bdi>(μ−c)² = '+r4((m-c)**2)+'</bdi>.';
   }
   inp.addEventListener('input', () => { c = +inp.value; draw(); });
   draw();
@@ -448,6 +448,6 @@ function renderSheet(){ const v = $('#v-sheet'); if (!v.childElementCount) v.app
 function showLab(id){
   $$('#labTabs .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lab===id)));
   $$('[data-labpane]').forEach(p => p.hidden = p.dataset.labpane !== id);
-  if (id==='lin') drawLin(); if (id==='lln') drawLLN(); if (id==='dist') drawDist(); if (id==='venn') drawVennLab();
+  if (id==='lin') drawLin(); if (id==='lln') drawLLN(); if (id==='dist') drawDist(); if (id==='venn') drawVennLab(); if (id==='tree') drawTree();
 }
 $$('#labTabs .chip').forEach(b => b.addEventListener('click', () => showLab(b.dataset.lab)));

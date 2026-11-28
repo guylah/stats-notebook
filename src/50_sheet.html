@@ -23,7 +23,7 @@
       <div class="kv">
         <span>הגדרה</span><span><m>X: Ω → ℝ</m></span>
         <span>פונקציית הסתברות</span><span><m>Pr(X = k)</m> לכל ערך <m>k</m></span>
-        <span>תנאים</span><span><m>0 ≤ Pr(X=k) ≤ 1</m>, <m>Σ Pr(X=k) = 1</m></span>
+        <span>תנאים</span><span><m>0 ≤ p(k) ≤ 1</m>, <m>Σ p(k) = 1</m></span>
         <span>מאורע</span><span><m>{X = k}</m> = כל התוצאות שמקבלות את הערך k</span>
       </div>
     </div>
@@ -36,30 +36,30 @@
         <span>תכונות</span><span>לא יורדת · <m>0</m> ב־<m>−∞</m>, <m>1</m> ב־<m>∞</m> · רציפה מימין · מדרגות</span>
       </div>
     </div>
-    <div class="box def"><span class="lab">6 · תוחלת ושונות</span>
+    <div class="box def"><span class="lab">6 · תוחלת ושונות (בדף הנוסחאות: E[X], Var(X))</span>
       <div class="kv">
-        <span>תוחלת</span><span><m>E[X] = Σ k·Pr(X=k)</m></span>
-        <span>פונקציה</span><span><m>E[g(X)] = Σ g(k)·Pr(X=k)</m></span>
-        <span>שונות</span><span><m>Var(X) = E[(X−E[X])²] = E[X²] − (E[X])²</m></span>
-        <span>סטיית תקן</span><span><m>σ(X) = √Var(X)</m></span>
-        <span>זהות</span><span><m>E[(X−c)²] = Var(X) + (E[X]−c)²</m></span>
+        <span>תוחלת</span><span><m>𝔼(X) = Σ k·p(k)</m></span>
+        <span>פונקציה</span><span><m>𝔼(g(X)) = Σ g(k)·p(k)</m></span>
+        <span>שונות</span><span><m>V(X) = 𝔼[(X−𝔼(X))²] = 𝔼(X²) − (𝔼(X))²</m></span>
+        <span>סטיית תקן</span><span><m>σ(X) = √V(X)</m></span>
+        <span>זהות</span><span><m>𝔼((X−c)²) = V(X) + (𝔼(X)−c)²</m></span>
       </div>
     </div>
     <div class="box def"><span class="lab">6 · טרנספורמציה לינארית וסכומים</span>
       <div class="kv">
-        <span>תוחלת</span><span><m>E[aX+b] = aE[X] + b</m></span>
-        <span>שונות</span><span><m>Var(aX+b) = a²Var(X)</m></span>
+        <span>תוחלת</span><span><m>𝔼(aX+b) = a𝔼(X) + b</m></span>
+        <span>שונות</span><span><m>V(aX+b) = a²V(X)</m></span>
         <span>ס״ת</span><span><m>σ(aX+b) = |a|σ(X)</m></span>
-        <span>סכום</span><span><m>E[X+Y] = E[X]+E[Y]</m> תמיד</span>
-        <span>בלתי תלויים</span><span><m>Var(X+Y) = Var(X)+Var(Y)</m></span>
-        <span>הצלחות</span><span><m>E[K] = np</m>, <m>Var(K) = np(1−p)</m></span>
+        <span>סכום</span><span><m>𝔼(X+Y) = 𝔼(X)+𝔼(Y)</m> תמיד</span>
+        <span>בלתי תלויים</span><span><m>V(X+Y) = V(X)+V(Y)</m></span>
+        <span>הצלחות</span><span><m>𝔼(K) = np</m>, <m>V(K) = np(1−p)</m></span>
       </div>
     </div>
     <div class="box tip"><span class="lab">המתכון לפונקציית הסתברות</span>
       <ol class="steps">
         <li><span>כל הערכים של X, מהקטן לגדול</span></li>
         <li><span>לכל ערך: מאורע, ואז ספירה / עץ / משלים</span></li>
-        <li><span>טבלה: k ו־<m>Pr(X=k)</m></span></li>
+        <li><span>טבלה: k ו־<m>p(k)</m></span></li>
         <li><span>בדיקה: הסכום 1</span></li>
       </ol>
     </div>
@@ -67,14 +67,14 @@
       <div class="tbl-wrap"><table>
         <thead><tr><th class="n">k</th><th class="n">Pr</th><th class="n">k·Pr</th><th class="n">k²·Pr</th><th class="n">F(k)</th></tr></thead>
         <tbody><tr><td class="n">…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td></tr>
-        <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">E[X]</td><td class="n">E[X²]</td><td></td></tr></tbody>
+        <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">𝔼(X)</td><td class="n">𝔼(X²)</td><td></td></tr></tbody>
       </table></div>
     </div>
     <div class="box trap"><span class="lab">המלכודות הנפוצות</span>
       <ul>
         <li>״רק A״ זה <m>A ∩ B̄</m>, לא <m>A</m>. ״או״ כולל גם את שניהם</li>
         <li>הוצאה בלי החזרה: <m>3·2</m>, לא <m>3·3</m>. ובזוג סדור <m>(3,5) ≠ (5,3)</m></li>
-        <li><m>E[X²] ≠ (E[X])²</m></li>
+        <li><m>𝔼(X²) ≠ (𝔼(X))²</m></li>
         <li>F נכתבת בתחומים: <m>a ≤ x &lt; b</m>, כולל <m>x &lt; min</m> ו־<m>x ≥ max</m></li>
         <li>נקודה מלאה משמאל למדרגה, עיגול ריק מימין</li>
         <li><m>&lt;</m> מול <m>≤</m>: האם הקצה נכלל?</li>

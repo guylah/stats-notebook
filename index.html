@@ -444,6 +444,14 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
 .solbox m,.tfs m,.tfw m,.verd m,.qt m,.opt m,.kv m{white-space:normal}
 @media (max-width:600px){ m{white-space:normal} }
 .sq2.static .c{display:grid;place-items:center;cursor:default}
+#tSvg text{font-family:var(--f-body,inherit);unicode-bidi:plaintext}
+#tSvg .tedge{stroke:var(--muted);stroke-width:1.6}
+#tSvg .tedge.hit{stroke:var(--accent);stroke-width:2.4}
+#tSvg .tnode{fill:var(--ink)}
+#tSvg text.tp{font-family:var(--f-math);font-size:13px;fill:var(--muted)}
+#tSvg text.tn{font-size:14px;fill:var(--ink)}
+#tSvg text.tn.hit,#tSvg text.tprod.hit{fill:var(--accent);font-weight:700}
+#tSvg text.tprod{font-family:var(--f-math);font-size:14px;fill:var(--muted)}
 </style>
 <body>
 <div dir="rtl" lang="he">
@@ -516,7 +524,7 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
       <li><span>אחרי כל יחידה: המעבדה של הנושא, ושאלות בתרגול. ״שאלות שטעיתי״ אוסף את מה שצריך לחזור עליו.</span></li>
       <li><span>בבעיות הבחינה בוחרים בכל שלב את הצעד הבא, עד שהפתרון שלם. ככה לומדים את הדרך, לא רק את התשובה.</span></li>
     </ol>
-    <p class="small muted">הסימון לפי המצגות: <m>Pr</m>, <m>p(k)</m>, <m>Supp(X)</m>, <m>F(t)</m>, <m>𝔼(X)</m>, <m>V(X)</m>. בדף הנוסחאות של הבחינה כתוב <m>E[X]</m> ו־<m>Var(X)</m>: זה אותו דבר.</p>
+    <p class="small muted">הסימון לפי המצגות: <m>Pr</m>, <m>p(k)</m>, <m>Supp(X)</m>, <m>F(t)</m>, <m>𝔼(X)</m>, <m>V(X)</m>. בדף הנוסחאות של הבחינה כתוב <m>𝔼(X)</m> ו־<m>V(X)</m>: זה אותו דבר.</p>
   </div>
 </section>
 
@@ -539,6 +547,7 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
     <p class="muted">כלים שמחשבים לבד. משנים, לוחצים ורואים את התשובה עם כל שלבי החישוב.</p>
     <div class="lab-tabs" role="tablist" id="labTabs">
       <button class="chip" data-lab="venn" aria-pressed="true">ון והריבוע 2×2</button>
+      <button class="chip" data-lab="tree" aria-pressed="false">עץ ובייס</button>
       <button class="chip" data-lab="dist" aria-pressed="false">מעבדת התפלגות</button>
       <button class="chip" data-lab="urn" aria-pressed="false">מכונת הכד</button>
       <button class="chip" data-lab="ftr" aria-pressed="false">מאמן F</button>
@@ -565,6 +574,25 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
     <div id="vlBox"></div>
   </div>
 
+  <!-- tree & bayes lab -->
+  <div class="card lab" data-labpane="tree" hidden>
+    <div class="stack">
+      <h2>עץ הסתברויות ובייס</h2>
+      <p class="muted small">מגדירים תרחישים (חלוקה של Ω), את הסיכוי לכל תרחיש, ואת הסיכוי למאורע B בתוך כל תרחיש. המעבדה מציירת את העץ, מחשבת את <m>Pr(B)</m> בהסתברות השלמה, ואת <m>Pr(Aᵢ|B)</m> בבייס.</p>
+    </div>
+    <div class="row"><span class="small muted">דוגמאות:</span>
+      <button class="chip" data-tp="test">בדיקה למחלה</button>
+      <button class="chip" data-tp="fac">חוגים ותואר שני</button>
+      <button class="chip" data-tp="heat">שרב והפסקת חשמל</button>
+      <button class="chip" data-tp="mc">מבחן אמריקאי</button>
+    </div>
+    <div class="tbl-wrap"><table class="dtab"><thead><tr><th>תרחיש</th><th>Pr(Aᵢ)</th><th>Pr(B|Aᵢ)</th></tr></thead><tbody id="tRows"></tbody></table></div>
+    <div class="row"><span class="small muted">B =</span><input type="text" id="tBname" class="num" style="width:12rem;direction:rtl;text-align:right" aria-label="שם המאורע B"></div>
+    <div id="tCheck"></div>
+    <svg class="fig" id="tSvg" viewBox="0 0 640 300" role="img" aria-label="עץ הסתברויות"></svg>
+    <div class="out" id="tOut"></div>
+  </div>
+
   <!-- distribution lab -->
   <div class="card lab" data-labpane="dist" hidden>
     <div class="stack">
@@ -581,7 +609,7 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
     </div>
     <div class="grid2" style="align-items:start">
       <div class="stack">
-        <div class="tbl-wrap"><table class="dtab"><thead><tr><th>ערך k</th><th>Pr(X=k)</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
+        <div class="tbl-wrap"><table class="dtab"><thead><tr><th>ערך k</th><th>p(k)</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
         <div class="row"><button class="btn sm" id="dAdd" type="button">+ שורה</button><button class="btn sm ghost" id="dSort" type="button">למיין לפי k</button></div>
         <div id="dCheck"></div>
       </div>
@@ -637,7 +665,7 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
   <div class="card lab" data-labpane="lin" hidden>
     <div class="stack">
       <h2>מתיחה והזזה: <m>Y = aX + b</m></h2>
-      <p class="muted small">ההתפלגות של <m>X</m> מקווקווה באדום, של <m>Y</m> בכחול. הקו האדום הוא <m>E[Y]</m> והרצועה היא <m>E[Y] ± σ(Y)</m>. שימו לב מה משנה את הרוחב של הרצועה ומה רק מזיז אותה.</p>
+      <p class="muted small">ההתפלגות של <m>X</m> מקווקווה באדום, של <m>Y</m> בכחול. הקו האדום הוא <m>𝔼(Y)</m> והרצועה היא <m>𝔼(Y) ± σ(Y)</m>. שימו לב מה משנה את הרוחב של הרצועה ומה רק מזיז אותה.</p>
     </div>
     <div class="row" id="lBase"><span class="small muted">X הוא:</span>
       <button class="chip" data-lb="coins" aria-pressed="true">ראשים ב־3 הטלות</button>
@@ -654,10 +682,10 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
       <button class="chip" data-la="0" data-lbb="5">a=0</button>
     </div>
     <div class="read">
-      <div class="rc"><span class="k">E[X]</span><span class="v" id="lEX"></span></div>
-      <div class="rc"><span class="k">Var(X)</span><span class="v" id="lVX"></span></div>
-      <div class="rc"><span class="k">E[Y] = aE[X]+b</span><span class="v" id="lEY"></span></div>
-      <div class="rc"><span class="k">Var(Y) = a²Var(X)</span><span class="v" id="lVY"></span></div>
+      <div class="rc"><span class="k">𝔼(X)</span><span class="v" id="lEX"></span></div>
+      <div class="rc"><span class="k">V(X)</span><span class="v" id="lVX"></span></div>
+      <div class="rc"><span class="k">𝔼(Y) = a𝔼(X)+b</span><span class="v" id="lEY"></span></div>
+      <div class="rc"><span class="k">V(Y) = a²V(X)</span><span class="v" id="lVY"></span></div>
       <div class="rc"><span class="k">σ(Y) = |a|σ(X)</span><span class="v" id="lSY"></span></div>
     </div>
     <div class="verd info" id="lVerd"></div>
@@ -682,13 +710,13 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
       <button class="btn ghost" id="sReset" type="button">איפוס</button>
     </div>
     <div class="figs2">
-      <div><svg class="fig" id="sRun" viewBox="0 0 420 240" role="img" aria-label="הממוצע המצטבר"></svg><div class="figcap">הממוצע של כל ההגרלות עד עכשיו. הקו האדום: <m>E[X]</m></div></div>
+      <div><svg class="fig" id="sRun" viewBox="0 0 420 240" role="img" aria-label="הממוצע המצטבר"></svg><div class="figcap">הממוצע של כל ההגרלות עד עכשיו. הקו האדום: <m>𝔼(X)</m></div></div>
       <div><svg class="fig" id="sHist" viewBox="0 0 420 240" role="img" aria-label="שכיחות מול הסתברות"></svg><div class="figcap">צהוב: שכיחות יחסית. מסגרת כחולה: ההסתברות</div></div>
     </div>
     <div class="read">
       <div class="rc"><span class="k">מספר הגרלות</span><span class="v" id="sN">0</span></div>
       <div class="rc"><span class="k">ממוצע התוצאות</span><span class="v" id="sM">–</span></div>
-      <div class="rc"><span class="k">E[X]</span><span class="v" id="sE">–</span></div>
+      <div class="rc"><span class="k">𝔼(X)</span><span class="v" id="sE">–</span></div>
       <div class="rc"><span class="k">ההפרש</span><span class="v" id="sD">–</span></div>
     </div>
   </div>
@@ -1033,6 +1061,1153 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
 </section>
 </template>
 
+<!-- ================= UNIT 3 · week 3 ================= -->
+<template id="unit-3">
+<p class="intro muted">בשבוע 2 ראינו שבמרחב סימטרי הסתברות היא ספירה: <m>Pr(A) = |A|/|Ω|</m>. הבעיה היא שבניסויים אמיתיים יש אלפי תוצאות, ואי אפשר לרשום את כולן. קומבינטוריקה היא אוסף שיטות לספור בלי למנות אחד־אחד.</p>
+
+<section class="step" data-t="למה צריך לספור">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>במרחב שבו לכל התוצאות אותה הסתברות, כל שאלה הופכת לשתי ספירות: כמה תוצאות יש בכלל, וכמה מהן במאורע. השאלה היא רק איך לספור מהר ונכון.</p>
+  </div>
+  <div class="box def"><span class="lab">הנוסחה משבוע 2</span>
+    <p class="mb">Pr(A) = |A| / |Ω| &nbsp;&nbsp; (רק במרחב סימטרי)</p>
+  </div>
+  <div class="box ex"><span class="lab">השאלה שפותחת את השיעור</span>
+    <p>במבחן 5 נושאים. לכל נושא מכינים 3 שאלות, ובמבחן מופיעה שאלה אחת מכל נושא, באקראי. על תשובה נכונה מקבלים 20 נקודות. סטודנט יודע לענות על 2 מתוך 3 השאלות בכל נושא. מה הסיכוי שיקבל לפחות 80?</p>
+    <p>נפתור אותה עד הסוף בצעד 2, ושוב בסוף היחידה.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הנוסחה <m>|A|/|Ω|</m> עובדת <b>רק</b> כשכל התוצאות שוות הסתברות. סכום של שתי קוביות לא סימטרי: את 7 אפשר לקבל ב־6 דרכים ואת 2 רק בדרך אחת. במקרה כזה סופרים על הזוגות <m>(i,j)</m>, שהם כן שווי הסתברות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מטילים שתי קוביות. מה ההסתברות שהסכום הוא 7?</p>
+    <div class="tops">
+      <button data-fb="זה מניח שכל 11 הסכומים שווי הסתברות, וזה לא נכון."><m>1/11</m></button>
+      <button data-ok><m>6/36</m></button>
+      <button data-fb="יש יותר מזוג אחד: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1)."><m>1/36</m></button>
+    </div>
+    <div class="twhy" hidden><span>סופרים על 36 הזוגות הסדורים, שהם שווי הסתברות: 6 מהם נותנים 7.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="עקרון הכפל">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>ניסוי בכמה שלבים הוא כמו עץ: לכל ענף בשלב הראשון יש את אותם המשכים בשלב השני. מספר הענפים בסוף הוא מכפלה.</p>
+  </div>
+  <div class="box def"><span class="lab">עקרון הכפל</span>
+    <p>אם בשלב הראשון יש <m>n₁</m> אפשרויות, בשני <m>n₂</m>, וכן הלאה, אז מספר התוצאות הוא <m>n₁ · n₂ · ⋯ · n_k</m>. כשבכל שלב יש אותן <m>n</m> אפשרויות: <m>nᵏ</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">חוזרים לשאלת הנושאים</span>
+    <p><b>Ω:</b> בכל אחד מ־5 הנושאים נבחרת אחת מ־3 שאלות: <m>|Ω| = 3⁵ = 243</m> נוסחי מבחן, כולם שווי הסתברות.</p>
+    <p><b>A = לפחות 80 = לפחות 4 תשובות נכונות</b>. מפרקים לשני מקרים זרים:</p>
+    <ul>
+      <li>כל 5 נכונות: בכל נושא יצאה אחת מ־2 השאלות שהוא יודע: <m>2⁵ = 32</m>.</li>
+      <li>בדיוק 4 נכונות: בוחרים באיזה נושא הוא טועה (5 אפשרויות). שם יצאה השאלה היחידה שהוא לא יודע (1), ובשאר 4 הנושאים <m>2⁴ = 16</m>. סך הכל <m>5 · 1 · 16 = 80</m>.</li>
+    </ul>
+    <p class="mb">Pr(A) = (32 + 80) / 243 = 112/243 ≈ 0.461</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת: מי השלב ומי האפשרות</span>
+    <p>מקצים באקראי 4 מרצים ל־8 קבוצות. כל <b>קבוצה</b> בוחרת מרצה, ולכן יש 8 שלבים עם 4 אפשרויות: <m>4⁸ = 65,536</m>. התשובה <m>8⁴</m> מתאימה לשאלה אחרת: כל מרצה בוחר קבוצה אחת. שאל את עצמך מה נקבע בכל שלב.</p>
+  </div>
+  <div class="fill" data-ans="67600">
+    <p class="tq">קוד: שני הסימנים הראשונים הם אותיות לטיניות (26 אפשרויות), והשניים האחרונים ספרות (10 אפשרויות). כמה קודים שונים יש?</p>
+    <div class="twhy" hidden><span><m>26 · 26 · 10 · 10 = 67,600</m>. ארבעה שלבים, מכפילים את מספר האפשרויות בכל אחד.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="לסדר בשורה: n!">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>יש 6 מתרגלים ו־6 קבוצות. למתרגל הראשון יש 6 קבוצות לבחור. לשני נשארו 5, לשלישי 4, וכך הלאה עד האחרון, שנשארה לו קבוצה אחת. זה עקרון הכפל, רק שכל שלב ״לוקח״ אפשרות אחת מהבאים אחריו.</p>
+  </div>
+  <div class="box def"><span class="lab">עצרת</span>
+    <p class="mb">n! = n · (n − 1) · (n − 2) · ⋯ · 2 · 1</p>
+    <p>זה מספר הדרכים לסדר <m>n</m> איברים שונים בשורה. מוסכמה: <m>0! = 1</m> (יש דרך אחת לסדר אפס איברים).</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמאות מהשיעור</span>
+    <p>6 מתרגלים ל־6 קבוצות: <m>6! = 720</m>. שלושה פירות (תפוח, אגס, בננה) לאלון, בר וגיא, פרי לכל אחד: <m>3! = 6</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>עצרת גדלה מהר מאוד: <m>10! = 3,628,800</m>. אם יצא לך מספר ענק, זה לא בהכרח טעות. אבל אם האיברים <b>לא</b> כולם שונים (למשל ספרים זהים), סדר בשורה הוא כבר לא <m>n!</m>.</p>
+  </div>
+  <div class="try">
+    <p class="tq">בכמה דרכים אפשר לסדר 4 ספרים שונים על מדף?</p>
+    <div class="tops">
+      <button data-fb="זה 4·4: מניח שכל ספר יכול לחזור, וזה לא קורה בסידור."><m>16</m></button>
+      <button data-ok><m>24</m></button>
+      <button data-fb="זה 4+3+2+1. בעקרון הכפל מכפילים."><m>10</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>4! = 4·3·2·1 = 24</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="מדגם סדור בלי החזרה">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>יש 4 קבוצות ו־6 מתרגלים, ומתרגל לא יכול ללמד שתי קבוצות. מתחילים כמו עצרת (6, אחר כך 5, 4, 3), אבל <b>עוצרים</b> אחרי 4 שלבים.</p>
+  </div>
+  <div class="box def"><span class="lab">הנוסחה</span>
+    <p>מספר הדרכים לבחור <m>k</m> איברים מתוך <m>n</m> שונים, <b>כשהסדר חשוב ובלי החזרה</b>:</p>
+    <p class="mb">n · (n − 1) ⋯ (n − k + 1) = n! / (n − k)!</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמאות מהשיעור</span>
+    <p>4 קבוצות מתוך 6 מתרגלים: <m>6·5·4·3 = 360</m>. פרסי הצטיינות למקום ראשון, שני ושלישי מתוך 20 סטודנטים: <m>20·19·18 = 6,840</m>. המקומות שונים זה מזה, ואי אפשר לזכות פעמיים.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״הסדר חשוב״ פירושו שלכל מקום יש תפקיד אחר (ראשון ושני, קבוצה 1 וקבוצה 2). אם החלפת שני איברים נותנת תוצאה אחרת, הסדר חשוב.</p>
+  </div>
+  <div class="fill" data-ans="5040">
+    <p class="tq">קוד של 4 ספרות שונות זו מזו (0–9, בלי חזרה). כמה קודים אפשריים?</p>
+    <div class="twhy" hidden><span><m>10·9·8·7 = 10!/6! = 5,040</m>. עם חזרה היו <m>10⁴ = 10,000</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="מדגם לא סדור: המקדם הבינומי">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>עכשיו 3 פרסים <b>זהים</b> ל־20 סטודנטים. נשארת רק השאלה ״מי שלושת הזוכים״. הרשימה הסדורה סופרת כל שלישייה <m>3! = 6</m> פעמים (אותם שלושה, בכל הסדרים), ולכן מחלקים ב־6.</p>
+  </div>
+  <div class="box def"><span class="lab">המקדם הבינומי (״n בחר k״) · בדף הנוסחאות</span>
+    <p class="mb">(n choose k) = n! / (k! · (n − k)!)</p>
+    <p>זה מספר הדרכים לבחור <m>k</m> איברים מתוך <m>n</m>, <b>כשהסדר לא חשוב ובלי החזרה</b>: מספר <b>הקבוצות</b> בגודל <m>k</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמאות מהשיעור</span>
+    <p>שני מתרגלים מתוך שלושה (מורג, יובל, עומר) לשתי קבוצות באותה שעה: הרשימה הסדורה נותנת <m>3·2 = 6</m>, וכל זוג מופיע פעמיים: <m>6/2! = 3</m>.</p>
+    <p>שלושה קורסי בחירה מתוך חמישה: <m>(5 choose 3) = 120/(6·2) = 10</m>. שלושה פרסים זהים מתוך 20: <m>(20 choose 3) = 6,840/6 = 1,140</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>אם יש <b>תפקידים</b> (יו״ר, סגן) הסדר חשוב. אם כולם חברים שווים בוועדה, הסדר לא חשוב. אותה שאלה מילולית יכולה להיות כל אחד מהשניים, ולכן קוראים אותה פעמיים.</p>
+  </div>
+  <div class="try">
+    <p class="tq">בוחרים 2 נציגים מתוך 6 סטודנטים לוועדה, בלי תפקידים. כמה אפשרויות?</p>
+    <div class="tops">
+      <button data-fb="זה 6·5: סופר כל זוג פעמיים, כי ״דנה ואז גיא״ ו״גיא ואז דנה״ הם אותה ועדה."><m>30</m></button>
+      <button data-ok><m>15</m></button>
+      <button data-fb="זה 6·6 עם חזרה. אותו אדם לא יכול להיות פעמיים בוועדה."><m>36</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>(6 choose 2) = 30/2 = 15</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תכונות של n בחר k">
+  <div class="box def"><span class="lab">שלוש תכונות</span>
+    <ol class="steps">
+      <li><span><m>(n choose 0) = 1</m>: יש דרך אחת לא לבחור כלום.</span></li>
+      <li><span><m>(n choose 1) = n</m>: יש <m>n</m> דרכים לבחור איבר אחד.</span></li>
+      <li><span><m>(n choose k) = (n choose n−k)</m>: לבחור <m>k</m> שנכנסים זה כמו לבחור <m>n−k</m> שנשארים בחוץ.</span></li>
+    </ol>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה מהשיעור</span>
+    <p>20 סטודנטים: לא לחלק פרסים, דרך אחת. פרס אחד, 20 דרכים. 3 פרסים זהים או 17 פרסים זהים, אותו מספר: 1,140.</p>
+  </div>
+  <div class="box trap"><span class="lab">טריק חישוב</span>
+    <p>לא מחשבים עצרות גדולות. <m>(20 choose 3) = (20·19·18)/(3·2·1)</m>: במונה <m>k</m> גורמים יורדים, במכנה <m>k!</m>. וכש־<m>k</m> גדול, משתמשים בסימטריה: <m>(20 choose 17) = (20 choose 3)</m>.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מה <m>(10 choose 8)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>45</m></button>
+      <button data-fb="זה 10·9·…·3, מדגם סדור. צריך גם לחלק ב־8!, או פשוט להשתמש בסימטריה."><m>1,814,400</m></button>
+      <button data-fb="זה (10 choose 1)."><m>10</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>(10 choose 8) = (10 choose 2) = 10·9/2 = 45</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="מספירה להסתברות: ועדת ההוראה">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>כשבוחרים קבוצה מתוך שתי אוכלוסיות (דוקטורים ופרופסורים, לבנים ושחורים), בוחרים <b>בנפרד</b> מכל אחת, ומכפילים.</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה מהשיעור</span>
+    <p>במחלקה 25 חברי סגל: 9 דוקטורים ו־16 פרופסורים. בוחרים באקראי 4 לוועדת הוראה. מה ההסתברות לשני דוקטורים ושני פרופסורים?</p>
+    <ol class="steps">
+      <li><span><b>Ω:</b> ועדה היא קבוצה, בלי סדר: <m>|Ω| = (25 choose 4) = 12,650</m>.</span></li>
+      <li><span><b>A:</b> בוחרים 2 מ־9 הדוקטורים וגם 2 מ־16 הפרופסורים: <m>|A| = (9 choose 2)·(16 choose 2) = 36·120 = 4,320</m>.</span></li>
+      <li><span><b>Pr(A)</b> = <m>4,320/12,650 ≈ 0.34</m>.</span></li>
+    </ol>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת: אותה שיטה במונה ובמכנה</span>
+    <p>אם ספרת את <m>Ω</m> בלי סדר, גם את <m>A</m> סופרים בלי סדר. אפשר לספור הכל עם סדר, וזה ייתן אותה הסתברות, אבל אסור לערבב. בדוגמה של 3 לבנים ו־2 שחורים: בלי סדר <m>(3·2)/10 = 0.6</m>, ועם סדר (עץ) <m>3/5·2/4 + 2/5·3/4 = 0.6</m>.</p>
+  </div>
+  <div class="try">
+    <p class="tq">בכד 3 לבנים ו־2 שחורים. מוציאים 2 בלי החזרה. מה ההסתברות ששניהם לבנים?</p>
+    <div class="tops">
+      <button data-ok><m>0.3</m></button>
+      <button data-fb="זה עם החזרה: 0.6·0.6. בלי החזרה, אחרי לבן נשארו 2 לבנים מתוך 4."><m>0.36</m></button>
+      <button data-fb="זה מספר הזוגות הלבנים (3) חלקי 5. המכנה צריך להיות מספר כל הזוגות, 10."><m>0.6</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>(3 choose 2)/(5 choose 2) = 3/10</m>. או בעץ: <m>3/5 · 2/4 = 0.3</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="חלק סדור, חלק לא">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>בהרבה שאלות יש שני סוגי מקומות: תפקידים מיוחדים, ושאר החברים. מפרקים לשלבים, וכל שלב סופרים בשיטה שמתאימה לו.</p>
+  </div>
+  <div class="box ex"><span class="lab">שאלת הבונוס מהשיעור</span>
+    <p>ועדה של 5 פרופסורים מתוך 10, ובה יו״ר וסגן יו״ר. כמה הרכבים?</p>
+    <ol class="steps">
+      <li><span>יו״ר: 10 אפשרויות. סגן: 9 שנותרו. התפקידים שונים, ולכן זה סדור: <m>10·9 = 90</m>.</span></li>
+      <li><span>שלושת החברים הנותרים, בלי תפקידים: קבוצה מתוך 8 שנותרו, <m>(8 choose 3) = 56</m>.</span></li>
+      <li><span>עקרון הכפל: <m>90 · 56 = 5,040</m>.</span></li>
+    </ol>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>לבחור קודם 5 לוועדה (<m>(10 choose 5)</m>) ואז מתוכם יו״ר וסגן (<m>5·4</m>) נותן אותה תשובה: <m>252·20 = 5,040</m>. אם יצאו לך שתי תשובות שונות בשתי הדרכים, באחת מהן ספרת משהו פעמיים.</p>
+  </div>
+  <div class="fill" data-ans="30">
+    <p class="tq">מתוך 5 סטודנטים בוחרים נציג ראשי, ועוד 2 נציגים בלי תפקיד. כמה אפשרויות?</p>
+    <div class="twhy" hidden><span>נציג ראשי: 5 אפשרויות. שני הנוספים מתוך 4 שנותרו, בלי סדר: <m>(4 choose 2) = 6</m>. סך הכל <m>5·6 = 30</m>. מי שכתב 60 ספר את שני הנוספים עם סדר (<m>4·3 = 12</m>).</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="ארבעה סוגי דגימה: איך בוחרים נוסחה">
+  <div class="box def"><span class="lab">התמונה המלאה · מהשיעור</span>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>סוג הדגימה</th><th>מספר האפשרויות</th><th>דוגמה</th></tr></thead>
+      <tbody>
+        <tr><td>סדור, עם החזרה</td><td><m>nᵏ</m></td><td>קוד עם חזרות, הטלות קובייה</td></tr>
+        <tr><td>סדור, בלי החזרה</td><td><m>n!/(n−k)!</m></td><td>פרסים למקומות 1, 2, 3</td></tr>
+        <tr><td>לא סדור, בלי החזרה</td><td><m>(n choose k)</m></td><td>ועדה, יד קלפים</td></tr>
+        <tr><td>לא סדור, עם החזרה</td><td colspan="2">לא בקורס</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="box tip"><span class="lab">שתי שאלות שמכריעות</span>
+    <ol class="steps">
+      <li><span><b>האם הסדר חשוב?</b> אם מחליפים בין שני נבחרים, האם מתקבלת תוצאה אחרת?</span></li>
+      <li><span><b>האם יש החזרה?</b> האם אותו איבר יכול להיבחר שוב?</span></li>
+    </ol>
+  </div>
+  <div class="try">
+    <p class="tq">מגרילים 6 מספרים שונים מתוך 37 בלוטו (הסדר שבו יצאו לא משנה). איזו נוסחה?</p>
+    <div class="tops">
+      <button data-fb="המספרים לא חוזרים: אותו מספר לא יוצא פעמיים."><m>37⁶</m></button>
+      <button data-fb="זה סדור. בלוטו רק משנה אילו מספרים יצאו, לא באיזה סדר."><m>37!/31!</m></button>
+      <button data-ok><m>(37 choose 6)</m></button>
+    </div>
+    <div class="twhy" hidden><span>בלי סדר ובלי החזרה: מספר הקבוצות של 6 מתוך 37.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="״לפחות אחד״: דרך המשלים">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>״לפחות שניים ייוולדו באותו יום בשבוע״ כולל המון מקרים. המשלים, ״כולם ביום שונה״, הוא מקרה אחד שקל לספור.</p>
+  </div>
+  <div class="box def"><span class="lab">הכלל משבוע 2</span>
+    <p class="mb">Pr(לפחות …) = 1 − Pr(אף אחד …)</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>לשלושה אנשים יום הולדת ביום אקראי בשבוע (7 ימים, כל צירוף שווה הסתברות). <m>|Ω| = 7³ = 343</m>. ״כולם ביום שונה״: <m>7·6·5 = 210</m>. לכן:</p>
+    <p class="mb">Pr(לפחות שניים באותו יום) = 1 − 210/343 ≈ 0.388</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>לנסות לספור ״לפחות שניים״ ישירות מוביל כמעט תמיד לספירה כפולה: המקרה ״כל השלושה באותו יום״ נספר בכמה ״זוגות״. דרך המשלים מונעת את זה.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מטילים קובייה 3 פעמים. מה ההסתברות שיצא 6 לפחות פעם אחת?</p>
+    <div class="tops">
+      <button data-fb="זה 1/6+1/6+1/6, שסופר פעמיים את המקרים עם שני 6. חשב דרך המשלים."><m>1/2</m></button>
+      <button data-ok><m>1 − (5/6)³ ≈ 0.42</m></button>
+      <button data-fb="זה ״שלוש פעמים 6״."><m>(1/6)³</m></button>
+    </div>
+    <div class="twhy" hidden><span>המשלים הוא ״אף פעם לא 6״: <m>5³/6³ = 125/216</m>. לכן <m>1 − 125/216 = 91/216 ≈ 0.42</m>.</span></div>
+  </div>
+</section>
+</template>
+
+<!-- ================= UNIT 4 · week 4 ================= -->
+<template id="unit-4">
+<p class="intro muted">מידע חדש משנה הסתברויות. רופא מעדכן את הסיכוי למחלה אחרי בדיקה, משקיע מעדכן את הסיכוי למיתון אחרי נתון אבטלה. ביחידה הזו לומדים לחשב את העדכון הזה: הסתברות מותנית, כלל הכפל, נוסחת ההסתברות השלמה ונוסחת בייס. כל ארבעתן בדף הנוסחאות, והן מופיעות כמעט בכל בחינה.</p>
+
+<section class="step" data-t="מידע חדש מקטין את מרחב המדגם">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>הטלנו קובייה הוגנת ועוד לא ראינו את התוצאה. חבר שהציץ אומר: ״זה לא 1 וזה לא 6״. עכשיו נשארו רק 4 תוצאות אפשריות, והן עדיין שוות סיכוי. לכן הסיכוי ל־4 עלה מ־<m>1/6</m> ל־<m>1/4</m>.</p>
+  </div>
+  <div class="box def"><span class="lab">הרעיון</span>
+    <p>מידע ש־B קרה <b>מצמצם</b> את מרחב המדגם ל־B. התוצאות מחוץ ל־B נמחקות, וההסתברויות של מה שנשאר ״מנופחות״ כך שיסתכמו שוב ל־1.</p>
+  </div>
+  <div class="box ex"><span class="lab">הקובייה</span>
+    <p>לפני המידע: <m>Ω = {1,…,6}</m>, ו־<m>Pr(4) = 1/6</m>. אחרי המידע: <m>B = {2,3,4,5}</m>, ובתוכו <m>Pr(4|B) = 1/4</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>המידע לא תמיד משנה את ההסתברות. אם החבר היה אומר ״יצא מספר זוגי״, הסיכוי ל־4 היה עולה ל־<m>1/3</m>. אבל הסיכוי ל״קטן מ־7״ נשאר 1 בכל מקרה.</p>
+  </div>
+  <div class="try">
+    <p class="tq">ידוע שבקובייה יצא מספר זוגי. מה ההסתברות שיצא 4?</p>
+    <div class="tops">
+      <button data-fb="זו ההסתברות לפני המידע."><m>1/6</m></button>
+      <button data-ok><m>1/3</m></button>
+      <button data-fb="4 הוא אחד משלושה מספרים זוגיים, לא אחד משניים."><m>1/2</m></button>
+    </div>
+    <div class="twhy" hidden><span>המרחב המצומצם הוא <m>{2,4,6}</m>, שלוש תוצאות שוות. אחת מהן היא 4.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="הגדרה: Pr(A|B)">
+  <div class="box def"><span class="lab">הגדרה · בדף הנוסחאות</span>
+    <p class="mb">Pr(A|B) = Pr(A ∩ B) / Pr(B) &nbsp;&nbsp; (מוגדרת רק כאשר Pr(B) &gt; 0)</p>
+    <p>קוראים: ״ההסתברות של A <b>בהינתן</b> B״. B הופך למרחב המדגם החדש, ומתוכו מסתכלים רק על החלק ש־A מכסה.</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה מהשיעור · הריבוע מהשבוע 2</span>
+    <p>הסיכוי להיכשל בחדו״א (A) הוא 0.2, בסטטיסטיקה (B) 0.15, ובשניהם 0.08. מה הסיכוי להיכשל בסטטיסטיקה אם ידוע שנכשלת בחדו״א?</p>
+    <p class="mb">Pr(B|A) = Pr(A ∩ B) / Pr(A) = 0.08 / 0.2 = 0.4</p>
+    <p>הרבה מעל <m>Pr(B) = 0.15</m>: כישלון בחדו״א הוא ״סימן״ לסיכון גבוה יותר בסטטיסטיקה.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת: הכיוון חשוב</span>
+    <p><m>Pr(A|B)</m> ו־<m>Pr(B|A)</m> הם מספרים שונים, עם מכנים שונים. כאן <m>Pr(A|B) = 0.08/0.15 ≈ 0.53</m>, ואילו <m>Pr(B|A) = 0.4</m>. מה שאחרי הקו הוא מה שידוע, והוא במכנה.</p>
+  </div>
+  <div class="try">
+    <p class="tq">באותם נתונים: מה ההסתברות להיכשל בחדו״א, אם ידוע שנכשלת בסטטיסטיקה?</p>
+    <div class="tops">
+      <button data-fb="זה Pr(B|A). כאן הידוע הוא הכישלון בסטטיסטיקה, ולכן Pr(B) במכנה."><m>0.4</m></button>
+      <button data-ok><m>0.08/0.15 ≈ 0.53</m></button>
+      <button data-fb="זו Pr(A) בלי התחשבות במידע."><m>0.2</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>Pr(A|B) = Pr(A∩B)/Pr(B) = 0.08/0.15 ≈ 0.533</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תרגיל: מעשנים באוכלוסייה">
+  <div class="box ex"><span class="lab">מהשיעור</span>
+    <p>באוכלוסייה 40% גברים ו־60% נשים. 25% מעשנים, ו־15% הם גם גברים וגם מעשנים. בוחרים אדם באקראי.</p>
+  </div>
+  <p>הדרך הכי בטוחה היא <b>למלא את הריבוע 2×2</b> (כמו בשבוע 2), ורק אז לחלק:</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th>גבר <m>M</m></th><th>אישה <m>M̄</m></th><th>סה״כ</th></tr></thead>
+    <tbody>
+      <tr><td>מעשן <m>S</m></td><td class="n">0.15</td><td class="n">0.10</td><td class="n">0.25</td></tr>
+      <tr><td>לא מעשן <m>S̄</m></td><td class="n">0.25</td><td class="n">0.50</td><td class="n">0.75</td></tr>
+      <tr class="tot"><td>סה״כ</td><td class="n">0.40</td><td class="n">0.60</td><td class="n">1</td></tr>
+    </tbody>
+  </table></div>
+  <p>עכשיו כל הסתברות מותנית היא תא חלקי השורה או העמודה של מה שידוע: <m>Pr(S|M) = 0.15/0.4 = 0.375</m>, <m>Pr(M|S) = 0.15/0.25 = 0.6</m>.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״15% גברים מעשנים״ הוא <b>חיתוך</b> (<m>Pr(M ∩ S)</m>), לא הסתברות מותנית. ״15% מהגברים מעשנים״ היה <m>Pr(S|M)</m>. קרא את הניסוח בזהירות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מה ההסתברות שאדם מעשן, אם ידוע שהיא אישה?</p>
+    <div class="tops">
+      <button data-fb="זה החיתוך Pr(S ∩ M̄). צריך לחלק בסך הנשים, 0.6."><m>0.10</m></button>
+      <button data-ok><m>1/6 ≈ 0.167</m></button>
+      <button data-fb="זו Pr(M̄|S): מבין המעשנים, כמה נשים. כאן הכיוון הפוך."><m>0.4</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>Pr(S|M̄) = 0.10/0.60 = 1/6</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="כל חוקי ההסתברות עובדים גם בהתניה">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>בהינתן B, מקבלים מרחב הסתברות חדש לגמרי. לכן כל מה שלמדנו בשבוע 2 עובד בתוכו, כל עוד <b>כולם מותנים באותו B</b>.</p>
+  </div>
+  <div class="box def"><span class="lab">דוגמאות</span>
+    <p class="mb">Pr(Ā|B) = 1 − Pr(A|B)</p>
+    <p class="mb">Pr(A ∪ C | B) = Pr(A|B) + Pr(C|B) − Pr(A ∩ C | B)</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>המשלים הוא בצד <b>שמאל</b> של הקו: <m>Pr(Ā|B) = 1 − Pr(A|B)</m>. אבל <m>Pr(A|B̄)</m> הוא לא <m>1 − Pr(A|B)</m>. שם שינינו את מה שידוע, וזה מרחב אחר.</p>
+  </div>
+  <div class="try">
+    <p class="tq">אם <m>Pr(A|B) = 0.3</m>, מה בהכרח נכון?</p>
+    <div class="tops">
+      <button data-ok><m>Pr(Ā|B) = 0.7</m></button>
+      <button data-fb="שינית את מה שידוע. Pr(A|B̄) יכול להיות כל מספר."><m>Pr(A|B̄) = 0.7</m></button>
+      <button data-fb="זה הכיוון ההפוך, ואין סיבה שיהיה שווה."><m>Pr(B|A) = 0.3</m></button>
+    </div>
+    <div class="twhy" hidden><span>בתוך אותו מרחב מותנה, A ו־Ā מכסים הכל: <m>0.3 + 0.7 = 1</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="כלל הכפל">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>בניסוי בשלבים, בדרך כלל יודעים מה קורה <b>בהינתן</b> השלב הקודם. כלל הכפל הופך את ההגדרה: במקום לחשב הסתברות מותנית מחיתוך, מחשבים חיתוך מהסתברות מותנית.</p>
+  </div>
+  <div class="box def"><span class="lab">כלל הכפל</span>
+    <p class="mb">Pr(A ∩ B) = Pr(A) · Pr(B|A) = Pr(B) · Pr(A|B)</p>
+    <p>ולשלושה מאורעות ויותר, כל מאורע מותנה בכל מה שקרה לפניו:</p>
+    <p class="mb">Pr(A ∩ B ∩ C) = Pr(A) · Pr(B|A) · Pr(C|A ∩ B)</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמאות מהשיעור</span>
+    <p>בכד 5 אדומים ו־4 שחורים. מוציאים שניים בלי החזרה. שניהם אדומים: <m>5/9 · 4/8 = 5/18</m>. אחרי אדום ראשון נשארו 8 כדורים, מתוכם 4 אדומים.</p>
+    <p>לסיים שנה א׳ בהסתברות 0.8, את שנה ב׳ (בהינתן שסיימת א׳) 0.9, ואת ג׳ (בהינתן א׳ וב׳) 0.95: <m>0.8 · 0.9 · 0.95 = 0.684</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>בלי החזרה, ההסתברות בשלב השני תלויה במה שיצא בראשון. מי שכותב <m>5/9 · 5/9</m> חישב כאילו יש החזרה.</p>
+  </div>
+  <div class="fill" data-ans="0.1">
+    <p class="tq">בכד 3 אדומים ו־2 שחורים. מוציאים שלושה בלי החזרה. מה ההסתברות שיצאו ש־ש־א, בסדר הזה? (שבר עשרוני)</p>
+    <div class="twhy" hidden><span><m>2/5 · 1/4 · 3/3 = 6/60 = 0.1</m>. אחרי שני שחורים נשארו רק אדומים.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="עץ הסתברויות">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>עץ הוא ציור של כלל הכפל. כל ענף מסומן בהסתברות <b>המותנית</b> של השלב שלו, ומכפילים לאורך המסלול. מסלולים שונים הם מאורעות זרים, ולכן את ההסתברויות שלהם <b>מחברים</b>.</p>
+  </div>
+  <div class="box def"><span class="lab">שני כללים בעץ</span>
+    <ol class="steps">
+      <li><span><b>לאורך מסלול:</b> מכפילים (כלל הכפל).</span></li>
+      <li><span><b>בין מסלולים:</b> מחברים (מאורעות זרים).</span></li>
+    </ol>
+    <p>בדיקה: ההסתברויות שיוצאות מכל צומת מסתכמות ל־1, וגם כל המסלולים יחד מסתכמים ל־1.</p>
+  </div>
+  <div class="box ex"><span class="lab">הכד מהצעד הקודם</span>
+    <p>ההסתברות ששני הכדורים <b>באותו צבע</b>: אדום־אדום <m>5/9·4/8 = 20/72</m>, ועוד שחור־שחור <m>4/9·3/8 = 12/72</m>. סך הכל <m>32/72 = 4/9</m>.</p>
+  </div>
+  <p class="small">ב<a href="#labs" data-golab="tree">מעבדת העץ ובייס</a> בונים עץ עם מספרים משלך, ורואים את כל המסלולים.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>על הענף בשלב השני כותבים <m>Pr(B|A)</m>, לא <m>Pr(B)</m>. אם כתבת על הענף את ההסתברות הכללית, בנית עץ של ניסוי בלתי תלוי, וזה מקרה פרטי.</p>
+  </div>
+  <div class="try">
+    <p class="tq">באותו כד (5 אדומים, 4 שחורים, שניים בלי החזרה): מה ההסתברות ש<b>הכדור השני</b> אדום?</p>
+    <div class="tops">
+      <button data-fb="זה רק המסלול אדום־אדום. גם שחור־אדום נגמר באדום שני."><m>20/72</m></button>
+      <button data-ok><m>5/9</m></button>
+      <button data-fb="זה מניח שיצא אדום ראשון. לא ידוע מה יצא ראשון."><m>4/8</m></button>
+    </div>
+    <div class="twhy" hidden><span>אדום־אדום <m>20/72</m> ועוד שחור־אדום <m>4/9·5/8 = 20/72</m>: <m>40/72 = 5/9</m>. מפתיע? לפני שראית את הראשון, השני ״אדום בסיכוי רגיל״.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="נוסחת ההסתברות השלמה">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>כשהסיכוי למאורע תלוי בתרחיש (באיזה חוג הסטודנט, איזה מטבע נבחר), מחשבים אותו בכל תרחיש בנפרד, ושוקלים לפי הסיכוי לכל תרחיש. זה ממוצע משוקלל.</p>
+  </div>
+  <div class="box def"><span class="lab">הנוסחה · בדף הנוסחאות</span>
+    <p>אם <m>A₁, …, Aₙ</m> זרים זה לזה ומכסים יחד את <m>Ω</m> (חלוקה), אז לכל מאורע B:</p>
+    <p class="mb">Pr(B) = Pr(B|A₁)·Pr(A₁) + Pr(B|A₂)·Pr(A₂) + ⋯ + Pr(B|Aₙ)·Pr(Aₙ)</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: מי ממשיך לתואר שני</span>
+    <p>באוניברסיטה: משפטים 50% מהסטודנטים, מנהל עסקים 40%, כלכלה 10%. ממשיכים לתואר שני: 20% במשפטים, 30% במנהל עסקים, 25% בכלכלה.</p>
+    <p class="mb">Pr(B) = 0.5·0.2 + 0.4·0.3 + 0.1·0.25 = 0.1 + 0.12 + 0.025 = 0.245</p>
+    <p>בעץ: כל חוג הוא ענף ראשון, ״ממשיך״ הוא ענף שני, וסוכמים את שלושת המסלולים שנגמרים ב״ממשיך״.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>התרחישים חייבים להיות <b>חלוקה</b>: זרים ומכסים הכל. אם ההסתברויות שלהם לא מסתכמות ל־1, שכחת תרחיש. במועד א׳ תשפ״ד (שאלה 1ג) זה ״יום שרב״ (0.1) מול ״יום רגיל״ (0.9).</p>
+  </div>
+  <div class="fill" data-ans="0.17">
+    <p class="tq">מתוך מועד א׳ תשפ״ד: הסיכוי ליום שרב קיצוני הוא 0.1. ביום שרב הסיכוי להפסקת חשמל 0.8, וביום רגיל 0.1. מה הסיכוי להפסקת חשמל?</p>
+    <div class="twhy" hidden><span><m>0.8·0.1 + 0.1·0.9 = 0.08 + 0.09 = 0.17</m>, בדיוק כמו בפתרון הרשמי.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="נוסחת בייס: להפוך את כיוון ההתניה">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>לרוב יודעים את ״הכיוון הטבעי״: בהינתן מחלה, מה הסיכוי לבדיקה חיובית. אבל השאלה שמעניינת היא ההפוכה: בהינתן בדיקה חיובית, מה הסיכוי למחלה. בייס עושה את ההיפוך.</p>
+  </div>
+  <div class="box def"><span class="lab">הנוסחה · בדף הנוסחאות</span>
+    <p class="mb">Pr(A|B) = Pr(B|A) · Pr(A) / Pr(B)</p>
+    <p>ההוכחה בשורה אחת: כלל הכפל בשני הכיוונים נותן <m>Pr(A|B)·Pr(B) = Pr(A ∩ B) = Pr(B|A)·Pr(A)</m>. את <m>Pr(B)</m> במכנה מחשבים כמעט תמיד בהסתברות השלמה.</p>
+  </div>
+  <div class="box ex"><span class="lab">חוזרים לחוגים</span>
+    <p>סטודנט ממשיך לתואר שני. מה ההסתברות שהוא מכלכלה?</p>
+    <p class="mb">Pr(כלכלה|ממשיך) = 0.25·0.1 / 0.245 ≈ 0.102</p>
+    <p>בעץ: המסלול ״כלכלה וממשיך״ חלקי סכום כל המסלולים שנגמרים ב״ממשיך״.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>המונה בבייס הוא <b>מסלול אחד</b> בעץ, והמכנה הוא <b>כל</b> המסלולים שמגיעים ל־B. מי שמחלק ב־<m>Pr(A)</m> במקום ב־<m>Pr(B)</m> חישב את <m>Pr(B|A)</m> מחדש.</p>
+  </div>
+  <div class="try">
+    <p class="tq">באותם נתונים: מה ההסתברות שסטודנט שממשיך לתואר שני הוא ממשפטים?</p>
+    <div class="tops">
+      <button data-fb="זו Pr(ממשיך|משפטים), הכיוון הטבעי. רוצים את ההפוך."><m>0.2</m></button>
+      <button data-fb="זו Pr(משפטים) לפני המידע."><m>0.5</m></button>
+      <button data-ok><m>0.1/0.245 ≈ 0.41</m></button>
+    </div>
+    <div class="twhy" hidden><span>המסלול משפטים־ממשיך הוא <m>0.5·0.2 = 0.1</m>. חלקי <m>0.245</m>: בערך <m>0.408</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="הבדיקה למחלה הנדירה">
+  <div class="box ex"><span class="lab">מהשיעור</span>
+    <p>לבדיקה של מחלה נדירה יש 95% דיוק: חולה מקבל תשובה חיובית בהסתברות 0.95, ובריא מקבל תשובה שלילית בהסתברות 0.95. הסיכוי לחלות הוא 1 ל־1,000. קיבלת תשובה חיובית. מה הסיכוי שאתה חולה?</p>
+    <ol class="steps">
+      <li><span><b>מאורעות:</b> <m>A</m> = חולה, <m>B</m> = בדיקה חיובית. <m>Pr(A) = 0.001</m>, <m>Pr(B|A) = 0.95</m>, <m>Pr(B|Ā) = 0.05</m>.</span></li>
+      <li><span><b>המכנה בהסתברות שלמה:</b> <m>Pr(B) = 0.95·0.001 + 0.05·0.999 ≈ 0.0509</m>.</span></li>
+      <li><span><b>בייס:</b> <m>Pr(A|B) = 0.00095/0.0509 ≈ 0.019</m>.</span></li>
+    </ol>
+    <p>פחות מ־2%! על כל חולה אמיתי שמקבל ״חיובי״, יש כ־50 בריאים שקיבלו ״חיובי״ בטעות, כי יש הרבה יותר בריאים.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת שגם רופאים נופלים בה</span>
+    <p>האינטואיציה אומרת ״הבדיקה מדויקת ב־95%, אז הסיכוי 95%״. זה בלבול בין <m>Pr(B|A)</m> ל־<m>Pr(A|B)</m>. במחקר הרווארד מ־1978 (שהוצג בשיעור), רוב הרופאים טעו בדיוק כך.</p>
+  </div>
+  <div class="fill" data-ans="0.857">
+    <p class="tq">במבחן אמריקאי עם 4 תשובות, סטודנט יודע 60% מהחומר, ובשאר מנחש באקראי. ענה נכון על שאלה. מה ההסתברות שבאמת ידע? (3 ספרות אחרי הנקודה)</p>
+    <div class="twhy" hidden><span><m>Pr(נכון) = 1·0.6 + ¼·0.4 = 0.7</m>, ולכן <m>Pr(ידע|נכון) = 0.6/0.7 ≈ 0.857</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="מונטי הול">
+  <div class="box ex"><span class="lab">מהשיעור</span>
+    <p>בשעשועון שלוש דלתות: מאחורי אחת מכונית, ומאחורי השתיים האחרות עזים. בחרת את דלת א׳. המנחה, שיודע איפה המכונית, פותח את דלת ב׳ ומראה עז. להחליף לג׳?</p>
+    <ol class="steps">
+      <li><span><m>A₁, A₂, A₃</m> = המכונית מאחורי א׳/ב׳/ג׳, כל אחת <m>1/3</m>. <m>B</m> = המנחה פתח את ב׳.</span></li>
+      <li><span>מה המנחה עושה בכל תרחיש: אם המכונית בא׳, הוא בוחר בין ב׳ לג׳ (<m>Pr(B|A₁) = ½</m>). אם בב׳, הוא לא יפתח אותה (<m>0</m>). אם בג׳, הוא חייב לפתוח את ב׳ (<m>1</m>).</span></li>
+      <li><span><m>Pr(B) = ½·⅓ + 0 + 1·⅓ = ½</m>, ולכן <m>Pr(A₁|B) = (½·⅓)/½ = ⅓</m> ו־<m>Pr(A₃|B) = ⅔</m>.</span></li>
+    </ol>
+    <p><b>להחליף</b>: זה מכפיל את הסיכוי לזכות.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״נשארו שתי דלתות, אז 50־50״ מתעלם מהמידע שבהתנהגות של המנחה. המנחה <b>לא</b> בוחר באקראי: הוא אף פעם לא פותח את דלת המכונית. זה מה שמשנה את ההסתברויות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">אם המנחה היה פותח דלת <b>באקראי</b> (ובמקרה הראה עז), מה היה הסיכוי שהמכונית בא׳?</p>
+    <div class="tops">
+      <button data-fb="זה כשהמנחה יודע ובוחר. כאן הוא בוחר באקראי, והסיפור משתנה.">⅓</button>
+      <button data-ok>½</button>
+      <button data-fb="אין סיבה שא׳ תהיה עדיפה.">⅔</button>
+    </div>
+    <div class="twhy" hidden><span>בפתיחה אקראית של ב׳ שהראתה עז: <m>Pr(B|A₁) = ½</m> ו־<m>Pr(B|A₃) = ½</m>. שני התרחישים נשארים שווים, ולכן ½ לכל אחד.</span></div>
+  </div>
+</section>
+</template>
+
+<!-- ================= UNIT 5 · week 5 ================= -->
+<template id="unit-5">
+<p class="intro muted">השבוע שני נושאים. קודם <b>אי־תלות</b>: מתי מידע על מאורע אחד לא משנה כלום לגבי מאורע אחר. אחר כך <b>משתנה מקרי</b>: מצמידים מספר לכל תוצאה, ושואלים על המספר. זה הבסיס לכל מה שנשאר בקורס, ולכן היחידה הזו ארוכה יותר, עם הרבה דוגמאות לבניית פונקציית הסתברות.</p>
+
+<section class="step" data-t="מידע שלא משנה כלום">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>שולפים קלף מחפיסה. ״יצא קלף אדום״ מכפיל את הסיכוי ללב (מ־¼ ל־½), כי כל הלבבות אדומים. אבל הוא <b>לא משנה</b> את הסיכוי למלך: גם בין האדומים, מלך הוא 1 מתוך 13.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · שבוע 5</span>
+    <p>A ו־B (עם <m>Pr(B) &gt; 0</m>) נקראים <b>בלתי תלויים</b> (ב״ת) אם <m>Pr(A|B) = Pr(A)</m>: הידיעה ש־B קרה לא משנה את ההסתברות של A. אחרת הם <b>תלויים</b>.</p>
+  </div>
+  <div class="box ex"><span class="lab">הקלפים מהשיעור</span>
+    <p>H = לב, K = מלך, R = אדום. <m>Pr(H) = 13/52 = ¼</m> אבל <m>Pr(H|R) = 13/26 = ½</m>: תלויים. <m>Pr(K) = 4/52 = 1/13</m> וגם <m>Pr(K|R) = 2/26 = 1/13</m>: בלתי תלויים.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>אי־תלות היא תכונה של <b>ההסתברויות</b>, לא של ״קשר סיבתי״. K ו־R קשורים בסיפור (יש מלכים אדומים), ובכל זאת הם בלתי תלויים, כי השיעור לא משתנה.</p>
+  </div>
+  <div class="try">
+    <p class="tq">שולפים קלף. האם ״יצא לב״ ו״יצאה תמונה (נסיך, מלכה, מלך)״ בלתי תלויים?</p>
+    <div class="tops">
+      <button data-ok>כן</button>
+      <button data-fb="חשב: Pr(תמונה) = 12/52 = 3/13, ובין 13 הלבבות יש 3 תמונות.">לא</button>
+    </div>
+    <div class="twhy" hidden><span><m>Pr(תמונה|לב) = 3/13 = Pr(תמונה)</m>. הלב לא משנה את השיעור של התמונות.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="הגדרה שקולה: מכפלה">
+  <div class="box def"><span class="lab">משפט · בדף הנוסחאות</span>
+    <p class="mb">A, B בלתי תלויים  ⇔  Pr(A ∩ B) = Pr(A) · Pr(B)</p>
+    <p><b>הוכחה:</b> בכיוון אחד, כלל הכפל משבוע 4: <m>Pr(A∩B) = Pr(B)·Pr(A|B) = Pr(B)·Pr(A)</m>. בכיוון השני, מחלקים ב־<m>Pr(B)</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">סימטריה</span>
+    <p>הנוסחה סימטרית ב־A ו־B. לכן אם <m>Pr(A|B) = Pr(A)</m>, אז גם <m>Pr(B|A) = Pr(B)</m> (כש־<m>Pr(A) &gt; 0</m>). זו בדיוק שאלה 4ג במבחן לדוגמה, והתשובה היא <b>כן</b>, עם ההוכחה הזו.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p><m>Pr(A∩B) = Pr(A)·Pr(B)</m> הוא <b>מבחן</b> לאי־תלות, לא כלל חישוב כללי. כלל הכפל הכללי הוא <m>Pr(A)·Pr(B|A)</m>, והוא מתקצר למכפלה רק כשהמאורעות ב״ת.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>Pr(A) = 0.5</m>, <m>Pr(B) = 0.4</m>, <m>Pr(A ∩ B) = 0.2</m>. האם A ו־B ב״ת?</p>
+    <div class="tops">
+      <button data-ok>כן</button>
+      <button data-fb="בדוק: 0.5 · 0.4 = 0.2.">לא</button>
+      <button data-fb="מספיק לבדוק את המכפלה.">אי אפשר לדעת</button>
+    </div>
+    <div class="twhy" hidden><span><m>0.5 · 0.4 = 0.2 = Pr(A∩B)</m>, ולכן ב״ת.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תלות נסתרת: שלושת המטבעות">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>שתי הטלות של <b>אותו</b> מטבע הוגן בלתי תלויות. אבל אם לא יודעים איזה מטבע בידינו, ההטלה הראשונה ״מרמזת״ עליו, וזה משנה את הציפייה מהשנייה.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור</span>
+    <p>בידך 3 מטבעות: שניים הוגנים, ובשלישי ״עץ״ בשני הצדדים. מוציאים מטבע באקראי ומטילים פעמיים. A₁ = עץ בראשונה, A₂ = עץ בשנייה.</p>
+    <ol class="steps">
+      <li><span>הסתברות שלמה לפי המטבע: <m>Pr(A₁) = Pr(A₂) = ⅔·½ + ⅓·1 = ⅔</m>.</span></li>
+      <li><span><m>Pr(A₁∩A₂) = ⅔·¼ + ⅓·1 = ½</m>.</span></li>
+      <li><span>אבל <m>Pr(A₁)·Pr(A₂) = 4/9 ≠ ½</m>: <b>תלויים</b>. <m>Pr(A₂|A₁) = ½ / ⅔ = ¾ &gt; ⅔</m>.</span></li>
+    </ol>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״כל הטלה לא משפיעה על הבאה״ נכון רק כשהמטבע ידוע. כשיש תרחיש נסתר (איזה מטבע, איזה ספר אבד, איזה דוכן), מאורעות שנראים נפרדים נעשים תלויים דרכו.</p>
+  </div>
+  <div class="try">
+    <p class="tq">באותו ניסוי: יצא עץ בהטלה הראשונה. האם הסיכוי שבידך המטבע המזויף עלה?</p>
+    <div class="tops">
+      <button data-ok>כן, מ־⅓ ל־½</button>
+      <button data-fb="עץ קורה תמיד במזויף, ורק בחצי מהמקרים בהוגן. זה מידע.">לא, נשאר ⅓</button>
+    </div>
+    <div class="twhy" hidden><span>בייס: <m>Pr(מזויף|A₁) = (1·⅓)/⅔ = ½</m>. בגלל זה הסיכוי לעץ שני עולה ל־¾.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="זרים הם תלויים">
+  <div class="box def"><span class="lab">מהשיעור</span>
+    <p>אם A ו־B זרים, ולשניהם הסתברות חיובית, הם <b>תמיד תלויים</b>: <m>Pr(A∩B) = 0</m>, אבל <m>Pr(A)·Pr(B) &gt; 0</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">בשפת ההתניה</span>
+    <p><m>Pr(B|A) = 0 ≠ Pr(B)</m>: אם A קרה, B כבר לא יכול לקרות. זו התלות הכי חזקה שיש.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת שחוזרת במבחנים</span>
+    <p>״זרים״ = לא יכולים לקרות יחד. ״ב״ת״ = מידע על אחד לא משנה את השני. אלה שני מושגים שונים, וכמעט הפוכים.</p>
+  </div>
+  <div class="tf">
+    <p class="tq">נכון או לא נכון?</p>
+    <div class="tfi" data-v="0" data-why="להפך: זרים עם הסתברות חיובית תמיד תלויים.">אם A ו־B זרים, הם בלתי תלויים</div>
+    <div class="tfi" data-v="1" data-why="כי Pr(A∩B) = Pr(A)·Pr(B) = 0·Pr(B) = 0, וזה תמיד מתקיים.">מאורע עם הסתברות 0 בלתי תלוי בכל מאורע</div>
+    <div class="tfi" data-v="1" data-why="זה ההגדרה השקולה: Pr(Ā∩B) = Pr(B) − Pr(A∩B) = Pr(B)(1 − Pr(A)).">אם A ו־B ב״ת, גם Ā ו־B ב״ת</div>
+  </div>
+</section>
+
+<section class="step" data-t="אי־תלות של כמה מאורעות">
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p><m>A₁, …, Aₙ</m> בלתי תלויים אם ההסתברות של <b>כל</b> חיתוך של חלק מהם היא מכפלת ההסתברויות, למשל <m>Pr(A₁∩A₂∩A₃) = Pr(A₁)Pr(A₂)Pr(A₃)</m> וגם <m>Pr(A₁∩A₃) = Pr(A₁)Pr(A₃)</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>שלוש הטלות של מטבע הוגן. <m>Aᵢ</m> = עץ בהטלה ה־i. <m>Pr(עץ בכולן) = ½·½·½ = ⅛</m>. מועד א׳ תשפ״ד שאלה 1ד: הסיכוי לשרב בכל 7 ימי השבוע, כשהימים ב״ת: <m>0.1⁷</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>בשאלות כמו ״לפחות פעם אחת ב־n ניסיונות ב״ת״, לא סוכמים. משתמשים במשלים ובמכפלה: <m>1 − (1−p)ⁿ</m>.</p>
+  </div>
+  <div class="fill" data-ans="0.4096">
+    <p class="tq">ההסתברות שמכונה תתקלקל ביום היא 0.2, באופן ב״ת בין הימים. מה ההסתברות שלא תתקלקל אף יום ב־4 ימים?</p>
+    <div class="twhy" hidden><span><m>0.8⁴ = 0.4096</m>. ולכן הסיכוי לפחות לתקלה אחת הוא <m>1 − 0.4096 = 0.5904</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="משתנה מקרי: מהתוצאה למספר">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>בוחרים סטודנט באקראי, אבל מעניין אותנו הגובה שלו. בוחרים משק בית, ומעניינת ההכנסה. הניסוי נותן תוצאה <m>ω</m>, והשאלה היא על <b>מספר</b> שנגזר ממנה.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · שבוע 5</span>
+    <p><b>משתנה מקרי</b> (מ״מ) הוא פונקציה ממרחב המדגם למספרים הממשיים: <m>X: Ω → ℝ</m>. לכל תוצאה <m>ω</m> מתאים מספר <m>X(ω)</m>. מסמנים באותיות <m>X, Y, Z</m>. ״משתנה״ כי הערך משתנה לפי התוצאה, ״מקרי״ כי התוצאה מקרית.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: מספר הבנות</span>
+    <p>בוחרים משפחה עם שני ילדים: <m>Ω = {FF, FM, MF, MM}</m> (לפי סדר הלידה), ארבע תוצאות שקולות. X = מספר הבנות: <m>X(FF) = 2</m>, <m>X(FM) = X(MF) = 1</m>, <m>X(MM) = 0</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>שתי תוצאות שונות יכולות לקבל את אותו ערך (FM ו־MF נותנות 1). הערכים של X הם <b>מספרים</b>, לא תוצאות, ולכן יש ל־X רק 3 ערכים, לא 4.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מטילים שתי קוביות. Y = התוצאה הגבוהה מבין השתיים. מה <m>Y((4,3))</m>?</p>
+    <div class="tops">
+      <button data-ok><m>4</m></button>
+      <button data-fb="זה הסכום, משתנה אחר (W)."><m>7</m></button>
+      <button data-fb="זו התוצאה עצמה. Y מתאים לה מספר."><m>(4,3)</m></button>
+    </div>
+    <div class="twhy" hidden><span>על אותו Ω מוגדרים משתנים רבים: לתוצאה <m>(4,3)</m>: <m>X₁ = 4</m>, <m>X₂ = 3</m>, <m>W = 7</m>, <m>Y = 4</m>, ומספר השישיות <m>Z = 0</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תומך ומשתנה בדיד">
+  <div class="box def"><span class="lab">הגדרה · שבוע 5</span>
+    <p>ה<b>תומך</b> של X הוא קבוצת הערכים שהמשתנה מקבל בהסתברות חיובית:</p>
+    <p class="mb">Supp(X) = {k ∈ ℝ : Pr(X = k) &gt; 0}</p>
+    <p>X <b>בדיד</b> אם אפשר לרשום את התומך ברשימה (סופית, או 1, 2, 3, …).</p>
+  </div>
+  <div class="box ex"><span class="lab">שתי קוביות</span>
+    <p>הסכום W: <m>Supp(W) = {2,…,12}</m>. הגבוה Y: <m>{1,…,6}</m>. מספר השישיות Z: <m>{0,1,2}</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת מהשיעור</span>
+    <p>בודקים כל ערך קיצוני: האם הוא <b>באמת</b> אפשרי? שולפים 9 קלפים מתוך 36 (2 עד 10 בכל סדרה). המספר הנמוך ביותר לא יכול להיות 9: צריך 9 קלפים מ־{9,10}, ויש רק 8. המינימום יכול להגיע לכל היותר ל־8.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מטילים מטבע 3 פעמים. T = מספר הפעמים שיצא עץ ברציפות (הרצף הכי ארוך). מה <m>Supp(T)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>{0,1,2,3}</m></button>
+      <button data-fb="פפפ נותן 0: אין אף עץ."><m>{1,2,3}</m></button>
+      <button data-fb="ב־3 הטלות אי אפשר רצף של 4."><m>{0,1,2,3,4}</m></button>
+    </div>
+    <div class="twhy" hidden><span>פפפ → 0, עפע → 1, עעפ → 2, עעע → 3. כל ארבעת הערכים אפשריים.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="פונקציית ההסתברות p(k)">
+  <div class="box def"><span class="lab">הגדרה · שבוע 5</span>
+    <p class="mb">p(k) = Pr(X = k)</p>
+    <p><m>{X = k}</m> הוא מאורע: קבוצת התוצאות שהמשתנה מתאים להן את k, כלומר <m>{ω ∈ Ω : X(ω) = k}</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">מספר הבנות</span>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>k</th><th class="n">0</th><th class="n">1</th><th class="n">2</th></tr></thead>
+      <tbody><tr><td><m>p(k)</m></td><td class="n">¼ (MM)</td><td class="n">½ (FM, MF)</td><td class="n">¼ (FF)</td></tr></tbody>
+    </table></div>
+    <p>לפחות בת אחת: <m>Pr(X ≥ 1) = p(1) + p(2) = ¾</m>. יותר בנות מבנים: <m>Pr(X &gt; 1) = p(2) = ¼</m>.</p>
+  </div>
+  <div class="pmfmini" data-d="0:1/4,1:1/2,2:1/4"></div>
+  <div class="box trap"><span class="lab">שתי התכונות · חובה לבדוק</span>
+    <p><m>0 ≤ p(k) ≤ 1</m> לכל k, ו־<m>Σ p(k) = 1</m> על התומך. הסיבה: המאורעות <m>{X = k}</m> זרים זה לזה, ואיחודם הוא Ω (חלוקה).</p>
+  </div>
+  <div class="try">
+    <p class="tq">האם זו פונקציית הסתברות? <m>p(0) = 0.3</m>, <m>p(1) = 0.5</m>, <m>p(2) = 0.3</m></p>
+    <div class="tops">
+      <button data-fb="כל אחת בין 0 ל־1, אבל בדוק את הסכום.">כן</button>
+      <button data-ok>לא</button>
+    </div>
+    <div class="twhy" hidden><span>הסכום 1.1. אם זה יוצא לך בתשובה, ספרת מסלול פעמיים.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="המתכון: ארבעה שלבים">
+  <div class="box tip"><span class="lab">בכל שאלה של ״בנו את פונקציית ההסתברות״</span>
+    <ol class="steps">
+      <li><span><b>תומך:</b> רושמים את כל הערכים של X, מהקטן לגדול, ובודקים את הקצוות.</span></li>
+      <li><span><b>הסתברויות:</b> לכל ערך, מתרגמים את <m>{X = k}</m> למאורע ומחשבים. ספירה כשכל התוצאות שוות (שבוע 3), עץ כשההסתברויות משתנות (שבוע 4), משלים כשזה קל יותר.</span></li>
+      <li><span><b>טבלה:</b> שורת k ושורת <m>p(k)</m>.</span></li>
+      <li><span><b>בדיקה:</b> הסכום בדיוק 1.</span></li>
+    </ol>
+  </div>
+  <div class="box ex"><span class="lab">חזרה משבוע 6: משחק הקלפים</span>
+    <p>שולפים קלף. תמונה (נסיך, מלכה, מלך): מרוויחים 10 ₪. אחרת: מפסידים 2 ₪. X = הרווח.</p>
+    <p><m>Supp(X) = {−2, 10}</m>. 12 קלפי תמונה מתוך 52: <m>p(10) = 12/52 = 3/13</m>, <m>p(−2) = 40/52 = 10/13</m>. בדיקה: <m>3/13 + 10/13 = 1</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הפסד נכתב כערך <b>שלילי</b> בתומך (<m>−2</m>), לא כ־2.</p>
+  </div>
+  <div class="fill" data-ans="1/3">
+    <p class="tq">מטילים קובייה. מרוויחים 3 ₪ אם יצא 5 או 6, ומפסידים 1 ₪ אחרת. X = הרווח. מה <m>p(3)</m>? (אפשר לכתוב שבר, למשל 1/2)</p>
+    <div class="twhy" hidden><span><m>Supp(X) = {−1, 3}</m>. <m>p(3) = Pr({5,6}) = 2/6 = 1/3</m>, ו־<m>p(−1) = 4/6 = 2/3</m>. הסכום 1.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="ספירה: המקסימום של שתי קוביות">
+  <p>Y = הגבוה מבין שתי קוביות. 36 זוגות שווי הסתברות, ולכן <m>p(k)</m> = (מספר הזוגות שהמקסימום שלהם k) חלקי 36. לחץ על ערך וראה אילו זוגות נותנים אותו:</p>
+  <div class="diegrid"></div>
+  <details class="think"><summary>למה בדיוק 2k − 1? ודרך שנייה דרך F</summary>
+    <p><b>צורת ר׳:</b> המקסימום הוא k כשהזוג בשורה k או בעמודה k, והמשבצת <m>(k,k)</m> משותפת: <m>k + k − 1 = 2k − 1</m> זוגות.</p>
+    <p><b>דרך F:</b> ״המקסימום לכל היותר k״ = שתי הקוביות לכל היותר k: <m>k²</m> זוגות. ״בדיוק k״ = <m>k² − (k−1)² = 2k − 1</m>. זה בדיוק ״גובה הקפיצה של F״, שנלמד בהמשך היחידה.</p>
+  </details>
+  <div class="try">
+    <p class="tq">מה <m>Pr(Y ≤ 4)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>16/36</m></button>
+      <button data-fb="זה p(4) בלבד: 2·4−1 = 7."><m>7/36</m></button>
+      <button data-fb="4/6 נכון לקובייה אחת. כאן שתיהן צריכות להיות ≤ 4."><m>24/36</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>4² = 16</m>, או בסכום: <m>1+3+5+7 = 16</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="עץ: כד שמוסיפים לו כדורים">
+  <p>תרגיל 6 שאלה 1 (חוברת פרק 5 שאלה 4): בכד 2 לבנים ו־1 שחור. מוציאים כדור, מחזירים אותו <b>ועוד כדור באותו צבע</b>, 3 פעמים. X = מספר הלבנים בכד בסוף.</p>
+  <ol class="steps">
+    <li><span><b>תומך:</b> כל לבן שיוצא מוסיף לבן, ולכן <m>X = 2 + </m>(הלבנים שהוצאו), <m>Supp(X) = {2,3,4,5}</m>.</span></li>
+    <li><span><b>עץ:</b> בכד 3, אחר כך 4, אחר כך 5 כדורים. ש־ש־ש: <m>⅓·2/4·3/5 = 6/60</m>.</span></li>
+    <li><span><b>טריק:</b> כל הסדרים עם אותו הרכב צבעים שווי הסתברות (ל־ש־ש = ש־ל־ש = ש־ש־ל = <m>4/60</m>). מכפילים במספר הסדרים.</span></li>
+  </ol>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>k</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th></tr></thead>
+    <tbody><tr><td><m>p(k)</m></td><td class="n">0.1</td><td class="n">0.2</td><td class="n">0.3</td><td class="n">0.4</td></tr></tbody>
+  </table></div>
+  <p class="small">ב<a href="#labs" data-golab="urn">מכונת הכד</a> רואים את כל 8 המסלולים, ואפשר לשנות כדורים ושיטת הוצאה.</p>
+  <div class="try">
+    <p class="tq">באותו כד, אבל עם החזרה <b>רגילה</b> (בלי כדור נוסף). מה <m>p(5)</m> עכשיו, כלומר 3 לבנים מתוך 3 הוצאות?</p>
+    <div class="tops">
+      <button data-fb="זה בכד שמוסיפים לו כדורים. עם החזרה רגילה ההסתברות קבועה ⅔."><m>0.4</m></button>
+      <button data-ok><m>(⅔)³ = 8/27</m></button>
+      <button data-fb="עם החזרה רגילה, מספר הלבנים בכד לא משתנה, אז X יהיה תמיד 2. אבל השאלה כאן על 3 לבנים שהוצאו."><m>0</m></button>
+    </div>
+    <div class="twhy" hidden><span>עם החזרה רגילה ההוצאות ב״ת, ובכל אחת <m>⅔</m> ללבן: <m>(⅔)³ = 8/27 ≈ 0.296</m>. בכד ״פוליה״ זה 0.4, כי לבנים מושכים עוד לבנים.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="בלי החזרה: כובע התלושים">
+  <p>בכובע 5 תלושים: על שניים 0, על שניים 10, ועל אחד 30. מושכים 2 בלי החזרה ומקבלים את <b>הממוצע</b> שלהם. W = הסכום שמקבלים.</p>
+  <ol class="steps">
+    <li><span><b>Ω:</b> <m>(5 choose 2) = 10</m> זוגות שווי הסתברות.</span></li>
+    <li><span><b>לפי סוג הזוג:</b></span></li>
+  </ol>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>זוג</th><th class="n">{0,0}</th><th class="n">{0,10}</th><th class="n">{0,30}</th><th class="n">{10,10}</th><th class="n">{10,30}</th></tr></thead>
+    <tbody><tr><td>מספר זוגות</td><td class="n">1</td><td class="n">2·2 = 4</td><td class="n">2·1 = 2</td><td class="n">1</td><td class="n">2·1 = 2</td></tr>
+    <tr><td>W</td><td class="n">0</td><td class="n">5</td><td class="n">15</td><td class="n">10</td><td class="n">20</td></tr></tbody>
+  </table></div>
+  <p>ממוינים לפי k: <m>p(0) = 0.1</m>, <m>p(5) = 0.4</m>, <m>p(10) = 0.1</m>, <m>p(15) = 0.2</m>, <m>p(20) = 0.2</m>.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>אם שני סוגי זוגות נותנים אותו ממוצע, <b>מחברים</b> אותם לשורה אחת. זה בדיוק מה שקורה בשאלה 4 בפרק 6 של החוברת (תרגיל 6 במודל).</p>
+  </div>
+  <div class="try">
+    <p class="tq">כמה זוגות מסוג {0,10} יש?</p>
+    <div class="tops">
+      <button data-fb="יש 2 תלושים של 0 ו־2 של 10, וכל אחד מהראשונים יכול להתחבר לכל אחד מהשניים.">1</button>
+      <button data-fb="זה 2+2. בבחירה מכל קבוצה מכפילים.">2</button>
+      <button data-ok>4</button>
+    </div>
+    <div class="twhy" hidden><span><m>(2 choose 1)·(2 choose 1) = 4</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="קבוע חסר, ומשתנים עם אותה טבלה">
+  <div class="box ex"><span class="lab">קבוע חסר (כמו בשבוע 2)</span>
+    <p><m>p(k) = c·k</m> עבור <m>k = 1,2,3,4</m>. הסכום 1: <m>10c = 1</m>, ולכן <m>c = 1/10</m>.</p>
+  </div>
+  <div class="box def"><span class="lab">מהשיעור</span>
+    <p>משתנים שונים לגמרי יכולים לחלוק את <b>אותה</b> פונקציית הסתברות. מטבע: <m>X = 1</m> אם עץ. קובייה: <m>Y = 1</m> אם זוגי. מרחבים שונים (2 מול 6 תוצאות), אבל <m>p(0) = p(1) = ½</m> בשניהם. מעכשיו רוב השאלות הן על הטבלה, לא על Ω.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת מבחן (לדוגמה, שאלה 4ד)</span>
+    <p>״Ω סימטרי, האם כל X עליו אחיד?״ <b>לא</b>. בשתי קוביות Ω סימטרי, אבל הסכום W לא אחיד (7 בסיכוי 6/36, ו־2 בסיכוי 1/36). סימטריה של Ω לא עוברת אוטומטית ל־X.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>p(k) = c·k²</m> עבור <m>k = 1,2,3</m>. מה c?</p>
+    <div class="tops">
+      <button data-fb="זה היה נכון ל־c·k."><m>1/6</m></button>
+      <button data-ok><m>1/14</m></button>
+      <button data-fb="c הוא 1 חלקי הסכום, לא הסכום עצמו."><m>14</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>c(1+4+9) = 14c = 1</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="פונקציית ההתפלגות המצטברת F(t)">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>הרבה שאלות הן ״לכל היותר״: המשקעים לא יעלו על 10 מ״מ, ההמתנה לא תעלה על 5 דקות. כולן מאורעות מהצורה <m>{X ≤ t}</m>.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · שבוע 5 ודף הנוסחאות</span>
+    <p class="mb">F(t) = Pr(X ≤ t) = Σ_{k ≤ t} p(k) &nbsp;&nbsp; לכל t ממשי</p>
+    <p>סוכמים את <m>p(k)</m> של כל ערכי התומך שאינם עולים על t. בחוברת קוראים לה גם ״פונקציית ההתפלגות״.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: קובייה</span>
+    <p><m>F(3) = 3/6</m>. <m>F(3.5) = 3/6</m> (אין ערכים בין 3 ל־3.5). <m>F(0) = 0</m>. <m>F(6) = F(10) = 1</m>.</p>
+  </div>
+  <p>הזז את t: הגובה של <m>F(t)</m> הוא סכום כל העמודות הכחולות (כובע התלושים).</p>
+  <div class="cdflink" data-d="0:0.1,5:0.4,10:0.1,15:0.2,20:0.2"></div>
+</section>
+
+<section class="step" data-t="תכונות F, וכתיבה בתחומים">
+  <div class="box def"><span class="lab">ארבע התכונות · מהשיעור</span>
+    <ol class="steps">
+      <li><span>מתחילה ב־0 ונגמרת ב־1: <m>F(t) → 0</m> כש־<m>t → −∞</m>, <m>F(t) → 1</m> כש־<m>t → ∞</m>.</span></li>
+      <li><span>לא יורדת: אם <m>s &lt; t</m> אז <m>F(s) ≤ F(t)</m>.</span></li>
+      <li><span>במשתנה בדיד, פונקציית מדרגות: קבועה בין ערכי התומך, קופצת בהם, ורציפה מימין.</span></li>
+      <li><span>גובה הקפיצה ב־<m>xᵢ</m> הוא בדיוק <m>p(xᵢ)</m>.</span></li>
+    </ol>
+  </div>
+  <p>כותבים F <b>בפיצול לתחומים</b>, כמו בשיעור (מספר הבנות): <m>t &lt; 0</m>: 0; <m>0 ≤ t &lt; 1</m>: ¼; <m>1 ≤ t &lt; 2</m>: ¾; <m>t ≥ 2</m>: 1. נקודה מלאה בתחילת כל מדרגה: הערך בנקודת הקפיצה שייך למדרגה הגבוהה.</p>
+  <p>מלא את F של כובע התלושים:</p>
+  <div class="fillF" data-d="0:0.1,5:0.4,10:0.1,15:0.2,20:0.2"></div>
+  <div class="box trap"><span class="lab">מלכודות בכתיבה ובשרטוט</span>
+    <ul>
+      <li>לכתוב רק <m>F(0), F(5), …</m> בלי תחומים. F מוגדרת לכל t.</li>
+      <li>לשכוח את <m>t &lt; min</m> (F=0) ואת <m>t ≥ max</m> (F=1).</li>
+      <li>הכיוון: <m>0 ≤ t &lt; 5</m>, לא <m>0 &lt; t ≤ 5</m>. נקודה מלאה משמאל, עיגול ריק מימין.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="step" data-t="להשתמש ב־F: &lt; מול ≤">
+  <div class="box def"><span class="lab">שתי נוסחאות שימוש · מהשיעור</span>
+    <p class="mb">Pr(a &lt; X ≤ b) = F(b) − F(a) &nbsp;&nbsp;&nbsp; Pr(X &gt; a) = 1 − F(a)</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: קובייה</span>
+    <p><m>Pr(1 &lt; X ≤ 4) = F(4) − F(1) = 4/6 − 1/6 = ½</m>. בדיקה ישירה: הערכים 2, 3, 4.</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>מבקשים</th><th>בעזרת F</th><th>בכובע, a = 10</th></tr></thead>
+    <tbody>
+      <tr><td><m>Pr(X ≤ a)</m></td><td><m>F(a)</m></td><td class="n">0.6</td></tr>
+      <tr><td><m>Pr(X &lt; a)</m></td><td>המדרגה שלפני a: <m>F(a) − p(a)</m></td><td class="n">0.5</td></tr>
+      <tr><td><m>Pr(X &gt; a)</m></td><td><m>1 − F(a)</m></td><td class="n">0.4</td></tr>
+      <tr><td><m>Pr(X ≥ a)</m></td><td><m>1 − Pr(X &lt; a)</m></td><td class="n">0.5</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">ב<a href="#labs" data-golab="ftr">מאמן F</a> יש שאלות כאלה בלי סוף.</p>
+  <div class="try">
+    <p class="tq">F קופצת ב־1, 2 ו־4, לגבהים <m>0.2, 0.7, 1</m>. מה <m>p(2)</m>?</p>
+    <div class="tops">
+      <button data-fb="זה F(2), כלומר Pr(X ≤ 2). צריך רק את הקפיצה."><m>0.7</m></button>
+      <button data-ok><m>0.5</m></button>
+      <button data-fb="זו הקפיצה ב־4."><m>0.3</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>0.7 − 0.2 = 0.5</m>. מ־F חוזרים ל־p דרך גובה הקפיצות.</span></div>
+  </div>
+</section>
+</template>
+
+<!-- ================= UNIT 6 · week 6 ================= -->
+<template id="unit-6">
+<p class="intro muted">טבלת ההתפלגות היא כל המידע על משתנה, אבל לפעמים צריך מספר אחד שמסכם אותה: מדד המחירים לצרכן, התשואה הצפויה של מניה. התוחלת אומרת איפה ״המרכז״, והשונות כמה המשתנה מתפזר סביבו. הנושא הזה מופיע בכל שאלה בבחינה, ולכן היחידה ארוכה, עם הרבה תרגול.</p>
+
+<section class="step" data-t="תוחלת: ממוצע משוקלל">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>איך משווים את התפלגות הציונים השנה להתפלגות בשנה שעברה? צריך מספר אחד לכל שנה. ממוצע רגיל נותן לכל ציון אותו משקל. תוחלת נותנת לכל ערך משקל לפי <b>ההסתברות</b> שלו.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · שבוע 6</span>
+    <p class="mb">𝔼(X) = Σ_{k ∈ Supp(X)} k · p(k) = μ</p>
+    <p>מסומנת גם <m>μ</m> (מיו). בדף הנוסחאות: <m>E[X] = Σ k·Pr(X=k)</m>. זה אותו דבר.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: הקובייה</span>
+    <p>קובייה הוגנת: <m>𝔼(X) = 1·⅙ + 2·⅙ + ⋯ + 6·⅙ = 21/6 = 3.5</m>. התוחלת לא חייבת להיות ערך אפשרי.</p>
+    <p>מחליפים את הפאה 1 בפאה 6: <m>𝔼(X) = (2+3+4+5+6+6)/6 = 26/6 ≈ 4.33</m>. זה לא ממוצע ערכי התומך <m>(2+…+6)/5 = 4</m>, כי ל־6 יש עכשיו משקל כפול.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>ממוצע של ערכי התומך בלי משקלים נכון <b>רק</b> כשכל ההסתברויות שוות. אם אחת שונה, חייבים לשקלל.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>p(0) = 0.5</m>, <m>p(1) = 0.3</m>, <m>p(2) = 0.2</m>. מה <m>𝔼(X)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>0.7</m></button>
+      <button data-fb="זה ממוצע הערכים בלי משקלים, (0+1+2)/3."><m>1</m></button>
+      <button data-fb="זה סכום ההסתברויות של 1 ו־2. צריך להכפיל כל ערך בהסתברות שלו."><m>0.5</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>0·0.5 + 1·0.3 + 2·0.2 = 0.7</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="משחק הקלפים: מה התוחלת אומרת">
+  <div class="box ex"><span class="lab">מהשיעור</span>
+    <p>שולפים קלף. תמונה: מרוויחים 10 ₪. אחרת: מפסידים 2 ₪. מיחידה 5: <m>p(10) = 3/13</m>, <m>p(−2) = 10/13</m>.</p>
+    <p class="mb">𝔼(X) = 10·3/13 + (−2)·10/13 = 30/13 − 20/13 = 10/13 ≈ 0.77</p>
+    <p>התוחלת חיובית: בטווח הארוך המשחק משתלם, בערך 0.77 ₪ למשחק, אף שברוב המשחקים מפסידים.</p>
+  </div>
+  <div class="box def"><span class="lab">תוחלת כממוצע של הרבה חזרות · מהשיעור</span>
+    <p>בשבוע 2: הסתברות היא בערך השכיחות היחסית בהרבה חזרות. לתוחלת משמעות דומה: חוזרים על הניסוי <m>n</m> פעמים, וכש־<m>n</m> גדול, הממוצע <m>x̄ₙ</m> של התוצאות מתקרב ל־<m>𝔼(X)</m>.</p>
+  </div>
+  <p class="small">ב<a href="#labs" data-golab="lln">חוק המספרים הגדולים</a> רואים את הממוצע מתקרב לתוחלת.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״ממוצע״ מחושב על <b>תצפיות</b> (<m>x̄ = (x₁+…+xₙ)/n</m>, משקל <m>1/n</m> לכל תצפית). ״תוחלת״ מחושבת על <b>משתנה מקרי</b>, ומשקל כל ערך הוא ההסתברות שלו.</p>
+  </div>
+  <div class="try">
+    <p class="tq">משלמים 4 ₪, מטילים קובייה ומקבלים בשקלים את התוצאה. מה תוחלת הרווח?</p>
+    <div class="tops">
+      <button data-ok><m>−0.5</m></button>
+      <button data-fb="זו תוחלת התוצאה. מהרווח צריך להחסיר את 4 ₪ ששילמת."><m>3.5</m></button>
+      <button data-fb="ההפרש בין 3.5 ל־4 הוא חצי, בסימן שלילי."><m>0.5</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>3.5 − 4 = −0.5</m> לכל משחק. המשחק לא הוגן.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="נקודת שיווי המשקל">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>אם כל עמודה בגרף היא משקולת, התוחלת היא הנקודה שבה צריך לשים את האצבע כדי שהגרף יתאזן. ערך עם הרבה הסתברות ״מושך״ אותה אליו.</p>
+  </div>
+  <div class="pmfmini" data-d="0:0.1,5:0.4,10:0.1,15:0.2,20:0.2" data-mean="1"></div>
+  <div class="box ex"><span class="lab">כובע התלושים מיחידה 5</span>
+    <p>בטבלת חישוב: עמודה של <m>k·p(k)</m>, וסוכמים.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th class="n">k</th><th class="n">p(k)</th><th class="n">k·p(k)</th></tr></thead>
+      <tbody><tr><td class="n">0</td><td class="n">0.1</td><td class="n">0</td></tr><tr><td class="n">5</td><td class="n">0.4</td><td class="n">2</td></tr><tr><td class="n">10</td><td class="n">0.1</td><td class="n">1</td></tr><tr><td class="n">15</td><td class="n">0.2</td><td class="n">3</td></tr><tr><td class="n">20</td><td class="n">0.2</td><td class="n">4</td></tr>
+      <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">𝔼(W) = 10</td></tr></tbody>
+    </table></div>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הערך הכי סביר (כאן 5, בהסתברות 0.4) הוא לא התוחלת. התוחלת שוקלת את <b>כל</b> הערכים.</p>
+  </div>
+  <div class="try">
+    <p class="tq">משלמים 10 ₪ כדי למשוך מהכובע, ומקבלים W. מה תוחלת הרווח?</p>
+    <div class="tops">
+      <button data-ok><m>0</m>: משחק הוגן</button>
+      <button data-fb="זו תוחלת הזכייה, לפני שמחסירים את מחיר הכניסה.">10</button>
+      <button data-fb="5 הוא הערך הכי סביר של W, לא התוחלת. ובכל מקרה צריך להחסיר את 10.">−5</button>
+    </div>
+    <div class="twhy" hidden><span><m>𝔼(W − 10) = 10 − 10 = 0</m>. משחק שתוחלת הרווח שלו 0 נקרא הוגן.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תכונות התוחלת: לינאריות וחיבוריות">
+  <div class="box def"><span class="lab">שלוש תכונות · שבוע 6</span>
+    <ol class="steps">
+      <li><span><b>תוחלת של קבוע:</b> <m>𝔼(a) = a</m>.</span></li>
+      <li><span><b>לינאריות:</b> <m>𝔼(bX + a) = b·𝔼(X) + a</m>. הוכחה: <m>Σ(bk + a)p(k) = b·Σk·p(k) + a·Σp(k) = b𝔼(X) + a</m>.</span></li>
+      <li><span><b>חיבוריות:</b> <m>𝔼(X + Y) = 𝔼(X) + 𝔼(Y)</m> לכל שני משתנים, גם תלויים.</span></li>
+    </ol>
+    <p class="small">בדף הנוסחאות הלינאריות כתובה <m>E[aX + b] = aE[X] + b</m>: האותיות מתחלפות, הכלל זהה. a ו־b הם פשוט ״המכפיל״ ו״המוסף״.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: סכום שלוש קוביות</span>
+    <p>X = סכום שלוש הטלות. <m>X = X₁ + X₂ + X₃</m>, ולכל אחת <m>𝔼(Xᵢ) = 3.5</m>. לכן <m>𝔼(X) = 3·3.5 = 10.5</m>. לסכום יש 16 ערכים אפשריים והתפלגות לא פשוטה, ולא היינו צריכים אותה.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>חיבוריות עובדת <b>תמיד</b>, בלי שום דרישה לאי־תלות. דרישת אי־התלות מגיעה רק בשונות (בהמשך).</p>
+  </div>
+  <div class="fill" data-ans="5">
+    <p class="tq">ב־5 משפחות עם שני ילדים, מה תוחלת סך מספר הבנות? (מיחידה 5: לכל משפחה <m>p(0)=¼, p(1)=½, p(2)=¼</m>)</p>
+    <div class="twhy" hidden><span>לכל משפחה <m>𝔼 = 0·¼ + 1·½ + 2·¼ = 1</m>. בחיבוריות, לחמש משפחות: <m>5·1 = 5</m>. לא צריך את ההתפלגות של הסכום.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תוחלת של פונקציה: 𝔼(g(X))">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>אם X הוא רווח, אז <m>X²</m> הוא משתנה מקרי חדש: מקבל 100 כש־<m>X = 10</m>, ו־4 כש־<m>X = −2</m>. <b>באותן הסתברויות</b>. לא צריך לבנות לו טבלה חדשה.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · שבוע 6</span>
+    <p class="mb">𝔼(g(X)) = Σ_k g(k) · p(k)</p>
+    <p>אותן הסתברויות <m>p(k)</m>, רק הערכים מוחלפים ב־<m>g(k)</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור: משחק הקלפים</span>
+    <p><m>𝔼(X²) = 100·3/13 + 4·10/13 = 340/13 ≈ 26.2</m>, ואילו <m>[𝔼(X)]² = (10/13)² ≈ 0.59</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">הטעות הכי נפוצה ביחידה</span>
+    <p>בדרך כלל <m>𝔼(g(X)) ≠ g(𝔼(X))</m>, ובפרט <m>𝔼(X²) ≠ [𝔼(X)]²</m>. ההפרש ביניהם הוא בדיוק השונות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מהשיעור: <m>p(0) = 0.6</m>, <m>p(−1) = 0.1</m>, <m>p(1) = 0.3</m>. מה <m>𝔼(X²)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>0.4</m></button>
+      <button data-fb="זה [𝔼(X)]² = 0.2². צריך לסכום k²·p(k)."><m>0.04</m></button>
+      <button data-fb="(−1)² = 1, לא −1. ריבוע תמיד אי־שלילי."><m>0.2</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>Y = X²</m> שווה 0 בהסתברות 0.6 ו־1 בהסתברות <m>0.1 + 0.3 = 0.4</m>. לכן <m>𝔼(X²) = 0.4</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="למה צריך שונות">
+  <div class="box ex"><span class="lab">שאלה לדיון מהשיעור</span>
+    <p>אפשרות א׳: לקבל 1,000 ₪. אפשרות ב׳: להטיל מטבע, ולקבל 2,000 ₪ אם יוצא עץ (ואחרת כלום). לשתיהן תוחלת 1,000 ₪, ועדיין רוב האנשים לא אדישים ביניהן.</p>
+  </div>
+  <div class="figs2">
+    <div><div class="pmfmini" data-d="1000:1" data-mean="1" data-lo="-200" data-hi="2200"></div><p class="figcap">אפשרות א׳</p></div>
+    <div><div class="pmfmini" data-d="0:0.5,2000:0.5" data-mean="1" data-lo="-200" data-hi="2200"></div><p class="figcap">אפשרות ב׳</p></div>
+  </div>
+  <div class="box def"><span class="lab">המסקנה</span>
+    <p>לא רק התוחלת חשובה, אלא גם <b>הפיזור</b>: המרחק של הערכים האפשריים מהתוחלת. באפשרות א׳ המרחק תמיד 0, ובאפשרות ב׳ תמיד 1,000.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>ממוצע המרחקים <m>𝔼(X − μ)</m> תמיד 0: המרחקים החיוביים והשליליים מבטלים זה את זה. לכן מעלים בריבוע.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מה <m>𝔼(X − μ)</m> לכל משתנה מקרי?</p>
+    <div class="tops">
+      <button data-ok><m>0</m></button>
+      <button data-fb="זה מתבטל: 𝔼(X) − μ = μ − μ.">השונות</button>
+      <button data-fb="לינאריות נותנת תשובה מדויקת.">תלוי במשתנה</button>
+    </div>
+    <div class="twhy" hidden><span>לינאריות: <m>𝔼(X − μ) = 𝔼(X) − μ = 0</m>. בגלל זה מודדים פיזור עם ריבוע המרחק.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="שונות וסטיית תקן">
+  <div class="box def"><span class="lab">הגדרה · שבוע 6</span>
+    <p class="mb">V(X) = 𝔼[(X − μ)²] &nbsp;&nbsp;&nbsp; σ(X) = √V(X)</p>
+    <p>השונות היא תוחלת <b>ריבוע הסטייה</b> מהתוחלת. סטיית התקן מחזירה ליחידות המקוריות (שקלים, מעלות). השונות מסומנת גם <m>σ²(X)</m> ו־<m>var(X)</m>, ובדף הנוסחאות <m>Var(X)</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">מהשיעור · לפי ההגדרה</span>
+    <p>אותה טבלה: <m>p(0) = 0.6</m>, <m>p(−1) = 0.1</m>, <m>p(1) = 0.3</m>.</p>
+    <ol class="steps">
+      <li><span>תוחלת: <m>0·0.6 + (−1)·0.1 + 1·0.3 = 0.2</m>.</span></li>
+      <li><span>המרחקים מהתוחלת: <m>−0.2, −1.2, 0.8</m>. הריבועים: <m>0.04, 1.44, 0.64</m>.</span></li>
+      <li><span>שונות: <m>0.04·0.6 + 1.44·0.1 + 0.64·0.3 = 0.36</m>. סטיית תקן: <m>√0.36 = 0.6</m>.</span></li>
+    </ol>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>יחידות: אם X בשקלים, השונות ב״שקלים בריבוע״ וסטיית התקן בשקלים. בשאלה שמבקשת סטיית תקן, אל תעצור בשונות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">אפשרות ב׳ (0 או 2,000 ₪ בחצי־חצי): מה סטיית התקן?</p>
+    <div class="tops">
+      <button data-ok><m>1,000</m></button>
+      <button data-fb="זו השונות. סטיית התקן היא השורש שלה."><m>1,000,000</m></button>
+      <button data-fb="זו אפשרות א׳, שבה אין פיזור."><m>0</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>V = (0−1000)²·½ + (2000−1000)²·½ = 1,000,000</m>, ולכן <m>σ = 1,000</m>: תמיד 1,000 מהתוחלת.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="נוסחת הקיצור">
+  <div class="box def"><span class="lab">הנוסחה · שבוע 6 ודף הנוסחאות</span>
+    <p class="mb">V(X) = 𝔼(X²) − μ²</p>
+    <p><b>הוכחה:</b> פותחים את הריבוע ומשתמשים בלינאריות: <m>𝔼[X² − 2μX + μ²] = 𝔼(X²) − 2μ·𝔼(X) + μ² = 𝔼(X²) − μ²</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">אותה טבלה, בקיצור</span>
+    <p><m>𝔼(X²) = 0.4</m>, <m>μ² = 0.2² = 0.04</m>, ולכן <m>V(X) = 0.4 − 0.04 = 0.36</m>. אותה תשובה, בפחות חישוב.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>שונות לעולם לא שלילית. אם יצא לך <m>𝔼(X²) &lt; μ²</m>, יש טעות (בדרך כלל <m>𝔼(X²)</m> חושב בלי משקלים).</p>
+  </div>
+  <div class="try">
+    <p class="tq">נתון <m>𝔼(X) = 3</m> ו־<m>𝔼(X²) = 13</m>. מה <m>σ(X)</m>?</p>
+    <div class="tops">
+      <button data-fb="זו השונות. סטיית התקן היא השורש."><m>4</m></button>
+      <button data-ok><m>2</m></button>
+      <button data-fb="שכחת להעלות את 𝔼(X) בריבוע."><m>√10</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>V = 13 − 9 = 4</m>, ולכן <m>σ = 2</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="שאלה מודרכת: המניה (חוברת פרק 6 שאלה 1)">
+  <p>שערי התשואה השנתיים של מניה: <m>15%</m> (0.10), <m>10%</m> (0.15), <m>8%</m> (0.50), <m>−2%</m> (0.20), <m>−7%</m> (0.05). חשב תוחלת ושונות.</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th class="n">k (%)</th><th class="n">p(k)</th><th class="n">k·p(k)</th><th class="n">k²·p(k)</th></tr></thead>
+    <tbody>
+      <tr><td class="n">−7</td><td class="n">0.05</td><td class="n">−0.35</td><td class="n">2.45</td></tr>
+      <tr><td class="n">−2</td><td class="n">0.20</td><td class="n">−0.40</td><td class="n">0.80</td></tr>
+      <tr><td class="n">8</td><td class="n">0.50</td><td class="n">4.00</td><td class="n">32.00</td></tr>
+      <tr><td class="n">10</td><td class="n">0.15</td><td class="n">1.50</td><td class="n">15.00</td></tr>
+      <tr><td class="n">15</td><td class="n">0.10</td><td class="n">1.50</td><td class="n">22.50</td></tr>
+      <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">6.25</td><td class="n">72.75</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mb">𝔼(X) = 6.25% &nbsp;&nbsp; V(X) = 72.75 − 6.25² = 33.6875 (%²) &nbsp;&nbsp; σ ≈ 5.80%</p>
+  <p class="small">בודקים את זה ב<a href="#labs" data-golab="dist">מעבדת ההתפלגות</a> (דוגמת ״מניה״).</p>
+  <div class="fill" data-ans="5.8">
+    <p class="tq">מה סטיית התקן, בעיגול לספרה אחת אחרי הנקודה?</p>
+    <div class="twhy" hidden><span><m>√33.6875 ≈ 5.80</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תכונות השונות">
+  <div class="tf">
+    <p class="tq">נכון או לא נכון? (שאלת הדיון מהשיעור)</p>
+    <div class="tfi" data-v="0" data-why="לקבוע אין פיזור: V(a) = 0.">V(a) = a</div>
+    <div class="tfi" data-v="0" data-why="הזזה לא משנה את המרחקים מהתוחלת: V(X + a) = V(X).">V(X + a) = V(X) + a</div>
+    <div class="tfi" data-v="1" data-why="כל מרחק נכפל ב־b, ולכן כל ריבוע מרחק ב־b².">V(bX) = b²·V(X)</div>
+    <div class="tfi" data-v="0" data-why="זה נכון רק כשהמשתנים בלתי תלויים (ובאופן כללי יש עוד 2Cov(X,Y), שבוע 8).">V(X + Y) = V(X) + V(Y) לכל שני משתנים</div>
+  </div>
+  <div class="box def"><span class="lab">הסיכום · שבוע 6</span>
+    <p class="mb">V(bX + a) = b²·V(X) &nbsp;&nbsp;&nbsp; σ(bX + a) = |b|·σ(X)</p>
+    <p><b>הוכחה:</b> התוחלת של <m>bX + a</m> היא <m>bμ + a</m>, ולכן <m>V(bX+a) = 𝔼[(bX + a − bμ − a)²] = 𝔼[b²(X − μ)²] = b²V(X)</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הסימן נעלם בריבוע: <m>V(−3X) = 9V(X)</m>, לא <m>−9V(X)</m>. וסטיית תקן מקבלת <m>|b|</m>, לא <m>b²</m>.</p>
+  </div>
+</section>
+
+<section class="step" data-t="שינוי יחידות: צלסיוס ופרנהייט">
+  <div class="box ex"><span class="lab">שאלה לדיון מהשיעור</span>
+    <p>הטמפרטורה הממוצעת ביוני בבאר שבע: תוחלת 25°C, סטיית תקן 5°C. פרנהייט: <m>F = 1.8·C + 32</m>.</p>
+    <p class="mb">𝔼(F) = 1.8·25 + 32 = 77 &nbsp;&nbsp; V(F) = 1.8²·25 = 81 &nbsp;&nbsp; σ(F) = 9</p>
+    <p>ההזזה ב־32 לא נוגעת בפיזור. המכפיל 1.8 מכפיל את סטיית התקן, ובשונות נכנס בריבוע.</p>
+  </div>
+  <p class="small">ב<a href="#labs" data-golab="lin">מעבדת bX+a</a> רואים מתיחה והזזה.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>יחידות לפני הכל: מחיר באגורות? <m>b = 0.4</m> ולא 40. נתונה סטיית תקן? מעלים בריבוע לפני שמכפילים ב־<m>b²</m>.</p>
+  </div>
+  <div class="fill" data-ans="2200">
+    <p class="tq">תרגיל הבונוס מהשיעור: תוחלת השכר 10,000 ₪, סטיית תקן 2,000 ₪. כל העובדים מקבלים העלאה של 10% ועוד 500 ₪. מה סטיית התקן של השכר החדש?</p>
+    <div class="twhy" hidden><span>השכר החדש: <m>1.1·X + 500</m>. <m>σ = 1.1·2,000 = 2,200</m> (ה־500 לא משפיע). והתוחלת: <m>1.1·10,000 + 500 = 11,500</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="רווח במשחק וסכום של ניסיונות">
+  <div class="box def"><span class="lab">שני כלים</span>
+    <p><b>רווח לפי מספר הצלחות:</b> כשמקבלים g על הצלחה ומשלמים l על כישלון ב־n ניסיונות, עם K הצלחות: <m>gK − l(n − K) = (g + l)·K − l·n</m>. פותחים סוגריים עד לצורה <m>bK + a</m>.</p>
+    <p><b>סכום של ב״ת:</b> אם <m>X₁,…,Xₙ</m> בלתי תלויים, <m>V(X₁+⋯+Xₙ) = V(X₁)+⋯+V(Xₙ)</m>.</p>
+    <p><b>מחוון:</b> <m>Iᵢ = 1</m> אם ניסיון i הצליח, 0 אחרת. <m>𝔼(Iᵢ) = p</m>, <m>V(Iᵢ) = p − p² = p(1−p)</m>. ולכן ל־<m>K = I₁+⋯+Iₙ</m>: <m>𝔼(K) = np</m>, <m>V(K) = np(1−p)</m> (ההתפלגות הבינומית של יחידה 7).</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>4 הטלות של מטבע הוגן, 2 ₪ על כל עץ ותשלום 1 ₪ על כל פלי. רווח: <m>2K − (4 − K) = 3K − 4</m>. <m>𝔼(K) = 2</m>, <m>V(K) = 4·½·½ = 1</m>. לכן <m>𝔼 = 3·2 − 4 = 2</m>, <m>V = 9·1 = 9</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>אסור להפעיל <m>b²</m> בנפרד על כל חלק של <m>2K − (4 − K)</m>, כי שני החלקים תלויים (שניהם תלויים ב־K). קודם מאחדים ל־<m>3K − 4</m>.</p>
+  </div>
+  <div class="try">
+    <p class="tq">10 ניסיונות ב״ת, הסתברות הצלחה 0.3. מה <m>V(K)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>2.1</m></button>
+      <button data-fb="זו התוחלת np."><m>3</m></button>
+      <button data-fb="חסר הגורם n = 10."><m>0.21</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>np(1−p) = 10·0.3·0.7 = 2.1</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="הזהות 𝔼(X − c)² והשיטה של שתי משוואות">
+  <div class="box def"><span class="lab">הזהות</span>
+    <p class="mb">𝔼[(X − c)²] = 𝔼(X²) − 2c·𝔼(X) + c² = V(X) + (𝔼(X) − c)²</p>
+    <p>כפונקציה של c זו פרבולה, שהמינימום שלה ב־<m>c = 𝔼(X)</m> וגובהו <m>V(X)</m>. הזז את c (X = המניה):</p>
+  </div>
+  <div class="parab" data-d="-7:0.05,-2:0.2,8:0.5,10:0.15,15:0.1"></div>
+  <div class="box ex"><span class="lab">השיטה (חוברת פרק 6 שאלה 3, מספרים אחרים)</span>
+    <p>נתון <m>𝔼(X−1)² = 5</m> ו־<m>𝔼(X−3)² = 9</m>. לפי הזהות: <m>𝔼(X²) − 2𝔼(X) + 1 = 5</m> ו־<m>𝔼(X²) − 6𝔼(X) + 9 = 9</m>. מחסירים: <m>4𝔼(X) − 8 = −4</m>, ולכן <m>𝔼(X) = 1</m>, <m>𝔼(X²) = 6</m>, <m>V(X) = 5</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>בחוברת מבקשים סטיית תקן ובמודל מבקשים שונות. ענה על מה שמבקשים.</p>
+  </div>
+</section>
+</template>
+
 <!-- ================= SHEET ================= -->
 <template id="sheet-tpl">
   <div class="col stack" style="margin:0;max-width:none">
@@ -1057,7 +2232,7 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
       <div class="kv">
         <span>הגדרה</span><span><m>X: Ω → ℝ</m></span>
         <span>פונקציית הסתברות</span><span><m>Pr(X = k)</m> לכל ערך <m>k</m></span>
-        <span>תנאים</span><span><m>0 ≤ Pr(X=k) ≤ 1</m>, <m>Σ Pr(X=k) = 1</m></span>
+        <span>תנאים</span><span><m>0 ≤ p(k) ≤ 1</m>, <m>Σ p(k) = 1</m></span>
         <span>מאורע</span><span><m>{X = k}</m> = כל התוצאות שמקבלות את הערך k</span>
       </div>
     </div>
@@ -1070,30 +2245,30 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
         <span>תכונות</span><span>לא יורדת · <m>0</m> ב־<m>−∞</m>, <m>1</m> ב־<m>∞</m> · רציפה מימין · מדרגות</span>
       </div>
     </div>
-    <div class="box def"><span class="lab">6 · תוחלת ושונות</span>
+    <div class="box def"><span class="lab">6 · תוחלת ושונות (בדף הנוסחאות: E[X], Var(X))</span>
       <div class="kv">
-        <span>תוחלת</span><span><m>E[X] = Σ k·Pr(X=k)</m></span>
-        <span>פונקציה</span><span><m>E[g(X)] = Σ g(k)·Pr(X=k)</m></span>
-        <span>שונות</span><span><m>Var(X) = E[(X−E[X])²] = E[X²] − (E[X])²</m></span>
-        <span>סטיית תקן</span><span><m>σ(X) = √Var(X)</m></span>
-        <span>זהות</span><span><m>E[(X−c)²] = Var(X) + (E[X]−c)²</m></span>
+        <span>תוחלת</span><span><m>𝔼(X) = Σ k·p(k)</m></span>
+        <span>פונקציה</span><span><m>𝔼(g(X)) = Σ g(k)·p(k)</m></span>
+        <span>שונות</span><span><m>V(X) = 𝔼[(X−𝔼(X))²] = 𝔼(X²) − (𝔼(X))²</m></span>
+        <span>סטיית תקן</span><span><m>σ(X) = √V(X)</m></span>
+        <span>זהות</span><span><m>𝔼((X−c)²) = V(X) + (𝔼(X)−c)²</m></span>
       </div>
     </div>
     <div class="box def"><span class="lab">6 · טרנספורמציה לינארית וסכומים</span>
       <div class="kv">
-        <span>תוחלת</span><span><m>E[aX+b] = aE[X] + b</m></span>
-        <span>שונות</span><span><m>Var(aX+b) = a²Var(X)</m></span>
+        <span>תוחלת</span><span><m>𝔼(aX+b) = a𝔼(X) + b</m></span>
+        <span>שונות</span><span><m>V(aX+b) = a²V(X)</m></span>
         <span>ס״ת</span><span><m>σ(aX+b) = |a|σ(X)</m></span>
-        <span>סכום</span><span><m>E[X+Y] = E[X]+E[Y]</m> תמיד</span>
-        <span>בלתי תלויים</span><span><m>Var(X+Y) = Var(X)+Var(Y)</m></span>
-        <span>הצלחות</span><span><m>E[K] = np</m>, <m>Var(K) = np(1−p)</m></span>
+        <span>סכום</span><span><m>𝔼(X+Y) = 𝔼(X)+𝔼(Y)</m> תמיד</span>
+        <span>בלתי תלויים</span><span><m>V(X+Y) = V(X)+V(Y)</m></span>
+        <span>הצלחות</span><span><m>𝔼(K) = np</m>, <m>V(K) = np(1−p)</m></span>
       </div>
     </div>
     <div class="box tip"><span class="lab">המתכון לפונקציית הסתברות</span>
       <ol class="steps">
         <li><span>כל הערכים של X, מהקטן לגדול</span></li>
         <li><span>לכל ערך: מאורע, ואז ספירה / עץ / משלים</span></li>
-        <li><span>טבלה: k ו־<m>Pr(X=k)</m></span></li>
+        <li><span>טבלה: k ו־<m>p(k)</m></span></li>
         <li><span>בדיקה: הסכום 1</span></li>
       </ol>
     </div>
@@ -1101,14 +2276,14 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
       <div class="tbl-wrap"><table>
         <thead><tr><th class="n">k</th><th class="n">Pr</th><th class="n">k·Pr</th><th class="n">k²·Pr</th><th class="n">F(k)</th></tr></thead>
         <tbody><tr><td class="n">…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td></tr>
-        <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">E[X]</td><td class="n">E[X²]</td><td></td></tr></tbody>
+        <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">𝔼(X)</td><td class="n">𝔼(X²)</td><td></td></tr></tbody>
       </table></div>
     </div>
     <div class="box trap"><span class="lab">המלכודות הנפוצות</span>
       <ul>
         <li>״רק A״ זה <m>A ∩ B̄</m>, לא <m>A</m>. ״או״ כולל גם את שניהם</li>
         <li>הוצאה בלי החזרה: <m>3·2</m>, לא <m>3·3</m>. ובזוג סדור <m>(3,5) ≠ (5,3)</m></li>
-        <li><m>E[X²] ≠ (E[X])²</m></li>
+        <li><m>𝔼(X²) ≠ (𝔼(X))²</m></li>
         <li>F נכתבת בתחומים: <m>a ≤ x &lt; b</m>, כולל <m>x &lt; min</m> ו־<m>x ≥ max</m></li>
         <li>נקודה מלאה משמאל למדרגה, עיגול ריק מימין</li>
         <li><m>&lt;</m> מול <m>≤</m>: האם הקצה נכלל?</li>
@@ -1122,12 +2297,12 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
 {
 // course units, in the syllabus order (week n = unit n). ready:false = still being written.
 const UNITS = [
-  {n:1, w:1, t:'מרחב מדגם ומאורעות', s:'ניסוי מקרי, Ω, מאורע, איחוד, חיתוך, משלים, דה־מורגן', lab:'venn', ready:true},
-  {n:2, w:2, t:'הסתברות וחוקי החישוב', s:'Pr(A), מרחב הסתברות, הריבוע 2×2, הכלה והפרדה, מרחב סימטרי', lab:'venn', ready:false},
-  {n:3, w:3, t:'קומבינטוריקה', s:'עקרון הכפל, n!, מדגם סדור, המקדם הבינומי', lab:null, ready:false},
-  {n:4, w:4, t:'הסתברות מותנית', s:'Pr(A|B), כלל הכפל, הסתברות שלמה, בייס', lab:'tree', ready:false},
-  {n:5, w:5, t:'אי־תלות ומשתנה מקרי', s:'מאורעות ב״ת, X: Ω → ℝ, תומך, p(k), פונקציית ההתפלגות המצטברת', lab:'dist', ready:false, weak:true},
-  {n:6, w:6, t:'תוחלת ושונות', s:'𝔼(X), לינאריות, 𝔼(g(X)), V(X), σ(X), V(bX+a)', lab:'dist', ready:false, weak:true},
+  {n:1, w:1, t:'מרחב מדגם ומאורעות', s:'ניסוי מקרי, Ω, מאורע, איחוד, חיתוך, משלים, דה־מורגן', lab:'venn', ready:true, review:true},
+  {n:2, w:2, t:'הסתברות וחוקי החישוב', s:'Pr(A), מרחב הסתברות, הריבוע 2×2, הכלה והפרדה, מרחב סימטרי', lab:'venn', ready:false, review:true},
+  {n:3, w:3, t:'קומבינטוריקה', s:'עקרון הכפל, n!, מדגם סדור, המקדם הבינומי, ארבעה סוגי דגימה', lab:null, ready:true},
+  {n:4, w:4, t:'הסתברות מותנית', s:'Pr(A|B), כלל הכפל, הסתברות שלמה, בייס', lab:'tree', ready:true},
+  {n:5, w:5, t:'אי־תלות ומשתנה מקרי', s:'מאורעות ב״ת, X: Ω → ℝ, תומך, p(k), פונקציית ההתפלגות המצטברת', lab:'dist', ready:true, weak:true},
+  {n:6, w:6, t:'תוחלת ושונות', s:'𝔼(X), לינאריות, 𝔼(g(X)), V(X), σ(X), V(bX+a)', lab:'dist', ready:true, weak:true},
   {n:7, w:7, t:'התפלגויות בדידות מיוחדות', s:'ברנולי, אחידה, בינומית, גיאומטרית, פואסון', lab:'dist', ready:false},
   {n:8, w:8, t:'התפלגות משותפת', s:'טבלה משותפת, שוליות, מותנות, Cov, ρ, משתנים ב״ת', lab:'joint', ready:false},
   {n:9, w:9, t:'משתנה מקרי רציף', s:'פונקציית צפיפות, F, תוחלת ושונות, אחידה רציפה', lab:null, ready:false},
@@ -1149,7 +2324,7 @@ const QS = [
  {id:'r5',u:5,q:'איזה מהמשתנים הוא רציף?',o:['גובה של סטודנט שנבחר באקראי','מספר הילדים במשפחה','מספר ההטלות עד ראש ראשון','הרווח בשקלים מכרטיס הגרלה'],a:0,
   e:'גובה יכול לקבל כל ערך בקטע. מספר ההטלות עד ראש ראשון הוא 1, 2, 3, …: רשימה אינסופית, אבל עדיין בדיד.'},
  // ---------- unit 2
- {id:'r6',u:5,q:'<m>Pr(X=k) = c(k+1)</m> עבור <m>k = 0,1,2,3</m>. מה c?',o:['<m>1/10</m>','<m>1/6</m>','<m>1/4</m>','<m>1/9</m>'],a:0,
+ {id:'r6',u:5,q:'<m>p(k) = c(k+1)</m> עבור <m>k = 0,1,2,3</m>. מה c?',o:['<m>1/10</m>','<m>1/6</m>','<m>1/4</m>','<m>1/9</m>'],a:0,
   e:'<m>c(1+2+3+4) = 10c = 1</m>, ולכן <m>c = 1/10</m>.'},
  {id:'r7',u:5,q:'הטבלה <m>Pr(X=1)=0.2, Pr(X=2)=0.5, Pr(X=3)=0.4</m> היא פונקציית הסתברות.',o:TF,a:1,
   e:'הסכום הוא 1.1. גם כשכל הסתברות לבד בין 0 ל־1, הסכום חייב להיות בדיוק 1.'},
@@ -1173,40 +2348,40 @@ const QS = [
  {id:'r16',u:5,q:'<m>Pr(2 &lt; X ≤ 5)</m> שווה ל:',o:['<m>F(5) − F(2)</m>','<m>F(5) − F(3)</m>','<m>F(4) − F(2)</m>','<m>F(5) + F(2)</m>'],a:0,
   e:'<m>{X≤5}</m> פחות <m>{X≤2}</m> משאיר בדיוק את <m>{2 &lt; X ≤ 5}</m>.'},
  // ---------- unit 4
- {id:'r17',u:6,q:'X מקבל 0, 1, 2 בהסתברויות <m>0.5, 0.3, 0.2</m>. מה <m>E[X]</m>?',o:['<m>0.7</m>','<m>1</m>','<m>0.33</m>','<m>1.1</m>'],a:0,
+ {id:'r17',u:6,q:'X מקבל 0, 1, 2 בהסתברויות <m>0.5, 0.3, 0.2</m>. מה <m>𝔼(X)</m>?',o:['<m>0.7</m>','<m>1</m>','<m>0.33</m>','<m>1.1</m>'],a:0,
   e:'<m>0·0.5 + 1·0.3 + 2·0.2 = 0.7</m>. 1 הוא ממוצע הערכים בלי משקלים.'},
  {id:'r18',u:6,q:'התוחלת של משתנה מקרי חייבת להיות אחד הערכים שהוא מקבל.',o:TF,a:1,
-  e:'בשלוש הטלות <m>E[X] = 1.5</m>, ו־X אף פעם לא שווה 1.5. התוחלת היא ממוצע לטווח ארוך, לא ערך שמתקבל.'},
+  e:'בשלוש הטלות <m>𝔼(X) = 1.5</m>, ו־X אף פעם לא שווה 1.5. התוחלת היא ממוצע לטווח ארוך, לא ערך שמתקבל.'},
  {id:'r19',u:6,q:'משחק: משלמים 4 ₪, מטילים קובייה ומקבלים בשקלים את התוצאה. מה תוחלת הרווח?',o:['<m>−0.5</m>','<m>0</m>','<m>3.5</m>','<m>0.5</m>'],a:0,
-  e:'<m>E[תוצאה] = 3.5</m>, ולכן <m>E[רווח] = 3.5 − 4 = −0.5</m> לכל משחק. המשחק לא הוגן.'},
- {id:'r20',u:6,q:'X מקבל −1, 1 בהסתברות חצי כל אחד. מה <m>E[X²]</m>?',o:['<m>1</m>','<m>0</m>','<m>½</m>','<m>2</m>'],a:0,
-  e:'<m>X² = 1</m> בשני המקרים, ולכן <m>E[X²] = 1</m>, אף ש־<m>E[X] = 0</m>. זו ההוכחה ש־<m>E[X²] ≠ (E[X])²</m>.'},
+  e:'<m>𝔼(תוצאה) = 3.5</m>, ולכן <m>𝔼(רווח) = 3.5 − 4 = −0.5</m> לכל משחק. המשחק לא הוגן.'},
+ {id:'r20',u:6,q:'X מקבל −1, 1 בהסתברות חצי כל אחד. מה <m>𝔼(X²)</m>?',o:['<m>1</m>','<m>0</m>','<m>½</m>','<m>2</m>'],a:0,
+  e:'<m>X² = 1</m> בשני המקרים, ולכן <m>𝔼(X²) = 1</m>, אף ש־<m>𝔼(X) = 0</m>. זו ההוכחה ש־<m>𝔼(X²) ≠ (𝔼(X))²</m>.'},
  {id:'r21',u:6,q:'חוק המספרים הגדולים אומר ש:',o:['ממוצע התוצאות בהרבה חזרות מתקרב לתוחלת','אחרי הרבה הפסדים, רווח ״מגיע״','כל ערך יופיע בדיוק לפי ההסתברות שלו','השונות מתאפסת'],a:0,
-  e:'הממוצע מתקרב ל־<m>E[X]</m>, והשכיחויות היחסיות מתקרבות להסתברויות. ״מגיע לי רווח״ היא כשל המהמר: ההטלות בלתי תלויות.'},
+  e:'הממוצע מתקרב ל־<m>𝔼(X)</m>, והשכיחויות היחסיות מתקרבות להסתברויות. ״מגיע לי רווח״ היא כשל המהמר: ההטלות בלתי תלויות.'},
  // ---------- unit 5
- {id:'r22',u:6,q:'<m>E[X] = 2</m> ו־<m>E[X²] = 7</m>. מה <m>Var(X)</m>?',o:['<m>3</m>','<m>5</m>','<m>√3</m>','<m>−3</m>'],a:0,
-  e:'<m>Var = E[X²] − (E[X])² = 7 − 4 = 3</m>. <m>√3</m> היא סטיית התקן.'},
+ {id:'r22',u:6,q:'<m>𝔼(X) = 2</m> ו־<m>𝔼(X²) = 7</m>. מה <m>V(X)</m>?',o:['<m>3</m>','<m>5</m>','<m>√3</m>','<m>−3</m>'],a:0,
+  e:'<m>Var = 𝔼(X²) − (𝔼(X))² = 7 − 4 = 3</m>. <m>√3</m> היא סטיית התקן.'},
  {id:'r23',u:6,q:'שונות יכולה להיות שלילית כשהתוחלת שלילית.',o:TF,a:1,
   e:'שונות היא תוחלת של ריבוע, ולכן תמיד <m>≥ 0</m>, לא משנה מה הסימן של התוחלת.'},
- {id:'r24',u:6,q:'<m>Var(X) = 0</m> פירושו:',o:['X קבוע: מקבל ערך אחד בהסתברות 1','<m>E[X] = 0</m>','X מקבל רק ערכים שליליים','יש טעות בחישוב'],a:0,
+ {id:'r24',u:6,q:'<m>V(X) = 0</m> פירושו:',o:['X קבוע: מקבל ערך אחד בהסתברות 1','<m>𝔼(X) = 0</m>','X מקבל רק ערכים שליליים','יש טעות בחישוב'],a:0,
   e:'אם השונות 0, אין שום מרחק מהתוחלת, ולכן X תמיד שווה לתוחלת שלו.'},
  {id:'r25',u:6,q:'משחק ב׳: 0 או 10 בהסתברות חצי. מה סטיית התקן?',o:['<m>5</m>','<m>25</m>','<m>10</m>','<m>√5</m>'],a:0,
-  e:'<m>E = 5</m>, <m>E[X²] = 50</m>, <m>Var = 50 − 25 = 25</m>, ולכן <m>σ = 5</m>. מתאים לאינטואיציה: תמיד במרחק 5 מהתוחלת.'},
- {id:'r26',u:6,q:'התשואה X באחוזים. באילו יחידות Var(X)?',o:['אחוזים בריבוע','אחוזים','בלי יחידות','שקלים'],a:0,
+  e:'<m>E = 5</m>, <m>𝔼(X²) = 50</m>, <m>Var = 50 − 25 = 25</m>, ולכן <m>σ = 5</m>. מתאים לאינטואיציה: תמיד במרחק 5 מהתוחלת.'},
+ {id:'r26',u:6,q:'התשואה X באחוזים. באילו יחידות V(X)?',o:['אחוזים בריבוע','אחוזים','בלי יחידות','שקלים'],a:0,
   e:'שונות היא ממוצע של ריבועי מרחקים, ולכן ביחידות בריבוע. סטיית התקן חוזרת ליחידות המקוריות.'},
  // ---------- unit 6
- {id:'r27',u:6,q:'<m>E[X] = 5</m> ו־<m>Var(X) = 2</m>. מה <m>E[3X − 4]</m> ו־<m>Var(3X − 4)</m>?',o:['<m>11</m> ו־<m>18</m>','<m>11</m> ו־<m>2</m>','<m>11</m> ו־<m>6</m>','<m>15</m> ו־<m>14</m>'],a:0,
+ {id:'r27',u:6,q:'<m>𝔼(X) = 5</m> ו־<m>V(X) = 2</m>. מה <m>𝔼(3X − 4)</m> ו־<m>V(3X − 4)</m>?',o:['<m>11</m> ו־<m>18</m>','<m>11</m> ו־<m>2</m>','<m>11</m> ו־<m>6</m>','<m>15</m> ו־<m>14</m>'],a:0,
   e:'<m>3·5 − 4 = 11</m>. <m>Var = 3²·2 = 18</m>. ה־4 לא משנה את השונות.'},
- {id:'r28',u:6,q:'<m>σ(X) = 10</m>. מה <m>Var(0.5X)</m>?',o:['<m>25</m>','<m>5</m>','<m>50</m>','<m>2.5</m>'],a:0,
-  e:'קודם <m>Var(X) = 10² = 100</m>, ואז <m>0.5² · 100 = 25</m>. 5 היא סטיית התקן של 0.5X.'},
- {id:'r29',u:6,q:'10 ניסיונות בלתי תלויים עם הסתברות הצלחה 0.3. מה <m>Var(K)</m> של מספר ההצלחות?',o:['<m>2.1</m>','<m>3</m>','<m>0.21</m>','<m>9.1</m>'],a:0,
+ {id:'r28',u:6,q:'<m>σ(X) = 10</m>. מה <m>V(0.5X)</m>?',o:['<m>25</m>','<m>5</m>','<m>50</m>','<m>2.5</m>'],a:0,
+  e:'קודם <m>V(X) = 10² = 100</m>, ואז <m>0.5² · 100 = 25</m>. 5 היא סטיית התקן של 0.5X.'},
+ {id:'r29',u:6,q:'10 ניסיונות בלתי תלויים עם הסתברות הצלחה 0.3. מה <m>V(K)</m> של מספר ההצלחות?',o:['<m>2.1</m>','<m>3</m>','<m>0.21</m>','<m>9.1</m>'],a:0,
   e:'<m>np(1−p) = 10·0.3·0.7 = 2.1</m>. 3 היא התוחלת.'},
- {id:'r30',u:6,q:'<m>E[(X − c)²]</m> מינימלי כאשר:',o:['<m>c = E[X]</m>','<m>c = 0</m>','<m>c = Var(X)</m>','<m>c = E[X²]</m>'],a:0,
-  e:'<m>E[(X−c)²] = Var(X) + (E[X]−c)²</m>, והמחובר השני מתאפס רק כש־<m>c = E[X]</m>. גובה המינימום הוא השונות.'},
- {id:'r31',u:6,q:'<m>Var(X + Y) = Var(X) + Var(Y)</m> לכל שני משתנים מקריים.',o:TF,a:1,
-  e:'זה נכון כשהם <b>בלתי תלויים</b>. במקרה הכללי יש עוד מחובר <m>2Cov(X,Y)</m> (שבוע 8). לעומת זאת, <m>E[X+Y] = E[X]+E[Y]</m> תמיד.'},
+ {id:'r30',u:6,q:'<m>𝔼((X − c)²)</m> מינימלי כאשר:',o:['<m>c = 𝔼(X)</m>','<m>c = 0</m>','<m>c = V(X)</m>','<m>c = 𝔼(X²)</m>'],a:0,
+  e:'<m>𝔼((X−c)²) = V(X) + (𝔼(X)−c)²</m>, והמחובר השני מתאפס רק כש־<m>c = 𝔼(X)</m>. גובה המינימום הוא השונות.'},
+ {id:'r31',u:6,q:'<m>V(X + Y) = V(X) + V(Y)</m> לכל שני משתנים מקריים.',o:TF,a:1,
+  e:'זה נכון כשהם <b>בלתי תלויים</b>. במקרה הכללי יש עוד מחובר <m>2Cov(X,Y)</m> (שבוע 8). לעומת זאת, <m>𝔼(X+Y) = 𝔼(X)+𝔼(Y)</m> תמיד.'},
  {id:'r32',u:6,q:'במשחק של n=6 הטלות מקבלים 4 ₪ על כל ראש ומשלמים 2 ₪ על כל זנב. הרווח הוא:',o:['<m>6K − 12</m>','<m>4K − 2</m>','<m>2K</m>','<m>6K + 12</m>'],a:0,
-  e:'<m>4K − 2(6 − K) = 6K − 12</m>. עכשיו אפשר להשתמש ב־<m>E[aK+b]</m> וב־<m>Var(aK+b)</m>.'}
+  e:'<m>4K − 2(6 − K) = 6K − 12</m>. עכשיו אפשר להשתמש ב־<m>𝔼(aK+b)</m> וב־<m>V(aK+b)</m>.'}
 ];
 
 // new-format questions: every option is [text, why-this-is-wrong-or-right]. a = index of the right option.
@@ -1364,6 +2539,351 @@ const PROBS = [
     w:'<m>(C ∩ D̄ ∩ F̄) ∪ (C̄ ∩ D ∩ F̄) ∪ (C̄ ∩ D̄ ∩ F)</m>'}
   ]}
 ];
+QN.push(
+ // ---------- unit 3 · combinatorics
+ {id:'u3q1',u:3,q:'בכמה דרכים אפשר לסדר 5 אנשים בתור?',a:2,o:[
+   ['25','זה 5·5, כאילו אדם יכול לעמוד פעמיים בתור.'],['15','זה 5+4+3+2+1. בעקרון הכפל מכפילים.'],
+   ['120','נכון: <m>5! = 5·4·3·2·1 = 120</m>.'],['5','זה מספר האנשים, לא מספר הסידורים.']],
+  e:'סידור של n איברים שונים בשורה: <m>n!</m>.'},
+ {id:'u3q2',u:3,q:'כמה ״מילים״ בנות 3 אותיות אפשר ליצור מהא״ב העברי (22 אותיות), כשאותיות יכולות לחזור?',a:0,o:[
+   ['<m>22³</m>','נכון: 3 שלבים, ובכל אחד 22 אפשרויות.'],['<m>22·21·20</m>','זה בלי חזרה. כאן אותיות יכולות לחזור.'],
+   ['<m>(22 choose 3)</m>','זה בלי סדר ובלי חזרה. ב״מילה״ הסדר חשוב.'],['<m>3²²</m>','הבסיס והמעריך התחלפו: יש 3 מקומות, ובכל מקום 22 אפשרויות.']],
+  e:'סדור עם החזרה: <m>nᵏ</m>.'},
+ {id:'u3q3',u:3,q:'מועדון של 12 חברים בוחר יו״ר, גזבר ומזכיר (שלושה אנשים שונים). כמה אפשרויות?',a:1,o:[
+   ['<m>(12 choose 3) = 220</m>','לתפקידים יש שמות, ולכן הסדר חשוב. בלי סדר היינו מפספסים פי 6.'],['<m>12·11·10 = 1,320</m>','נכון: מדגם סדור בלי החזרה.'],
+   ['<m>12³</m>','זה מאפשר לאותו אדם להיות גם יו״ר וגם גזבר.'],['<m>3! = 6</m>','זה מספר הדרכים לחלק 3 תפקידים בין 3 אנשים שכבר נבחרו.']],
+  e:'תפקידים שונים = סדור, ואדם לא יכול לקבל שני תפקידים = בלי החזרה.'},
+ {id:'u3q4',u:3,q:'מועדון של 12 חברים בוחר ועדה של 3, בלי תפקידים. כמה אפשרויות?',a:0,o:[
+   ['<m>220</m>','נכון: <m>(12 choose 3) = 1,320/6 = 220</m>.'],['<m>1,320</m>','זה עם תפקידים. כל ועדה נספרה כאן 6 פעמים.'],
+   ['<m>36</m>','זה 12·3.'],['<m>4</m>','זה 12/3.']],
+  e:'קבוצה בלי תפקידים: <m>(n choose k)</m>.'},
+ {id:'u3q5',u:3,q:'מה <m>(7 choose 0)</m>?',a:3,o:[
+   ['0','יש דרך אחת לא לבחור כלום, ולכן זה לא 0.'],['7','זה <m>(7 choose 1)</m>.'],['לא מוגדר','מוגדר: <m>7!/(0!·7!)</m>, ו־<m>0! = 1</m>.'],['1','נכון: יש בדיוק דרך אחת לבחור קבוצה ריקה.']],
+  e:'<m>(n choose 0) = 1</m> לכל n.'},
+ {id:'u3q6',u:3,q:'איזה מהבאים שווה ל־<m>(15 choose 12)</m>?',a:1,o:[
+   ['<m>(15 choose 15)</m>','זה 1.'],['<m>(15 choose 3)</m>','נכון: סימטריה, <m>(n choose k) = (n choose n−k)</m>.'],
+   ['<m>(12 choose 3)</m>','המספר העליון צריך להישאר 15.'],['<m>15·12</m>','זו לא נוסחה של בחירה.']],
+  e:'לבחור 12 שנכנסים זה לבחור 3 שנשארים בחוץ.'},
+ {id:'u3q7',u:3,q:'מקצים 3 מרצים ל־5 קבוצות, וכל קבוצה מקבלת מרצה אחד (מרצה יכול ללמד כמה קבוצות). כמה הקצאות?',a:2,o:[
+   ['<m>5³ = 125</m>','זה מקרה שבו כל מרצה בוחר קבוצה. כאן כל קבוצה בוחרת מרצה.'],['<m>(5 choose 3)</m>','אין כאן בחירת קבוצה של קבוצות.'],
+   ['<m>3⁵ = 243</m>','נכון: 5 שלבים (קבוצות), בכל שלב 3 אפשרויות (מרצים).'],['<m>5·3 = 15</m>','בעקרון הכפל מכפילים את מספר האפשרויות בכל שלב, לא את מספר השלבים במספר האפשרויות.']],
+  e:'שאל מה נקבע בכל שלב: לכל קבוצה נקבע מרצה.'},
+ {id:'u3q8',u:3,q:'בכד 4 אדומים ו־6 כחולים. מוציאים 3 בלי החזרה. מה ההסתברות שיצאו בדיוק 2 אדומים?',a:0,o:[
+   ['<m>(4 choose 2)(6 choose 1)/(10 choose 3) = 36/120</m>','נכון: 2 מ־4 האדומים וגם 1 מ־6 הכחולים, חלקי כל הקבוצות של 3.'],
+   ['<m>(4 choose 2)/(10 choose 3)</m>','חסרה הבחירה של הכדור הכחול.'],
+   ['<m>3·0.4²·0.6</m>','זה עם החזרה. בלי החזרה ההסתברויות משתנות.'],
+   ['<m>2/3</m>','זה שיעור האדומים מתוך הכדורים שהוצאו, לא הסתברות.']],
+  e:'<m>6·6/120 = 0.3</m>. אותה תבנית כמו ועדת ההוראה.'},
+ {id:'u3q9',u:3,q:'למה מחלקים ב־<m>k!</m> כשעוברים ממדגם סדור למדגם לא סדור?',a:3,o:[
+   ['כי יש <m>k</m> שלבים','גם במדגם הסדור יש <m>k</m> שלבים. החלוקה היא מסיבה אחרת.'],
+   ['כי אין החזרה','גם המדגם הסדור כאן הוא בלי החזרה.'],
+   ['כדי שהתשובה תהיה קטנה יותר','זו תוצאה, לא סיבה.'],
+   ['כי כל קבוצה של <m>k</m> נספרה <m>k!</m> פעמים, פעם לכל סדר','נכון: אותם <m>k</m> איברים מופיעים ברשימה הסדורה בכל <m>k!</m> הסידורים שלהם.']],
+  e:'<m>(n choose k) = [n!/(n−k)!] / k!</m>.'},
+ {id:'u3q10',u:3,q:'מטילים מטבע הוגן 4 פעמים. מה ההסתברות לקבל בדיוק 2 ״עץ״?',a:1,o:[
+   ['<m>1/2</m>','2 זה חצי מ־4, אבל ההסתברות היא ספירה של רצפים.'],['<m>6/16</m>','נכון: <m>(4 choose 2) = 6</m> דרכים לבחור באילו הטלות יצא עץ, מתוך <m>2⁴ = 16</m>.'],
+   ['<m>2/16</m>','יש יותר משני רצפים עם 2 עץ: עעפפ, עפעפ, עפפע, פעעפ, פעפע, פפעע.'],['<m>1/16</m>','זה רצף אחד מסוים.']],
+  e:'<m>6/16 = 0.375</m>. בשבוע 7 זה יקבל שם: ההתפלגות הבינומית.'},
+ {id:'u3q11',u:3,q:'4 אנשים. מה ההסתברות שכולם נולדו בחודשים שונים (12 חודשים שווי סיכוי)?',a:2,o:[
+   ['<m>(12 choose 4)/12⁴</m>','המונה בלי סדר והמכנה עם סדר. צריך אותה שיטה בשניהם.'],['<m>4/12</m>','זו לא ספירה של צירופים.'],
+   ['<m>12·11·10·9 / 12⁴ ≈ 0.57</m>','נכון: סדור בלי חזרה במונה, סדור עם חזרה במכנה. שניהם סופרים רצפים של חודשים.'],['<m>1 − 4/12</m>','זה לא המשלים הנכון.']],
+  e:'<m>11,880/20,736 ≈ 0.573</m>.'},
+ {id:'u3q12',u:3,q:'מה ההבדל בין <m>n!/(n−k)!</m> לבין <m>nᵏ</m>?',a:0,o:[
+   ['הראשון בלי החזרה והשני עם החזרה (בשניהם הסדר חשוב)','נכון: בראשון כל שלב ״לוקח״ אפשרות אחת, בשני כל שלב מתחיל מחדש עם n.'],
+   ['הראשון בלי סדר והשני עם סדר','שניהם סדורים. בלי סדר זה <m>(n choose k)</m>.'],
+   ['אין הבדל','למשל n=3, k=2: 6 לעומת 9.'],
+   ['הראשון לקבוצות והשני לסידורים','קבוצות סופרים עם המקדם הבינומי.']],
+  e:'שני הסוגים הסדורים מתוך טבלת ארבעת סוגי הדגימה.'},
+
+ // ---------- unit 4 · conditional probability
+ {id:'u4q1',u:4,q:'<m>Pr(A ∩ B) = 0.12</m> ו־<m>Pr(B) = 0.4</m>. מה <m>Pr(A|B)</m>?',a:1,o:[
+   ['<m>0.048</m>','זה מכפלה. בהגדרה מחלקים.'],['<m>0.3</m>','נכון: <m>0.12/0.4 = 0.3</m>.'],['<m>0.52</m>','זה סכום. בהגדרה מחלקים.'],['לא ניתן לדעת בלי <m>Pr(A)</m>','<m>Pr(A)</m> לא נדרש: המכנה הוא <m>Pr(B)</m>.']],
+  e:'<m>Pr(A|B) = Pr(A∩B)/Pr(B)</m>.'},
+ {id:'u4q2',u:4,q:'באותם נתונים (<m>Pr(A∩B) = 0.12</m>, <m>Pr(B) = 0.4</m>), ונתון גם <m>Pr(A) = 0.2</m>. מה <m>Pr(B|A)</m>?',a:3,o:[
+   ['<m>0.3</m>','זה <m>Pr(A|B)</m>. הכיוון הפוך.'],['<m>0.4</m>','זה <m>Pr(B)</m> לפני המידע.'],['<m>0.024</m>','זו מכפלה.'],['<m>0.6</m>','נכון: <m>0.12/0.2 = 0.6</m>.']],
+  e:'מה שאחרי הקו נמצא במכנה.'},
+ {id:'u4q3',u:4,q:'<m>Pr(A|B) = 0.7</m>. מה <m>Pr(Ā|B)</m>?',a:0,o:[
+   ['<m>0.3</m>','נכון: משלים בתוך אותו מרחב מותנה.'],['<m>0.7</m>','A ו־Ā לא יכולים לקבל אותה הסתברות בתוך אותו מרחב (אלא אם 0.5).'],
+   ['לא ניתן לדעת','ניתן: כללי ההסתברות עובדים גם בהתניה.'],['<m>1/0.7</m>','זה לא כלל המשלים.']],
+  e:'<m>Pr(Ā|B) = 1 − Pr(A|B)</m>.'},
+ {id:'u4q4',u:4,q:'בכד 6 לבנים ו־4 שחורים. מוציאים 2 בלי החזרה. מה ההסתברות ששניהם שחורים?',a:2,o:[
+   ['<m>0.16</m>','זה עם החזרה: <m>0.4·0.4</m>.'],['<m>4/10 · 4/9</m>','אחרי שחור ראשון נשארו 3 שחורים, לא 4.'],
+   ['<m>4/10 · 3/9 = 2/15</m>','נכון: כלל הכפל. אחרי שחור נשארו 3 שחורים מתוך 9.'],['<m>4/10 + 3/9</m>','לאורך מסלול מכפילים, לא מחברים.']],
+  e:'<m>12/90 = 2/15 ≈ 0.133</m>.'},
+ {id:'u4q5',u:4,q:'מה נדרש כדי להשתמש בנוסחת ההסתברות השלמה עם <m>A₁, A₂, A₃</m>?',a:1,o:[
+   ['שהם בלתי תלויים','אי־תלות לא נדרשת. מה שנדרש זה חלוקה.'],['שהם זרים זה לזה ומכסים יחד את Ω','נכון: חלוקה של מרחב המדגם.'],
+   ['שהם שווי הסתברות','התרחישים יכולים להיות בכל הסתברות (למשל 50%, 40%, 10%).'],['ש־<m>B ⊆ A₁</m>','אין דרישה כזו.']],
+  e:'אם הם לא מכסים הכל, חסר תרחיש. אם הם לא זרים, ספרת משהו פעמיים.'},
+ {id:'u4q6',u:4,q:'במפעל: מכונה א׳ מייצרת 70% מהמוצרים ו־2% מהם פגומים; מכונה ב׳ מייצרת 30% ו־5% מהם פגומים. מה ההסתברות שמוצר אקראי פגום?',a:0,o:[
+   ['<m>0.029</m>','נכון: <m>0.7·0.02 + 0.3·0.05 = 0.014 + 0.015</m>.'],['<m>0.035</m>','זה ממוצע של 2% ו־5% בלי משקלים. צריך לשקלל לפי חלקה של כל מכונה.'],
+   ['<m>0.07</m>','זה סכום של 2% ו־5%.'],['<m>0.001</m>','זו מכפלה של 0.02 ו־0.05.']],
+  e:'הסתברות שלמה = ממוצע משוקלל של ההסתברויות המותנות.'},
+ {id:'u4q7',u:4,q:'באותו מפעל: מוצר נמצא פגום. מה ההסתברות שהוא ממכונה ב׳?',a:2,o:[
+   ['<m>0.3</m>','זו ההסתברות לפני שידענו שהוא פגום.'],['<m>0.05</m>','זו <m>Pr(פגום|ב׳)</m>, הכיוון ההפוך.'],
+   ['<m>0.015/0.029 ≈ 0.52</m>','נכון: בייס. המסלול ב׳־פגום חלקי כל המסלולים שנגמרים בפגום.'],['<m>0.015</m>','זה רק המונה (החיתוך). צריך לחלק ב־<m>Pr(פגום)</m>.']],
+  e:'אף שמכונה ב׳ מייצרת רק 30%, היא אחראית ליותר ממחצית הפגומים.'},
+ {id:'u4q8',u:4,q:'איזה ביטוי שווה תמיד ל־<m>Pr(A ∩ B)</m>?',a:3,o:[
+   ['<m>Pr(A)·Pr(B)</m>','זה נכון רק כשהמאורעות בלתי תלויים (שבוע 5).'],['<m>Pr(A|B)·Pr(A)</m>','צריך לכפול ב־<m>Pr(B)</m>, ההסתברות של מה שמותנה.'],
+   ['<m>Pr(A|B) + Pr(B)</m>','כלל הכפל הוא מכפלה.'],['<m>Pr(B)·Pr(A|B)</m>','נכון: כלל הכפל.']],
+  e:'<m>Pr(A∩B) = Pr(B)·Pr(A|B) = Pr(A)·Pr(B|A)</m>.'},
+ {id:'u4q9',u:4,q:'בדיקה מזהה חולה בהסתברות 0.9, ובריא מקבל חיובי בטעות בהסתברות 0.1. שכיחות המחלה 1%. מה <m>Pr(חיובי)</m>?',a:1,o:[
+   ['<m>0.9</m>','זו <m>Pr(חיובי|חולה)</m> בלבד.'],['<m>0.108</m>','נכון: <m>0.9·0.01 + 0.1·0.99 = 0.009 + 0.099</m>.'],
+   ['<m>0.009</m>','זה רק המסלול של החולים. גם בריאים יכולים לקבל חיובי.'],['<m>0.5</m>','אין סיבה שזה יהיה חצי.']],
+  e:'המכנה של בייס, בהסתברות שלמה.'},
+ {id:'u4q10',u:4,q:'באותה בדיקה: קיבלת תוצאה חיובית. מה ההסתברות שאתה חולה, בקירוב?',a:0,o:[
+   ['<m>0.083</m>','נכון: <m>0.009/0.108 ≈ 0.083</m>. רוב החיוביים הם בריאים, כי בריאים יש הרבה יותר.'],
+   ['<m>0.9</m>','זה הבלבול הקלאסי בין <m>Pr(B|A)</m> ל־<m>Pr(A|B)</m>.'],['<m>0.01</m>','זה לפני הבדיקה. התוצאה החיובית כן מעלה את הסיכוי.'],['<m>0.5</m>','אין סיבה שזה יהיה חצי.']],
+  e:'בייס: <m>Pr(חולה|חיובי) = 0.009/0.108</m>.'},
+ {id:'u4q11',u:4,q:'בכד א׳ 2 לבנים ו־2 שחורים, ובכד ב׳ 3 לבנים ו־1 שחור. בוחרים כד באקראי ומוציאים כדור. מה ההסתברות לכדור לבן?',a:2,o:[
+   ['<m>5/8</m>','זה סך הלבנים חלקי סך הכדורים. אבל קודם בוחרים כד, וזה לא אותו ניסוי.'],['<m>1/2</m>','זה רק בכד א׳.'],
+   ['<m>½·½ + ½·¾ = 5/8</m>','נכון: הסתברות שלמה. כאן במקרה יוצא כמו בתשובה א׳, כי בשני הכדים אותו מספר כדורים.'],['<m>3/4</m>','זה רק בכד ב׳.']],
+  e:'כשבכדים מספר כדורים שונה, ״סך הלבנים חלקי סך הכדורים״ כבר לא יוצא נכון. ההסתברות השלמה תמיד נכונה.'},
+ {id:'u4q12',u:4,q:'במונטי הול (המנחה יודע איפה המכונית ואף פעם לא פותח אותה), מה הסיכוי לזכות אם <b>מחליפים</b>?',a:1,o:[
+   ['<m>1/2</m>','זה מתעלם מהמידע שבבחירה של המנחה.'],['<m>2/3</m>','נכון: הדלת המקורית שומרת על <m>1/3</m>, וכל השאר עובר לדלת שנותרה.'],
+   ['<m>1/3</m>','זה הסיכוי אם <b>נשארים</b>.'],['<m>1</m>','לא ודאי: אם בחרת מכונית מההתחלה, החלפה מפסידה.']],
+  e:'בייס: <m>Pr(A₃|B) = (1·⅓)/½ = ⅔</m>.'}
+);
+
+PROBS.push(
+ {id:'p3a', u:3, src:'מצגת שבוע 3 · שאלת הנושאים', title:'לפחות 80 בבחינה: ספירה במרחב סימטרי',
+  s:'במבחן 5 נושאים. לכל נושא מוכנות 3 שאלות, ובמבחן מופיעה אחת מהן באקראי. על תשובה נכונה 20 נקודות, על שגויה 0. סטודנט יודע לענות על 2 מתוך 3 השאלות בכל נושא. מה ההסתברות שיקבל לפחות 80?',
+  steps:[
+   {q:'מה מרחב המדגם, ומה הגודל שלו?', o:[
+     ['כל נוסחי המבחן: שאלה אחת מכל נושא, <m>3⁵ = 243</m>',1,'נכון. 5 שלבים (נושאים), בכל אחד 3 אפשרויות, וכולם שווי הסתברות.'],
+     ['הציונים האפשריים 0, 20, …, 100',0,'הציונים לא שווי הסתברות. במרחב סימטרי צריך תוצאות שוות.'],
+     ['<m>(15 choose 5)</m>',0,'זה בוחר 5 שאלות מתוך כל 15 בלי הגבלה. אבל חייבת להיות בדיוק אחת מכל נושא.']],
+    w:'<m>|Ω| = 3⁵ = 243</m> נוסחי מבחן, כולם שווי הסתברות.'},
+   {q:'איך מתרגמים ״לפחות 80״?', o:[
+     ['לפחות 4 תשובות נכונות: בדיוק 4, או בדיוק 5',1,'נכון. 80 = 4·20, ושני המקרים זרים.'],
+     ['בדיוק 4 תשובות נכונות',0,'״לפחות״ כולל גם 100.'],
+     ['כל התשובות נכונות',0,'זה ״בדיוק 100״.']],
+    w:'A = (בדיוק 5 נכונות) ∪ (בדיוק 4 נכונות), שני מקרים זרים.'},
+   {q:'כמה נוסחים נותנים 5 נכונות?', o:[
+     ['<m>2⁵ = 32</m>',1,'נכון: בכל נושא יצאה אחת מ־2 השאלות שהוא יודע.'],
+     ['<m>1</m>',0,'יש יותר מנוסח אחד כזה: בכל נושא יש 2 שאלות שהוא יודע.'],
+     ['<m>3⁵</m>',0,'זה כל הנוסחים.']],
+    w:'5 נכונות: <m>2⁵ = 32</m> נוסחים.'},
+   {q:'כמה נוסחים נותנים בדיוק 4 נכונות?', o:[
+     ['<m>5 · 1 · 2⁴ = 80</m>',1,'נכון: בוחרים באיזה נושא הטעות (5), שם יצאה השאלה היחידה שהוא לא יודע (1), ובשאר 4 הנושאים שאלה שהוא יודע (<m>2⁴</m>).'],
+     ['<m>2⁴ = 16</m>',0,'שכחת לבחור <b>באיזה</b> נושא הוא טועה: 5 אפשרויות.'],
+     ['<m>(5 choose 4) · 3⁴</m>',0,'ב־4 הנושאים שהוא עונה נכון יש רק 2 שאלות מתאימות, לא 3.']],
+    w:'4 נכונות: <m>5 · 1 · 2⁴ = 80</m> נוסחים.'},
+   {q:'מה התשובה?', o:[
+     ['<m>(32 + 80)/243 = 112/243 ≈ 0.461</m>',1,'נכון. מחברים כי המקרים זרים, ומחלקים ב־<m>|Ω|</m>.'],
+     ['<m>32·80/243</m>',0,'מקרים זרים מחברים, לא מכפילים.'],
+     ['<m>80/243</m>',0,'חסר המקרה של 5 נכונות.']],
+    w:'<m>Pr(A) = 112/243 ≈ 0.461</m>.'}
+  ]},
+ {id:'p3b', u:3, src:'מצגת שבוע 3 · ועדת ההוראה', title:'שני דוקטורים ושני פרופסורים',
+  s:'במחלקה 25 חברי סגל: 9 דוקטורים ו־16 פרופסורים. בוחרים באקראי 4 לוועדת הוראה. מה ההסתברות שבוועדה בדיוק 2 דוקטורים ו־2 פרופסורים?',
+  steps:[
+   {q:'האם הסדר חשוב בבחירת הוועדה?', o:[
+     ['לא: ועדה היא קבוצה בלי תפקידים',1,'נכון. לכן נספור קבוצות, עם המקדם הבינומי.'],
+     ['כן: יש ראשון, שני, שלישי ורביעי',0,'לחברי הוועדה אין תפקידים, ולכן החלפה ביניהם לא משנה את הוועדה.']],
+    w:'ועדה = קבוצה בלי סדר, בלי החזרה.'},
+   {q:'מה <m>|Ω|</m>?', o:[
+     ['<m>(25 choose 4) = 12,650</m>',1,'נכון: כל הקבוצות של 4 מתוך 25.'],
+     ['<m>25·24·23·22</m>',0,'זה עם סדר. בחרנו לספור בלי סדר, ואז גם המונה יהיה בלי סדר.'],
+     ['<m>25⁴</m>',0,'זה עם החזרה: אותו אדם פעמיים בוועדה.']],
+    w:'<m>|Ω| = (25 choose 4) = 12,650</m>.'},
+   {q:'איך סופרים את הוועדות עם 2 דוקטורים ו־2 פרופסורים?', o:[
+     ['<m>(9 choose 2)·(16 choose 2) = 36·120 = 4,320</m>',1,'נכון: בוחרים בנפרד מכל קבוצה, ומכפילים (עקרון הכפל).'],
+     ['<m>(9 choose 2) + (16 choose 2)</m>',0,'צריך גם דוקטורים <b>וגם</b> פרופסורים: שני שלבים, ולכן מכפילים.'],
+     ['<m>(25 choose 2)·(25 choose 2)</m>',0,'זה לא מבדיל בין דוקטורים לפרופסורים.']],
+    w:'<m>|A| = (9 choose 2)(16 choose 2) = 4,320</m>.'},
+   {q:'מה התשובה?', o:[
+     ['<m>4,320/12,650 ≈ 0.34</m>',1,'נכון. וגם בדיקה: אותה שיטה (בלי סדר) במונה ובמכנה.'],
+     ['<m>4/25</m>',0,'זה לא קשור לספירה.'],
+     ['<m>0.5</m>',0,'אין סיבה לחצי. הפרופסורים רבים יותר.']],
+    w:'<m>Pr(A) = 4,320/12,650 ≈ 0.342</m>.'}
+  ]},
+ {id:'p4a', u:4, src:'מצגת שבוע 4 · הבדיקה למחלה', title:'בדיקה חיובית: מה הסיכוי שאתה חולה?',
+  s:'לבדיקה של מחלה נדירה 95% דיוק: חולה מקבל חיובי בהסתברות 0.95, ובריא מקבל שלילי בהסתברות 0.95. הסיכוי לחלות הוא 1 ל־1,000. קיבלת תוצאה חיובית. מה הסיכוי שאתה חולה?',
+  steps:[
+   {q:'מה מגדירים קודם?', o:[
+     ['מאורעות: A = חולה, B = בדיקה חיובית, ואת הנתונים בסימון',1,'נכון. <m>Pr(A) = 0.001</m>, <m>Pr(B|A) = 0.95</m>, <m>Pr(B|Ā) = 0.05</m>.'],
+     ['שהתשובה היא 0.95',0,'0.95 היא <m>Pr(B|A)</m>. שואלים על <m>Pr(A|B)</m>.'],
+     ['את <m>Pr(A ∩ B) = 0.001·0.05</m>',0,'0.05 הוא הסיכוי של <b>בריא</b> לקבל חיובי. לחולה זה 0.95.']],
+    w:'A = חולה, B = חיובי. <m>Pr(A) = 0.001</m>, <m>Pr(B|A) = 0.95</m>, <m>Pr(B|Ā) = 1 − 0.95 = 0.05</m>.'},
+   {q:'איזו נוסחה עונה על השאלה?', o:[
+     ['בייס: <m>Pr(A|B) = Pr(B|A)Pr(A)/Pr(B)</m>',1,'נכון: יודעים את הכיוון ״בהינתן מחלה״, ורוצים את ההפוך.'],
+     ['ההגדרה עם <m>Pr(A)</m> במכנה',0,'מה שידוע הוא התוצאה החיובית (B), ולכן הוא במכנה.'],
+     ['המשלים: <m>1 − 0.95</m>',0,'זה הסיכוי של חולה לקבל שלילי.']],
+    w:'<m>Pr(A|B) = Pr(B|A)·Pr(A) / Pr(B)</m>.'},
+   {q:'איך מחשבים את <m>Pr(B)</m>?', o:[
+     ['הסתברות שלמה: <m>0.95·0.001 + 0.05·0.999 ≈ 0.0509</m>',1,'נכון: חיובי יכול לבוא מחולה או מבריא.'],
+     ['<m>Pr(B) = 0.95</m>',0,'זה רק מחולים. רוב החיוביים באים מבריאים.'],
+     ['<m>Pr(B) = 0.001</m>',0,'זה הסיכוי לחלות, לא לקבל חיובי.']],
+    w:'<m>Pr(B) = 0.95·0.001 + 0.05·0.999 ≈ 0.0509</m>.'},
+   {q:'מה התשובה?', o:[
+     ['<m>0.00095/0.0509 ≈ 0.019</m>',1,'נכון: פחות מ־2%. כמעט כל החיוביים הם בריאים, כי יש פי 1,000 יותר בריאים.'],
+     ['<m>0.95</m>',0,'זה הבלבול בין שני הכיוונים.'],
+     ['<m>0.5</m>',0,'אין סיבה לחצי.']],
+    w:'<m>Pr(A|B) ≈ 0.019</m>.'}
+  ]},
+ {id:'p4b', u:4, src:'מבחן מועד א׳ תשפ״ד · שאלה 1ג', title:'הסתברות להפסקת חשמל',
+  s:'יום עם שרב קיצוני מוגדר כיום מעל אחוזון 90 של הטמפרטורה, ולכן הסיכוי ליום כזה הוא 10%. ביום שרב קיצוני הסיכוי להפסקת חשמל 80%, וביום רגיל 10%. (א) מה הסיכוי להפסקת חשמל? (ב) היתה הפסקת חשמל: מה הסיכוי שזה היה יום שרב?',
+  steps:[
+   {q:'מה התרחישים, והאם הם חלוקה?', o:[
+     ['שרב (0.1) ורגיל (0.9): זרים ומכסים הכל',1,'נכון. לכן אפשר להשתמש בהסתברות שלמה.'],
+     ['הפסקה ואין הפסקה',0,'זה המאורע שמחשבים, לא התרחישים שמפרקים לפיהם.'],
+     ['שרב (0.8) ורגיל (0.1)',0,'0.8 ו־0.1 הם הסיכויים להפסקה <b>בתוך</b> כל תרחיש, לא הסיכויים לתרחישים.']],
+    w:'תרחישים: שרב <m>Pr = 0.1</m>, רגיל <m>Pr = 0.9</m>. Y = הפסקת חשמל.'},
+   {q:'(א) מה <m>Pr(Y)</m>?', o:[
+     ['<m>0.8·0.1 + 0.1·0.9 = 0.17</m>',1,'נכון, כמו בפתרון הרשמי.'],
+     ['<m>(0.8 + 0.1)/2 = 0.45</m>',0,'ממוצע בלי משקלים. ימי שרב נדירים, ולכן משקלם קטן.'],
+     ['<m>0.8·0.1 = 0.08</m>',0,'זה רק המסלול של ימי שרב. גם ביום רגיל יכולה להיות הפסקה.']],
+    w:'(א) <m>Pr(Y) = 0.8·0.1 + 0.1·0.9 = 0.17</m>.'},
+   {q:'(ב) מה <m>Pr(שרב|Y)</m>?', o:[
+     ['<m>0.08/0.17 ≈ 0.47</m>',1,'נכון: בייס. המסלול שרב־הפסקה חלקי כל ההפסקות.'],
+     ['<m>0.8</m>',0,'זו <m>Pr(Y|שרב)</m>, הכיוון ההפוך.'],
+     ['<m>0.1</m>',0,'זה לפני המידע על ההפסקה.']],
+    w:'(ב) <m>Pr(שרב|Y) = 0.08/0.17 ≈ 0.47</m>.'}
+  ]}
+);
+QN.push(
+ // ---------- unit 5 · independence, random variables, p(k), F(t)
+ {id:'u5q1',u:5,q:'<m>Pr(A) = 0.3</m>, <m>Pr(B) = 0.5</m>, ו־A, B בלתי תלויים. מה <m>Pr(A ∩ B)</m>?',a:0,o:[
+   ['<m>0.15</m>','נכון: באי־תלות החיתוך הוא מכפלה.'],['<m>0.8</m>','זה סכום. החיתוך קטן מכל אחד מהמאורעות.'],
+   ['<m>0</m>','זה היה נכון אם הם זרים. ב״ת זה משהו אחר.'],['<m>0.65</m>','זה <m>Pr(A ∪ B)</m>: <m>0.3 + 0.5 − 0.15</m>.']],
+  e:'<m>Pr(A∩B) = Pr(A)·Pr(B) = 0.15</m>.'},
+ {id:'u5q2',u:5,q:'A ו־B זרים, <m>Pr(A) = 0.2</m>, <m>Pr(B) = 0.3</m>. האם הם בלתי תלויים?',a:1,o:[
+   ['כן, כי אין להם קשר','זרים הם תלויים: אם A קרה, B בוודאות לא קרה.'],['לא, כי <m>Pr(A∩B) = 0 ≠ 0.06</m>','נכון: המכפלה לא מתקיימת.'],
+   ['אי אפשר לדעת','אפשר: לזרים <m>Pr(A∩B) = 0</m>, ומשווים למכפלה.'],['כן, כי <m>Pr(A∩B) = 0</m>','<m>Pr(A∩B) = 0</m> מראה בדיוק שהם <b>לא</b> ב״ת, כי המכפלה 0.06.']],
+  e:'זרים עם הסתברויות חיוביות תמיד תלויים.'},
+ {id:'u5q3',u:5,q:'נתון <m>Pr(A|B) = Pr(A)</m>, ו־<m>Pr(A) &gt; 0</m>. מה אפשר להסיק על <m>Pr(B|A)</m>? (מבחן לדוגמה, 4ג)',a:2,o:[
+   ['כלום','אפשר: אי־תלות סימטרית.'],['<m>Pr(B|A) = Pr(A)</m>','צריך להשוות ל־<m>Pr(B)</m>, לא ל־<m>Pr(A)</m>.'],
+   ['<m>Pr(B|A) = Pr(B)</m>','נכון: <m>Pr(B|A) = Pr(A∩B)/Pr(A) = Pr(A)Pr(B)/Pr(A) = Pr(B)</m>.'],['<m>Pr(B|A) = 1</m>','אין שום סיבה לוודאות.']],
+  e:'מהנתון <m>Pr(A∩B) = Pr(A)·Pr(B)</m>, והביטוי הזה סימטרי.'},
+ {id:'u5q4',u:5,q:'מטבע הוגן מוטל 5 פעמים (הטלות ב״ת). מה ההסתברות ל־5 פעמים ״עץ״?',a:3,o:[
+   ['<m>5/2</m>','הסתברות לא יכולה להיות גדולה מ־1.'],['<m>1/10</m>','זה לא קשור לחישוב.'],['<m>5·½</m>','במאורעות ב״ת מכפילים, לא מכפילים במספר ההטלות.'],['<m>(½)⁵ = 1/32</m>','נכון: מכפלת ההסתברויות.']],
+  e:'אי־תלות של כמה מאורעות: החיתוך הוא מכפלה.'},
+ {id:'u5q5',u:5,q:'מטילים 2 קוביות. Z = מספר הפעמים שיצא 6. מה <m>Supp(Z)</m>?',a:1,o:[
+   ['<m>{1,2}</m>','חסר 0: לא יצא אף 6.'],['<m>{0,1,2}</m>','נכון.'],['<m>{0,…,6}</m>','יש רק 2 קוביות.'],['<m>{6,12}</m>','זה מבלבל את Z עם הערכים על הקוביות.']],
+  e:'התומך = הערכים שמתקבלים בהסתברות חיובית.'},
+ {id:'u5q6',u:5,q:'באותו ניסוי, מה <m>p(1) = Pr(Z = 1)</m>?',a:0,o:[
+   ['<m>10/36</m>','נכון: 6 בדיוק באחת הקוביות: <m>(6, לא 6)</m> 5 זוגות ועוד <m>(לא 6, 6)</m> 5 זוגות.'],['<m>1/6</m>','זה הסיכוי ל־6 בקובייה אחת מסוימת.'],
+   ['<m>11/36</m>','זה ״לפחות 6 אחד״, כולל <m>(6,6)</m>.'],['<m>2/36</m>','יש יותר מ־2 זוגות כאלה.']],
+  e:'<m>p(0) = 25/36</m>, <m>p(1) = 10/36</m>, <m>p(2) = 1/36</m>. הסכום 1.'},
+ {id:'u5q7',u:5,q:'X הוא התוצאה בקובייה הוגנת. מה <m>F(4.5)</m>?',a:2,o:[
+   ['<m>0</m>','F מוגדרת לכל t, וכבר עברנו 4 ערכים.'],['<m>4.5/6</m>','F מדרגות: בין 4 ל־5 היא קבועה, לא ״חלקית״.'],
+   ['<m>4/6</m>','נכון: <m>Pr(X ≤ 4.5) = Pr(X ≤ 4)</m>.'],['לא מוגדר','מוגדר: <m>Pr(X ≤ 4.5)</m>.']],
+  e:'בין ערכי התומך F שטוחה.'},
+ {id:'u5q8',u:5,q:'F קופצת ב־0 ל־0.3, ב־1 ל־0.8, וב־3 ל־1. מה <m>Pr(X ≥ 1)</m>?',a:3,o:[
+   ['<m>0.8</m>','זה <m>F(1) = Pr(X ≤ 1)</m>.'],['<m>0.2</m>','זה <m>Pr(X &gt; 1) = 1 − F(1)</m>, בלי הערך 1.'],
+   ['<m>0.5</m>','זה <m>p(1)</m> בלבד.'],['<m>0.7</m>','נכון: <m>1 − Pr(X &lt; 1) = 1 − 0.3</m>.']],
+  e:'≥ כולל את הקצה: <m>Pr(X ≥ 1) = 1 − F(0) = 0.7</m> (המדרגה שלפני 1).'},
+
+ // ---------- unit 6 · expected value and variance
+ {id:'u6q1',u:6,q:'מה <m>𝔼(X)</m> כש־<m>p(−1) = 0.5</m>, <m>p(1) = 0.3</m>, <m>p(4) = 0.2</m>?',a:1,o:[
+   ['<m>4/3</m>','זה ממוצע הערכים בלי משקלים.'],['<m>0.6</m>','נכון: <m>−0.5 + 0.3 + 0.8</m>.'],['<m>1</m>','זה סכום ההסתברויות.'],['<m>1.4</m>','נראה כמו טעות בסימן: <m>(−1)·0.5 = −0.5</m>.']],
+  e:'כל ערך כפול ההסתברות שלו, וסוכמים.'},
+ {id:'u6q2',u:6,q:'<m>𝔼(X) = 4</m>. מה <m>𝔼(3X − 5)</m>?',a:0,o:[
+   ['<m>7</m>','נכון: <m>3·4 − 5</m>.'],['<m>12</m>','שכחת את <m>−5</m>.'],['<m>−3</m>','הסדר הפוך: קודם מכפילים ב־3.'],['<m>43</m>','זו לא לינאריות.']],
+  e:'<m>𝔼(bX + a) = b𝔼(X) + a</m>.'},
+ {id:'u6q3',u:6,q:'<m>𝔼(X) = 2</m>, <m>𝔼(Y) = 5</m>, ו־X, Y <b>תלויים</b>. מה <m>𝔼(X + Y)</m>?',a:2,o:[
+   ['אי אפשר לדעת בגלל התלות','חיבוריות התוחלת עובדת תמיד, גם בתלות.'],['<m>10</m>','זו מכפלה.'],['<m>7</m>','נכון: <m>𝔼(X+Y) = 𝔼(X) + 𝔼(Y)</m> לכל שני משתנים.'],['<m>3</m>','זה הפרש.']],
+  e:'רק בשונות צריך אי־תלות. בתוחלת לא.'},
+ {id:'u6q4',u:6,q:'<m>𝔼(X) = 2</m>, <m>𝔼(X²) = 7</m>. מה <m>V(X)</m>?',a:1,o:[
+   ['<m>5</m>','שכחת להעלות את 2 בריבוע.'],['<m>3</m>','נכון: <m>7 − 4</m>.'],['<m>√3</m>','זו סטיית התקן.'],['<m>11</m>','זה <m>7 + 4</m>.']],
+  e:'<m>V(X) = 𝔼(X²) − μ²</m>.'},
+ {id:'u6q5',u:6,q:'<m>σ(X) = 4</m>. מה <m>V(−2X + 10)</m>?',a:3,o:[
+   ['<m>−32</m>','שונות לא שלילית, והסימן נעלם בריבוע.'],['<m>8</m>','זו סטיית התקן של <m>−2X + 10</m>.'],['<m>74</m>','ה־10 לא משפיע על השונות.'],['<m>64</m>','נכון: <m>(−2)²·4² = 4·16</m>.']],
+  e:'קודם <m>V(X) = σ² = 16</m>, ואז <m>b²·V(X)</m>.'},
+ {id:'u6q6',u:6,q:'X מקבל 0 או 1 (בהסתברות p ל־1). מה <m>V(X)</m>?',a:0,o:[
+   ['<m>p(1 − p)</m>','נכון: <m>𝔼(X²) = 𝔼(X) = p</m>, ולכן <m>p − p²</m>.'],['<m>p</m>','זו התוחלת.'],['<m>p²</m>','זה <m>[𝔼(X)]²</m>.'],['<m>1 − p</m>','זה <m>Pr(X = 0)</m>.']],
+  e:'מחוון (ברנולי): <m>V = p(1−p)</m>.'},
+ {id:'u6q7',u:6,q:'במשחק הקלפים (<m>p(10) = 3/13</m>, <m>p(−2) = 10/13</m>), מה <m>𝔼(X²)</m>?',a:2,o:[
+   ['<m>(10/13)²</m>','זה <m>[𝔼(X)]²</m>. ריבוע התוחלת אינו תוחלת הריבוע.'],['<m>10/13</m>','זו התוחלת.'],
+   ['<m>340/13 ≈ 26.2</m>','נכון: <m>100·3/13 + 4·10/13</m>.'],['<m>−260/13</m>','<m>(−2)² = 4</m>, ולכן אין כאן ערך שלילי.']],
+  e:'<m>𝔼(g(X)) = Σ g(k)p(k)</m> עם אותן הסתברויות.'},
+ {id:'u6q8',u:6,q:'שני משתנים עם אותה תוחלת: לראשון <m>σ = 1</m> ולשני <m>σ = 5</m>. מה נכון?',a:1,o:[
+   ['הראשון גדול יותר בממוצע','יש להם אותה תוחלת.'],['הערכים של השני נוטים להיות רחוקים יותר מהתוחלת','נכון: סטיית תקן מודדת פיזור סביב התוחלת.'],
+   ['השני תמיד גדול מהראשון','סטיית תקן לא אומרת מי גדול.'],['לשני יש יותר ערכים בתומך','מספר הערכים לא קובע את הפיזור.']],
+  e:'אותו מרכז, פיזור שונה.'}
+);
+
+PROBS.push(
+ {id:'p5a', u:5, src:'מבחן לדוגמה · שאלה 4ג', title:'האם אי־תלות סימטרית?',
+  s:'נתון כי <m>Pr(A|B) = Pr(A)</m>. האם ניתן להסיק כי <m>Pr(B|A) = Pr(B)</m>? הוכיחו את תשובתכם.',
+  steps:[
+   {q:'מאיפה מתחילים?', o:[
+     ['מתרגמים את הנתון לחיתוך: <m>Pr(A∩B) = Pr(A)·Pr(B)</m>',1,'נכון. מההגדרה <m>Pr(A|B) = Pr(A∩B)/Pr(B)</m>, ולכן <m>Pr(A∩B) = Pr(A|B)·Pr(B) = Pr(A)·Pr(B)</m>.'],
+     ['מניחים ש־A ו־B זרים',0,'אסור להוסיף הנחות. וזרים ממילא היו תלויים.'],
+     ['מציבים מספרים לדוגמה',0,'דוגמה לא מוכיחה טענה כללית. צריך הוכחה לכל A, B.']],
+    w:'מהנתון ומההגדרה: <m>Pr(A∩B) = Pr(A|B)·Pr(B) = Pr(A)·Pr(B)</m>.'},
+   {q:'מה צריך להניח כדי ש־<m>Pr(B|A)</m> יהיה מוגדר?', o:[
+     ['<m>Pr(A) &gt; 0</m>',1,'נכון: מחלקים ב־<m>Pr(A)</m>.'],['<m>Pr(B) &gt; 0</m>',0,'זה כבר נדרש כדי שהנתון <m>Pr(A|B)</m> יהיה מוגדר. כאן מחלקים ב־<m>Pr(A)</m>.'],['שום דבר',0,'הסתברות מותנית מוגדרת רק כשהמכנה חיובי.']],
+    w:'נניח <m>Pr(A) &gt; 0</m> (אחרת <m>Pr(B|A)</m> לא מוגדר).'},
+   {q:'איך מסיימים?', o:[
+     ['<m>Pr(B|A) = Pr(A∩B)/Pr(A) = Pr(A)Pr(B)/Pr(A) = Pr(B)</m>',1,'נכון. לכן התשובה היא <b>כן</b>: אי־תלות היא תכונה סימטרית.'],
+     ['<m>Pr(B|A) = Pr(A|B)</m> תמיד',0,'זה לא נכון באופן כללי (בייס מראה שהם שונים).'],
+     ['<m>Pr(B|A) = 1 − Pr(A)</m>',0,'אין לזה בסיס.']],
+    w:'<m>Pr(B|A) = Pr(A∩B)/Pr(A) = Pr(A)Pr(B)/Pr(A) = Pr(B)</m>. כן, ניתן להסיק.'}
+  ]},
+ {id:'p5b', u:5, src:'מצגת שבוע 5 · שתי קוביות', title:'פונקציית הסתברות ו־F של המקסימום',
+  s:'מטילים שתי קוביות הוגנות. Y = התוצאה הגבוהה מבין השתיים. (א) מצאו את פונקציית ההסתברות של Y. (ב) מצאו את פונקציית ההתפלגות המצטברת. (ג) חשבו <m>Pr(2 &lt; Y ≤ 4)</m>.',
+  steps:[
+   {q:'מה התומך?', o:[['<m>{1,…,6}</m>',1,'נכון: המקסימום יכול להיות כל ערך של קובייה.'],['<m>{2,…,12}</m>',0,'זה התומך של הסכום, משתנה אחר.'],['<m>{1,…,36}</m>',0,'36 הוא מספר הזוגות, לא ערך של Y.']],
+    w:'<m>Supp(Y) = {1,2,3,4,5,6}</m>; Ω = 36 זוגות סדורים שווי הסתברות.'},
+   {q:'מה הדרך הכי מהירה לחשב את <m>p(k)</m>?', o:[
+     ['קודם <m>F(k) = Pr(Y ≤ k) = k²/36</m>, ואז <m>p(k) = F(k) − F(k−1)</m>',1,'נכון: ״המקסימום ≤ k״ אומר ששתי הקוביות ≤ k, ולכן <m>k·k</m> זוגות.'],
+     ['<m>p(k) = 1/6</m> לכל k',0,'Y לא אחיד: מקסימום 6 הרבה יותר סביר ממקסימום 1.'],
+     ['<m>p(k) = k/36</m>',0,'ספור: ל־<m>k = 2</m> יש 3 זוגות, (1,2), (2,1), (2,2).']],
+    w:'<m>F(k) = k²/36</m>, ולכן <m>p(k) = (k² − (k−1)²)/36 = (2k − 1)/36</m>: ‏1/36, 3/36, 5/36, 7/36, 9/36, 11/36.'},
+   {q:'(ב) איך כותבים את F?', o:[
+     ['בתחומים: 0 ל־<m>t &lt; 1</m>; <m>k²/36</m> ל־<m>k ≤ t &lt; k+1</m>; ו־1 ל־<m>t ≥ 6</m>',1,'נכון: F מוגדרת לכל t, ושטוחה בין ערכי התומך.'],
+     ['<m>F(t) = t²/36</m> לכל t',0,'זה נכון רק בנקודות השלמות. בין 2 ל־3, למשל, F קבועה <m>4/36</m>.'],
+     ['רק את הערכים <m>F(1), …, F(6)</m>',0,'חסרים התחומים, ובפרט <m>t &lt; 1</m> ו־<m>t ≥ 6</m>.']],
+    w:'<m>F(t) = 0</m> ל־<m>t &lt; 1</m>; <m>F(t) = k²/36</m> ל־<m>k ≤ t &lt; k+1</m> (k = 1,…,5); <m>F(t) = 1</m> ל־<m>t ≥ 6</m>.'},
+   {q:'(ג) מה <m>Pr(2 &lt; Y ≤ 4)</m>?', o:[
+     ['<m>F(4) − F(2) = 16/36 − 4/36 = 12/36</m>',1,'נכון. בדיקה: <m>p(3) + p(4) = 5/36 + 7/36</m>.'],
+     ['<m>F(4) − F(1)</m>',0,'זה <m>Pr(1 &lt; Y ≤ 4)</m>, כולל את 2.'],
+     ['<m>F(4)</m>',0,'זה כולל גם את 1 ו־2.']],
+    w:'<m>Pr(2 &lt; Y ≤ 4) = F(4) − F(2) = 12/36 = 1/3</m>.'}
+  ]},
+ {id:'p6a', u:6, src:'מצגת שבוע 6 · משחק הקלפים', title:'תוחלת ושונות של רווח',
+  s:'שולפים קלף אקראי מחפיסה (52 קלפים). אם יוצא קלף תמונה (נסיך, מלכה או מלך) מרוויחים 10 ₪, ואחרת מפסידים 2 ₪. X = הרווח. חשבו את <m>𝔼(X)</m>, <m>V(X)</m> ו־<m>σ(X)</m>.',
+  steps:[
+   {q:'מה התומך ופונקציית ההסתברות?', o:[
+     ['<m>Supp(X) = {−2, 10}</m>, <m>p(10) = 12/52 = 3/13</m>, <m>p(−2) = 10/13</m>',1,'נכון: 3 תמונות בכל אחת מ־4 סדרות.'],
+     ['<m>Supp(X) = {2, 10}</m>',0,'הפסד נכתב כערך שלילי.'],
+     ['<m>p(10) = 3/52</m>',0,'יש 3 תמונות בכל סדרה, ו־4 סדרות: 12 קלפים.']],
+    w:'<m>p(10) = 3/13</m>, <m>p(−2) = 10/13</m>.'},
+   {q:'מה התוחלת?', o:[
+     ['<m>10·3/13 − 2·10/13 = 10/13 ≈ 0.77</m>',1,'נכון: בממוצע המשחק משתלם.'],['<m>(10 − 2)/2 = 4</m>',0,'ממוצע בלי משקלים. הפסד הרבה יותר סביר.'],['<m>8/13</m>',0,'צריך להכפיל כל ערך בהסתברות שלו.']],
+    w:'<m>𝔼(X) = 10/13 ≈ 0.77</m>.'},
+   {q:'איך מחשבים את השונות הכי מהר?', o:[
+     ['<m>𝔼(X²) − μ²</m>, עם <m>𝔼(X²) = 100·3/13 + 4·10/13 = 340/13</m>',1,'נכון: נוסחת הקיצור.'],
+     ['<m>(10/13)²</m>',0,'זה <m>μ²</m> בלבד.'],
+     ['<m>𝔼(X²) = (10/13)²</m>',0,'תוחלת הריבוע אינה ריבוע התוחלת.']],
+    w:'<m>𝔼(X²) = 340/13 ≈ 26.15</m>.'},
+   {q:'מה <m>V(X)</m> ו־<m>σ(X)</m>?', o:[
+     ['<m>V = 340/13 − 100/169 = 4320/169 ≈ 25.56</m>, <m>σ ≈ 5.06</m>',1,'נכון. סטיית התקן גדולה מאוד יחסית לתוחלת: המשחק ״מסוכן״, אף שהוא משתלם בממוצע.'],
+     ['<m>V ≈ 26.15</m>',0,'שכחת להחסיר את <m>μ²</m>.'],
+     ['<m>σ ≈ 25.56</m>',0,'זו השונות. סטיית התקן היא השורש.']],
+    w:'<m>V(X) = 4320/169 ≈ 25.56</m>, <m>σ(X) ≈ 5.06</m> ₪.'}
+  ]},
+ {id:'p6b', u:6, src:'חוברת פרק 6 שאלה 3 (מספרים אחרים)', title:'תוחלת ושונות משני ערכים של 𝔼(X − c)²',
+  s:'נתון <m>𝔼(X − 1)² = 5</m> ו־<m>𝔼(X − 3)² = 9</m>. חשבו את <m>𝔼(X)</m> ואת <m>V(X)</m>.',
+  steps:[
+   {q:'מה עושים עם כל נתון?', o:[
+     ['פותחים את הריבוע: <m>𝔼(X²) − 2c𝔼(X) + c²</m>',1,'נכון: לינאריות של התוחלת.'],
+     ['מוציאים שורש: <m>𝔼(X − 1) = √5</m>',0,'<m>𝔼((X−1)²) ≠ (𝔼(X−1))²</m>. אסור להוציא שורש מתוחלת.'],
+     ['מניחים ש־<m>𝔼(X) = 1</m>',0,'זה מה שצריך למצוא, לא להניח.']],
+    w:'<m>𝔼(X²) − 2𝔼(X) + 1 = 5</m> ו־<m>𝔼(X²) − 6𝔼(X) + 9 = 9</m>.'},
+   {q:'איך פותרים את שתי המשוואות?', o:[
+     ['מחסירים אותן: <m>𝔼(X²)</m> מתבטל, ונשאר <m>4𝔼(X) − 8 = −4</m>',1,'נכון: <m>𝔼(X) = 1</m>.'],
+     ['מחברים אותן',0,'בחיבור <m>𝔼(X²)</m> לא מתבטל.'],
+     ['מחלקים אחת בשנייה',0,'אין סיבה לחלק. רוצים לבטל נעלם.']],
+    w:'מחסירים: <m>4𝔼(X) − 8 = −4</m>, ולכן <m>𝔼(X) = 1</m>.'},
+   {q:'מה <m>V(X)</m>?', o:[
+     ['מציבים: <m>𝔼(X²) = 6</m>, ולכן <m>V(X) = 6 − 1 = 5</m>',1,'נכון. בדיקה בזהות: <m>V + (1 − 3)² = 5 + 4 = 9</m> ✓.'],
+     ['<m>V(X) = 5</m> כי זה הנתון הראשון',0,'במקרה יצא אותו מספר, כי <m>𝔼(X) = 1</m>. אבל הנימוק חייב להיות החישוב.'],
+     ['<m>V(X) = 6</m>',0,'זה <m>𝔼(X²)</m>. צריך להחסיר <m>μ² = 1</m>.']],
+    w:'<m>𝔼(X²) = 6</m>, <m>V(X) = 6 − 1² = 5</m>, ו־<m>σ = √5</m>.'}
+  ]}
+);
 
 /* ---------- storage ---------- */
 const KEY = 'stats-course-v2';
@@ -1412,11 +2932,11 @@ function frame(W,H,P,x0,x1,y0,y1,xt,yt,xl,yl){
 }
 function xticks(d){ if (d.length<=9) return d.map(e=>e[0]); const st=Math.ceil(d.length/8); return d.filter((e,i)=>i%st===0).map(e=>e[0]); }
 function pmfSVG(d, o={}){
-  const W=o.W||420, H=o.H||230;
+  const W=o.W||420, H=(o.H||230)+(o.mean?18:0);
   const lo = o.lo!=null ? o.lo : d[0][0]-1, hi = o.hi!=null ? o.hi : d[d.length-1][0]+1;
   const pmax = Math.max(...d.map(e=>e[1]), .01); const ys = niceStep(pmax*1.15, 4); const ytop = Math.ceil(pmax*1.15/ys)*ys;
   const yt=[]; for (let v=0; v<=ytop+1e-9; v+=ys) yt.push(+v.toFixed(6));
-  const f = frame(W,H,[44,14,26,40],lo,hi,0,ytop,xticks(d),yt,'k','Pr(X=k)');
+  const f = frame(W,H,[44,14,26,o.mean?58:40],lo,hi,0,ytop,xticks(d),yt,'k','p(k)');
   const gaps = d.slice(1).map((e,i)=>e[0]-d[i][0]); const gap = Math.min(...gaps.concat([2]));
   const bw = Math.min(30, Math.max(6, (f.sx(lo+gap)-f.sx(lo))*.55));
   let s = f.g;
@@ -1427,12 +2947,12 @@ function pmfSVG(d, o={}){
   });
   if (o.x!=null) s += '<line class="guide" x1="'+f.sx(o.x)+'" x2="'+f.sx(o.x)+'" y1="26" y2="'+(H-40)+'"/>';
   if (o.mean){ const m = mean(d), X = f.sx(m), Y = f.sy(0);
-    s += '<path class="fulcrum" d="M'+X+' '+(Y+1)+' l-7 12 h14 z"/><text class="mean" x="'+X+'" y="'+(Y+26)+'" text-anchor="middle">E='+r4(m)+'</text>'; }
+    s += '<path class="fulcrum" d="M'+X+' '+(Y+20)+' l-7 12 h14 z"/><text class="mean" x="'+X+'" y="'+(Y+46)+'" text-anchor="middle">μ='+r4(m)+'</text>'; }
   return '<svg class="fig" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="פונקציית הסתברות">'+s+'</svg>';
 }
 function cdfSVG(d, x, o={}){
   const W=o.W||420, H=o.H||230, lo=d[0][0]-1, hi=d[d.length-1][0]+1;
-  const f = frame(W,H,[44,14,26,40],lo,hi,0,1,xticks(d),[0,.25,.5,.75,1],'x','F(x)');
+  const f = frame(W,H,[44,14,26,40],lo,hi,0,1,xticks(d),[0,.25,.5,.75,1],'t','F(t)');
   let s = f.g, cum = 0; const pts = [[lo,0]]; d.forEach(([k,p]) => { cum += p; pts.push([k, Math.min(1,cum)]); });
   for (let i=0;i<pts.length;i++){
     const [a,v] = pts[i]; const b = i+1<pts.length ? pts[i+1][0] : hi;
@@ -1485,7 +3005,7 @@ function renderUnitList(){
   UNITS.forEach(u => {
     const N = unitSteps(u.n), k = Math.min(N, S.prog[u.n]||0);
     const a = el('a', {class:'unit-row', href:'#learn-'+u.n});
-    const badge = !u.ready ? '<span class="badge todo">בבנייה</span>' : S.units[u.n] ? '<span class="badge ok">✓ הושלם</span>' : k>0 ? '<span class="badge todo">צעד '+k+' מתוך '+N+'</span>' : '<span class="badge todo">'+N+' צעדים</span>';
+    const badge = u.review ? '<span class="badge ok">מוכר לך · חזרה רשות</span>' : !u.ready ? '<span class="badge todo">בבנייה</span>' : S.units[u.n] ? '<span class="badge ok">✓ הושלם</span>' : k>0 ? '<span class="badge todo">צעד '+k+' מתוך '+N+'</span>' : '<span class="badge todo">'+N+' צעדים</span>';
     a.innerHTML = '<span class="n">'+u.n+'</span><span><div class="t">'+u.t+(u.weak?' <span class="badge todo" title="נקודת חולשה: יותר צעדים ושאלות">★</span>':'')+'</div><div class="s">שבוע '+u.w+' · '+u.s+'</div></span>' + badge;
     list.append(a);
   });
@@ -1592,18 +3112,18 @@ function initCdfLink(box){
   const d = parseDist(box.dataset.d); let x = d[1] ? d[1][0] : d[0][0];
   const lo = d[0][0]-1, hi = d[d.length-1][0]+1;
   const figs = el('div',{class:'figs2'}); const a = el('div'), b = el('div'); figs.append(a,b);
-  const sl = el('div',{class:'slider'}, '<label>x</label><input type="range" min="'+lo+'" max="'+hi+'" step="0.5" value="'+x+'" aria-label="x"><output></output>');
+  const sl = el('div',{class:'slider'}, '<label>t</label><input type="range" min="'+lo+'" max="'+hi+'" step="0.5" value="'+x+'" aria-label="x"><output></output>');
   const rd = el('div',{class:'read'});
   const vd = el('div',{class:'verd info'});
   box.append(figs, sl, rd, vd);
   const inp = $('input', sl), out = $('output', sl);
   function draw(){
-    a.innerHTML = pmfSVG(d, {x}) + '<p class="figcap">Pr(X = k)</p>';
-    b.innerHTML = cdfSVG(d, x) + '<p class="figcap">F(x) = Pr(X ≤ x)</p>';
+    a.innerHTML = pmfSVG(d, {x}) + '<p class="figcap">p(k) = Pr(X = k)</p>';
+    b.innerHTML = cdfSVG(d, x) + '<p class="figcap">F(t) = Pr(X ≤ t)</p>';
     out.textContent = r4(x);
     const at = d.find(e=>Math.abs(e[0]-x)<1e-9); const Fx = Fat(d,x);
-    rd.innerHTML = '<div class="rc"><span class="k">x</span><span class="v">'+r4(x)+'</span></div><div class="rc"><span class="k">Pr(X = x)</span><span class="v">'+(at?r4(at[1]):'0')+'</span></div><div class="rc"><span class="k">F(x)</span><span class="v">'+r4(Fx)+'</span></div>';
-    vd.innerHTML = x < d[0][0] ? 'x קטן מהערך הקטן ביותר, ולכן <bdi>F(x) = 0</bdi>.' : x >= d[d.length-1][0] ? 'x גדול או שווה לערך הגדול ביותר, ולכן <bdi>F(x) = 1</bdi>.' : at ? 'x הוא ערך של X, נקודת קפיצה. F כבר כוללת את הקפיצה בגובה <bdi>'+r4(at[1])+'</bdi> (נקודה מלאה), בגלל ה־≤.' : 'x נופל בין שני ערכים. F שטוחה כאן: לא נוספה שום הסתברות מאז הערך הקודם.';
+    rd.innerHTML = '<div class="rc"><span class="k">t</span><span class="v">'+r4(x)+'</span></div><div class="rc"><span class="k">p(t) = Pr(X = t)</span><span class="v">'+(at?r4(at[1]):'0')+'</span></div><div class="rc"><span class="k">F(t)</span><span class="v">'+r4(Fx)+'</span></div>';
+    vd.innerHTML = x < d[0][0] ? 't קטן מהערך הקטן ביותר, ולכן <bdi>F(t) = 0</bdi>.' : x >= d[d.length-1][0] ? 't גדול או שווה לערך הגדול ביותר, ולכן <bdi>F(t) = 1</bdi>.' : at ? 't הוא ערך של X, נקודת קפיצה. F כבר כוללת את הקפיצה בגובה <bdi>'+r4(at[1])+'</bdi> (נקודה מלאה), בגלל ה־≤.' : 't נופל בין שני ערכים. F שטוחה כאן: לא נוספה שום הסתברות מאז הערך הקודם.';
   }
   inp.addEventListener('input', () => { x = +inp.value; draw(); });
   draw();
@@ -1653,17 +3173,17 @@ function initParab(box){
     const W = 640, H = 250, fn = t => V + (m-t)**2;
     const ymax = Math.ceil(Math.max(fn(lo),fn(hi))/50)*50; const yt=[]; for (let v=0; v<=ymax; v+=50) yt.push(v);
     const xt=[]; for (let v=lo; v<=hi; v+=5) xt.push(v);
-    const f = frame(W,H,[48,14,26,40],lo,hi,0,ymax,xt,yt,'c','E[(X−c)²]'); let s = f.g, p='';
+    const f = frame(W,H,[48,14,26,40],lo,hi,0,ymax,xt,yt,'c','𝔼(X−c)²'); let s = f.g, p='';
     for (let i=0;i<=120;i++){ const t = lo+(hi-lo)*i/120; p += (i?'L':'M')+f.sx(t).toFixed(1)+' '+f.sy(fn(t)).toFixed(1); }
     s += '<path class="curve" d="'+p+'"/>';
-    s += '<line class="meanline" x1="'+f.sx(lo)+'" x2="'+f.sx(hi)+'" y1="'+f.sy(V)+'" y2="'+f.sy(V)+'"/><text class="mean" x="'+(f.sx(hi)-4)+'" y="'+(f.sy(V)-6)+'" text-anchor="end">Var(X)='+r4(V)+'</text>';
-    s += '<text class="mean" x="'+f.sx(m)+'" y="'+(f.sy(0)-6)+'" text-anchor="middle">E[X]='+r4(m)+'</text>';
+    s += '<line class="meanline" x1="'+f.sx(lo)+'" x2="'+f.sx(hi)+'" y1="'+f.sy(V)+'" y2="'+f.sy(V)+'"/><text class="mean" x="'+(f.sx(hi)-4)+'" y="'+(f.sy(V)-6)+'" text-anchor="end">V(X)='+r4(V)+'</text>';
+    s += '<text class="mean" x="'+f.sx(m)+'" y="'+(f.sy(0)-6)+'" text-anchor="middle">μ='+r4(m)+'</text>';
     const y = fn(c); s += '<line class="guide" x1="'+f.sx(c)+'" x2="'+f.sx(c)+'" y1="'+f.sy(V)+'" y2="'+f.sy(y)+'"/><circle class="mk" cx="'+f.sx(c)+'" cy="'+f.sy(y)+'" r="5.5"/>';
     const right = f.sx(c) > W-150; s += '<text class="mk" x="'+(f.sx(c)+(right?-10:10))+'" y="'+Math.max(f.sy(y)-8,38)+'" text-anchor="'+(right?'end':'start')+'">'+r4(y)+'</text>';
     fig.innerHTML = '<svg class="fig" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="פרבולה">'+s+'</svg>';
     out.textContent = r4(c);
-    rd.innerHTML = '<div class="rc"><span class="k">E[(X−c)²]</span><span class="v">'+r4(y)+'</span></div><div class="rc"><span class="k">Var(X)</span><span class="v">'+r4(V)+'</span></div><div class="rc"><span class="k">(E[X] − c)²</span><span class="v">'+r4((m-c)**2)+'</span></div>';
-    vd.innerHTML = Math.abs(c-m) < 0.13 ? 'c שווה לתוחלת: המחובר <bdi>(E[X]−c)²</bdi> מתאפס, ונשארת בדיוק השונות. זו נקודת המינימום.' : 'c רחוק <bdi>'+r4(Math.abs(c-m))+'</bdi> מהתוחלת, ולכן הערך גבוה מהשונות ב־<bdi>(E[X]−c)² = '+r4((m-c)**2)+'</bdi>.';
+    rd.innerHTML = '<div class="rc"><span class="k">𝔼(X−c)²</span><span class="v">'+r4(y)+'</span></div><div class="rc"><span class="k">V(X)</span><span class="v">'+r4(V)+'</span></div><div class="rc"><span class="k">(μ − c)²</span><span class="v">'+r4((m-c)**2)+'</span></div>';
+    vd.innerHTML = Math.abs(c-m) < 0.13 ? 'c שווה לתוחלת: המחובר <bdi>(μ−c)²</bdi> מתאפס, ונשארת בדיוק השונות. זו נקודת המינימום.' : 'c רחוק <bdi>'+r4(Math.abs(c-m))+'</bdi> מהתוחלת, ולכן הערך גבוה מהשונות ב־<bdi>(μ−c)² = '+r4((m-c)**2)+'</bdi>.';
   }
   inp.addEventListener('input', () => { c = +inp.value; draw(); });
   draw();
@@ -1814,7 +3334,7 @@ function renderSheet(){ const v = $('#v-sheet'); if (!v.childElementCount) v.app
 function showLab(id){
   $$('#labTabs .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lab===id)));
   $$('[data-labpane]').forEach(p => p.hidden = p.dataset.labpane !== id);
-  if (id==='lin') drawLin(); if (id==='lln') drawLLN(); if (id==='dist') drawDist(); if (id==='venn') drawVennLab();
+  if (id==='lin') drawLin(); if (id==='lln') drawLLN(); if (id==='dist') drawDist(); if (id==='venn') drawVennLab(); if (id==='tree') drawTree();
 }
 $$('#labTabs .chip').forEach(b => b.addEventListener('click', () => showLab(b.dataset.lab)));
 
@@ -1828,10 +3348,11 @@ function buildPlan(examISO){
   const days = []; for (let d = new Date(today); d < exam; d.setDate(d.getDate()+1)) days.push(new Date(d));
   const D = days.length; if (D < 1) return {days:[], note:'תאריך הבחינה כבר עבר או שהוא היום. בחר תאריך עתידי.'};
   const R = D >= 4 ? Math.max(1, Math.round(D*0.2)) : 0, Sd = D - R;
-  const W = UNITS.reduce((s,u)=>s+UNIT_WEIGHT[u.n],0);
+  const PU = UNITS.filter(u=>!u.review);
+  const W = PU.reduce((s,u)=>s+UNIT_WEIGHT[u.n],0);
   const tasks = days.map(()=>[]);
   let cs = 0;
-  UNITS.forEach(u => {
+  PU.forEach(u => {
     const w = UNIT_WEIGHT[u.n], ce = cs + w;
     const d0 = Math.min(Sd-1, Math.floor(cs/W*Sd)), d1 = Math.min(Sd-1, Math.floor((ce-1e-9)/W*Sd));
     const span = [];
@@ -1856,9 +3377,9 @@ function buildPlan(examISO){
   return {days: days.map((d,i)=>({d, tasks:tasks[i]})), D, R};
 }
 function renderHomeV2(){
-  const ready = UNITS.filter(u=>u.ready);
-  const done = UNITS.filter(u => S.units[u.n]).length;
-  $('#stUnits').textContent = done + '/' + NU; $('#pgUnits').style.width = (done/NU*100)+'%';
+  const ready = UNITS.filter(u=>u.ready && !u.review);
+  const PU = UNITS.filter(u=>!u.review); const done = PU.filter(u => S.units[u.n]).length;
+  $('#stUnits').textContent = done + '/' + PU.length; $('#pgUnits').style.width = (done/PU.length*100)+'%';
   const right = QS_ALL.filter(q => S.qs[q.id] && S.qs[q.id].last===1).length;
   $('#stQs').textContent = right + '/' + QS_ALL.length; $('#pgQs').style.width = (right/QS_ALL.length*100)+'%';
   const next = ready.find(u => !S.units[u.n]) || ready[0];
@@ -1890,8 +3411,8 @@ document.addEventListener('change', e => { if (e.target && e.target.id==='examDa
 function unitPlaceholder(u){
   const c = el('div',{class:'stack'});
   c.innerHTML = '<div class="unit-head"><span class="eyebrow">יחידה '+u.n+' מתוך '+NU+' · שבוע '+u.w+' בסילבוס</span><h1>'+u.t+'</h1></div>'+
-   '<div class="card stack"><h3>היחידה בבנייה</h3><p>היחידה תכסה: '+u.s+'.</p><p class="muted small">קודם בונים את יחידה 1, כדי לבדוק שסגנון ההוראה מתאים. בינתיים אפשר לתרגל את הנושא בתרגול ובמעבדות.</p>'+
-   '<div class="row"><a class="btn primary" href="#learn-1">ליחידה 1</a><a class="btn" href="#practice" data-topic="'+u.n+'">לתרגול</a></div></div>';
+   (u.review ? '<div class="card stack"><h3>יחידה לחזרה בלבד</h3><p>ציינת שאת החומר הזה ('+u.s+') אתה כבר מכיר, ולכן היחידה לא נבנתה ולא נכנסת לתוכנית. הנוסחאות שלה נמצאות בדף הנוסחאות, ושאלות עליה מופיעות בתוך היחידות הבאות.</p>' : '<div class="card stack"><h3>היחידה בבנייה</h3><p>היחידה תכסה: '+u.s+'.</p><p class="muted small">בינתיים אפשר לתרגל את הנושא בתרגול ובמעבדות.</p>')+
+   '<div class="row"><a class="btn primary" href="#learn-3">ליחידה 3</a><a class="btn" href="#sheet">לדף הנוסחאות</a><a class="btn" href="#practice" data-topic="'+u.n+'">לתרגול</a></div></div>';
   return c;
 }
 document.addEventListener('click', e => { const a = e.target.closest('[data-pbu]'); if (a) PB.u = +a.dataset.pbu; });
@@ -1907,7 +3428,7 @@ function initFill(box){
     if (why){ why.innerHTML = '<span class="verdict '+(ok?'ok':'bad')+'">'+(ok?'נכון!':'התשובה:')+'</span>'+base; why.hidden = false; } }
   chk.addEventListener('click', () => {
     const v = parseNum(inp.value); if (!isFinite(v)) { fb.innerHTML = '<span class="muted">כתוב מספר.</span>'; return; }
-    if (Math.abs(v-ans) < 1e-6) { inp.classList.add('ok'); reveal(true); return; }
+    if (Math.abs(v-ans) < 6e-4) { inp.classList.add('ok'); reveal(true); return; }
     tries++; inp.classList.add('bad'); fb.innerHTML = '<b style="color:var(--bad)">עוד לא.</b> '+(tries>=2?'אפשר לנסות שוב, או להציג את הפתרון.':'קרא שוב את הרמז ונסה שוב.'); if (tries>=2) show.hidden = false;
   });
   inp.addEventListener('input', () => inp.classList.remove('bad'));
@@ -2114,6 +3635,57 @@ function problemCard(p){
 
 document.addEventListener('click', e => { if (e.target && e.target.id==='printBtn'){ try { window.print(); } catch(err){} } });
 
+/* ---------- tree & Bayes lab ---------- */
+const TREE_P = {
+  test:{b:'בדיקה חיובית', rows:[['חולה','0.001','0.95'],['בריא','0.999','0.05']]},
+  fac:{b:'ממשיך לתואר שני', rows:[['משפטים','0.5','0.2'],['מנהל עסקים','0.4','0.3'],['כלכלה','0.1','0.25']]},
+  heat:{b:'הפסקת חשמל', rows:[['שרב','0.1','0.8'],['רגיל','0.9','0.1']]},
+  mc:{b:'עונה נכון', rows:[['יודע','0.6','1'],['מנחש','0.4','1/4']]}
+};
+let TR = JSON.parse(JSON.stringify(TREE_P.test));
+function setTree(k){ TR = JSON.parse(JSON.stringify(TREE_P[k])); renderTreeRows(); drawTree(); }
+function renderTreeRows(){
+  const tb = $('#tRows'); tb.innerHTML = ''; $('#tBname').value = TR.b;
+  TR.rows.forEach((r,i) => { const tr = el('tr');
+    r.forEach((v,j) => { const td = el('td'); const inp = el('input',{type:'text', value:v, 'aria-label':['שם התרחיש','הסתברות התרחיש','הסתברות B בתרחיש'][j]+' '+(i+1)}); if (j===0){ inp.style.direction='rtl'; inp.style.textAlign='right'; }
+      inp.addEventListener('input', () => { r[j] = inp.value; drawTree(); }); td.append(inp); tr.append(td); });
+    tb.append(tr); });
+}
+function drawTree(){
+  const svg = $('#tSvg'); if (!svg) return;
+  const rows = TR.rows.map(r => ({n:r[0]||'?', p:parseNum(r[1]), q:parseNum(r[2])}));
+  const bad = rows.some(r => !(r.p>=0 && r.p<=1) || !(r.q>=0 && r.q<=1));
+  const sp = rows.reduce((s,r)=>s+(isFinite(r.p)?r.p:0),0);
+  const chk = $('#tCheck');
+  if (bad){ chk.innerHTML = '<div class="verd bad">כל הסתברות צריכה להיות מספר בין 0 ל־1 (אפשר גם שבר כמו 1/4).</div>'; svg.innerHTML=''; $('#tOut').innerHTML=''; return; }
+  chk.innerHTML = Math.abs(sp-1)<1e-9 ? '<div class="verd ok">✓ התרחישים הם חלוקה: <bdi>'+rows.map(r=>r4(r.p)).join(' + ')+' = 1</bdi></div>' : '<div class="verd bad">סכום הסתברויות התרחישים הוא <bdi>'+r4(sp)+'</bdi> ולא 1. בהסתברות שלמה התרחישים חייבים להיות חלוקה: חסר תרחיש, או שתרחישים חופפים.</div>';
+  const B = TR.b = $('#tBname').value || 'B';
+  const n = rows.length, H = 70 + n*90, W = 640; svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  let s = ''; const x0 = 30, x1 = 230, x2 = 430, y0 = H/2;
+  s += '<circle cx="'+x0+'" cy="'+y0+'" r="6" class="tnode"/>';
+  rows.forEach((r,i) => {
+    const y1 = 45 + i*90 + 22;
+    s += '<line x1="'+x0+'" y1="'+y0+'" x2="'+x1+'" y2="'+y1+'" class="tedge"/><text class="tp" x="'+((x0+x1)/2)+'" y="'+((y0+y1)/2-6)+'" text-anchor="middle">'+r4(r.p)+'</text>';
+    s += '<text class="tn" x="'+(x1+10)+'" y="'+(y1+4)+'">'+r.n+'</text><circle cx="'+x1+'" cy="'+y1+'" r="5" class="tnode"/>';
+    [[r.q,B,-22,true],[1-r.q,'לא '+B,22,false]].forEach(([pq,lab,dy,hit]) => {
+      const y2 = y1+dy; const xs = x1+80;
+      s += '<line x1="'+xs+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="tedge'+(hit?' hit':'')+'"/><text class="tp" x="'+((xs+x2)/2)+'" y="'+((y1+y2)/2-5)+'" text-anchor="middle">'+r4(pq)+'</text>';
+      s += '<text class="tn'+(hit?' hit':'')+'" x="'+(x2+8)+'" y="'+(y2+4)+'">'+lab+'</text><text class="tprod'+(hit?' hit':'')+'" x="'+(W-8)+'" y="'+(y2+4)+'" text-anchor="end">'+r4(r.p*pq)+'</text>';
+    });
+  });
+  svg.innerHTML = s;
+  const pb = rows.reduce((s,r)=>s+r.p*r.q,0);
+  let o = '<h3>הסתברות שלמה</h3><p class="small">B = '+B+'</p><p class="mb">Pr(B) = '+rows.map(r=>r4(r.q)+'·'+r4(r.p)).join(' + ')+' = '+r4(pb)+'</p>';
+  if (pb>0){ o += '<h3>בייס: בהינתן ש־'+B+' קרה</h3><div class="tbl-wrap"><table><thead><tr><th>תרחיש</th><th>לפני: <m>Pr(Aᵢ)</m></th><th>המסלול</th><th>אחרי: <m>Pr(Aᵢ|B)</m></th></tr></thead><tbody>'+
+    rows.map(r=>'<tr><td>'+r.n+'</td><td class="n">'+r4(r.p)+'</td><td class="n">'+r4(r.p*r.q)+'</td><td class="n"><b>'+r4(r.p*r.q/pb)+'</b></td></tr>').join('')+'</tbody></table></div>';
+    const up = rows.map(r=>({n:r.n, d:r.p*r.q/pb - r.p})).sort((a,b)=>b.d-a.d)[0];
+    o += '<p class="small">המידע ש־'+B+' קרה העלה הכי הרבה את הסיכוי לתרחיש ״'+up.n+'״. בכל שורה: המסלול חלקי <bdi>'+r4(pb)+'</bdi>.</p>'; }
+  $('#tOut').innerHTML = o;
+}
+$$('[data-tp]').forEach(b => b.addEventListener('click', () => setTree(b.dataset.tp)));
+$('#tBname') && $('#tBname').addEventListener('input', drawTree);
+renderTreeRows();
+
 /* ---------- distribution lab ---------- */
 let DL = PRESETS.coins.split(',').map(t => { const i=t.lastIndexOf(':'); return {k:t.slice(0,i), p:t.slice(i+1)}; });
 let dX = 1;
@@ -2170,9 +3742,9 @@ function drawDist(){
   piece += '       ⎧ ' + pad('0') + 'x < ' + r4(merged[0][0]) + '\n';
   merged.forEach(([k,p],i) => { cum += p; const nx = merged[i+1]; const br = i===merged.length-1 ? '⎩' : (i===Math.floor((merged.length-1)/2) ? '⎨' : '⎪');
     piece += (br==='⎨' ? 'F(x) = ' : '       ') + br + ' ' + pad(r4(Math.min(1,cum))) + (nx ? r4(k)+' ≤ x < '+r4(nx[0]) : 'x ≥ '+r4(k)) + '\n'; });
-  out.innerHTML = '<h3>טבלת החישוב</h3><div class="tbl-wrap"><table><thead><tr><th class="n">k</th><th class="n">Pr(X=k)</th><th class="n">k·Pr</th><th class="n">k²·Pr</th><th class="n">F(k)</th></tr></thead><tbody>'+rowsH+
-    '<tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">E[X] = '+r4(E)+'</td><td class="n">E[X²] = '+r4(E2)+'</td><td></td></tr></tbody></table></div>'+
-    '<div class="read"><div class="rc"><span class="k">E[X]</span><span class="v">'+r4(E)+'</span></div><div class="rc"><span class="k">Var(X) = E[X²] − (E[X])²</span><span class="v">'+r4(E2)+' − '+r4(E*E)+' = '+r4(V)+'</span></div><div class="rc"><span class="k">σ(X)</span><span class="v">'+r4(Math.sqrt(V))+'</span></div></div>'+
+  out.innerHTML = '<h3>טבלת החישוב</h3><div class="tbl-wrap"><table><thead><tr><th class="n">k</th><th class="n">p(k)</th><th class="n">k·Pr</th><th class="n">k²·Pr</th><th class="n">F(k)</th></tr></thead><tbody>'+rowsH+
+    '<tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">𝔼(X) = '+r4(E)+'</td><td class="n">𝔼(X²) = '+r4(E2)+'</td><td></td></tr></tbody></table></div>'+
+    '<div class="read"><div class="rc"><span class="k">𝔼(X)</span><span class="v">'+r4(E)+'</span></div><div class="rc"><span class="k">V(X) = 𝔼(X²) − (𝔼(X))²</span><span class="v">'+r4(E2)+' − '+r4(E*E)+' = '+r4(V)+'</span></div><div class="rc"><span class="k">σ(X)</span><span class="v">'+r4(Math.sqrt(V))+'</span></div></div>'+
     '<h3>F בפיצול לתחומים</h3><div class="piece">'+piece.replace(/</g,'&lt;')+'</div>';
 }
 $('#dX').addEventListener('input', e => { dX = +e.target.value; drawDist(); });
@@ -2263,7 +3835,7 @@ function ftNew(){
 }
 function drawFT(){
   const {d,t} = FT;
-  $('#ftTab').innerHTML = '<thead><tr><th>k</th>'+d.map(([k])=>'<th class="n">'+k+'</th>').join('')+'</tr></thead><tbody><tr><td><m>Pr(X=k)</m></td>'+d.map(([,p])=>'<td class="n">'+r4(p)+'</td>').join('')+'</tr></tbody>';
+  $('#ftTab').innerHTML = '<thead><tr><th>k</th>'+d.map(([k])=>'<th class="n">'+k+'</th>').join('')+'</tr></thead><tbody><tr><td><m>p(k)</m></td>'+d.map(([,p])=>'<td class="n">'+r4(p)+'</td>').join('')+'</tr></tbody>';
   $('#ftQ').innerHTML = 'מה <m>'+t.q.replace(/</g,'&lt;')+'</m> ?';
   const box = $('#ftOpts'); box.innerHTML = ''; $('#ftFb').innerHTML = '';
   const L = ['א','ב','ג','ד'];
@@ -2302,12 +3874,12 @@ function drawLin(){
   d.forEach(([k,p]) => { s += '<rect class="bar ghost" x="'+(f.sx(k)-bw/2)+'" y="'+f.sy(p)+'" width="'+bw+'" height="'+(f.sy(0)-f.sy(p))+'"/>'; });
   const ya = {}; y.forEach(([k,p]) => { ya[k] = (ya[k]||0)+p; });
   Object.keys(ya).forEach(k => { const p = ya[k]; const X = f.sx(+k); s += '<rect class="bar" x="'+(X-bw/2+2)+'" y="'+f.sy(p)+'" width="'+Math.max(2,bw-4)+'" height="'+(f.sy(0)-f.sy(p))+'" opacity=".9"/>'; });
-  s += '<line class="meanline" x1="'+f.sx(mY)+'" x2="'+f.sx(mY)+'" y1="26" y2="'+(H-40)+'"/><text class="mean" x="'+(f.sx(mY)+5)+'" y="38">E[Y]='+r4(mY)+'</text>';
+  s += '<line class="meanline" x1="'+f.sx(mY)+'" x2="'+f.sx(mY)+'" y1="26" y2="'+(H-40)+'"/><text class="mean" x="'+(f.sx(mY)+5)+'" y="38">𝔼(Y)='+r4(mY)+'</text>';
   svg.innerHTML = s;
   $('#lAo').textContent = r4(a); $('#lBo').textContent = r4(b); $('#lA').value = a; $('#lB').value = b;
   $('#lEX').textContent = r4(mX); $('#lVX').textContent = r4(vX); $('#lEY').textContent = r4(mY); $('#lVY').textContent = r4(vY); $('#lSY').textContent = r4(sY);
   let v;
-  if (a===0) v = '<bdi>a = 0</bdi>: Y קבוע ושווה ל־b. אין פיזור בכלל, ולכן <bdi>Var(Y) = 0</bdi>.';
+  if (a===0) v = '<bdi>a = 0</bdi>: Y קבוע ושווה ל־b. אין פיזור בכלל, ולכן <bdi>V(Y) = 0</bdi>.';
   else if (a===1 && b!==0) v = 'רק הזזה ב־<bdi>'+r4(b)+'</bdi>: כל עמודה זזה, התוחלת זזה איתה, והשונות לא השתנתה.';
   else v = 'המרחקים נמתחו פי <bdi>|a| = '+r4(Math.abs(a))+'</bdi>, ולכן השונות גדלה פי <bdi>a² = '+r4(a*a)+'</bdi>'+(b!==0?', וה־<bdi>b = '+r4(b)+'</bdi> רק הזיז':'')+'.'+(a<0?' סימן שלילי הופך את ההתפלגות כמו מראה, אבל השונות לא מרגישה אותו.':'');
   $('#lVerd').innerHTML = v;
