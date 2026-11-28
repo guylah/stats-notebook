@@ -1,0 +1,219 @@
+
+<!-- ================= UNIT 9 · week 9 ================= -->
+<template id="unit-9">
+<p class="intro muted">זמן, משקל, טמפרטורה, תשואה: יש להם אינסוף ערכים אפשריים, ולכל ערך מדויק בודד הסתברות 0. במקום טבלה של <m>p(k)</m> עובדים עם <b>פונקציית צפיפות</b>, וההסתברות היא <b>שטח</b> מתחתיה. כל השאר עובר כמעט אחד־לאחד מהבדיד: סכום הופך לאינטגרל. השאלה הראשונה בשני המבחנים עד עכשיו הייתה על זה.</p>
+
+<section class="step" data-t="למה אין p(k) במשתנה רציף">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>מה הסיכוי שתינוק ישקול <b>בדיוק</b> 3.5 ק״ג, לא 3.5001 ולא 3.4999? יש אינסוף ערכים קרובים, ולכן הסיכוי לכל אחד מהם 0. אבל ״בין 3.4 ל־3.6״ זה בהחלט סיכוי חיובי.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p>משתנה מקרי <b>רציף</b> הוא משתנה ש־<m>Pr(X = k) = 0</m> לכל k, ויש לו פונקציית צפיפות <m>f</m> כך ש:</p>
+    <p class="mb">Pr(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx</p>
+    <p>כלומר ההסתברות היא <b>השטח</b> מתחת לגרף של f בין a ל־b.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p><m>f(x)</m> היא <b>לא</b> הסתברות. היא יכולה להיות גדולה מ־1 (למשל צפיפות 2 על קטע באורך ½). רק השטח הוא הסתברות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">X רציף. מה <m>Pr(X = 2)</m>?</p>
+    <div class="tops">
+      <button data-fb="f(2) היא גובה, לא הסתברות."><m>f(2)</m></button>
+      <button data-ok><m>0</m></button>
+      <button data-fb="זו פונקציית ההתפלגות המצטברת, Pr(X ≤ 2)."><m>F(2)</m></button>
+    </div>
+    <div class="twhy" hidden><span>לקו בודד אין שטח: <m>∫₂² f(x)dx = 0</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="פונקציית צפיפות: שני תנאים">
+  <div class="box def"><span class="lab">מה הופך פונקציה לצפיפות</span>
+    <ol class="steps">
+      <li><span><m>f(x) ≥ 0</m> לכל x (כמו <m>p(k) ≥ 0</m>).</span></li>
+      <li><span><m>∫₋∞^∞ f(x) dx = 1</m> (כמו <m>Σ p(k) = 1</m>).</span></li>
+    </ol>
+    <p>ומכיוון שלנקודה אין שטח: <m>Pr(a &lt; X &lt; b) = Pr(a ≤ X ≤ b) = Pr(a &lt; X ≤ b)</m>. בניגוד לבדיד, <m>&lt;</m> מול <m>≤</m> לא משנה.</p>
+  </div>
+  <div class="box ex"><span class="lab">חוברת פרק 10 שאלה 1 (הרעיון)</span>
+    <p>כדי לבדוק אם פונקציה היא צפיפות: בודקים שהיא לא שלילית <b>בכל</b> התחום, ומחשבים את השטח. <m>f(x) = 2 − x</m> על <m>[0, 3]</m>, למשל, שלילית ב־<m>(2, 3]</m>, ולכן לא צפיפות, אפילו אם השטח היה יוצא 1.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>בודקים את שני התנאים, גם כשהשטח יוצא 1 בדיוק. שטח חיובי ושטח שלילי יכולים לקזז זה את זה.</p>
+  </div>
+  <div class="tf">
+    <p class="tq">האם זו צפיפות?</p>
+    <div class="tfi" data-v="1" data-why="לא שלילית, ושטח מלבן 2 × ½ = 1.">f(x) = ½ על [0, 2], ו־0 אחרת</div>
+    <div class="tfi" data-v="0" data-why="השטח 3 × ½ = 1.5 ≠ 1.">f(x) = ½ על [0, 3], ו־0 אחרת</div>
+    <div class="tfi" data-v="1" data-why="גובה 2 גדול מ־1, אבל השטח 2 × ½ = 1. צפיפות יכולה להיות גדולה מ־1.">f(x) = 2 על [0, ½], ו־0 אחרת</div>
+  </div>
+</section>
+
+<section class="step" data-t="למצוא את הקבוע c (מבחן לדוגמה, 1)">
+  <p>הצפיפות במבחן לדוגמה: גובה c על <m>[0, 1]</m>, אפס על <m>(1, 2)</m>, גובה c על <m>[2, 3]</m>, ואז יורדת בקו ישר מ־c ל־0 על <m>[3, 5]</m>.</p>
+  <div class="box ex"><span class="lab">הדרך: סכום שטחים = 1</span>
+    <p>הצורות פשוטות, ולכן אין צורך באינטגרל: מלבן <m>1 · c</m>, עוד מלבן <m>1 · c</m>, ומשולש <m>½ · 2 · c</m>.</p>
+    <p class="mb">c + c + c = 3c = 1 &nbsp; ⇒ &nbsp; c = 1/3</p>
+  </div>
+  <div class="dens" data-pts="0:0,0:0.3333333,1:0.3333333,1:0,2:0,2:0.3333333,3:0.3333333,5:0" data-a="1.5" data-b="3.5"></div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הקבוע נמצא <b>לפני</b> כל דבר אחר: בלי c אי אפשר לחשב שום הסתברות. וכשהצורה היא משולש או טרפז, שטח גיאומטרי מהיר יותר מאינטגרל ופחות חשוף לטעויות.</p>
+  </div>
+  <div class="fill" data-ans="1/2">
+    <p class="tq">צפיפות משולש: עולה בקו ישר מ־0 ב־<m>x = 0</m> לגובה c ב־<m>x = 4</m>, ואז 0. מה c?</p>
+    <div class="twhy" hidden><span>שטח משולש: <m>½ · 4 · c = 2c = 1</m>, ולכן <m>c = ½</m>. הגובה לא חייב להיות קטן מ־1; רק השטח צריך להיות 1.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="פונקציית ההתפלגות המצטברת F(t)">
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">F(t) = Pr(X ≤ t) = ∫₋∞ᵗ f(x) dx &nbsp;&nbsp;&nbsp; f(t) = F′(t)</p>
+    <p>אותה הגדרה כמו בבדיד (יחידה 5), אבל עכשיו F <b>רציפה</b>, בלי מדרגות. F היא השטח שמצטבר משמאל ל־t.</p>
+  </div>
+  <div class="box ex"><span class="lab">מבחן לדוגמה 1א: בונים תחום אחרי תחום</span>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>תחום</th><th>F(t)</th><th>למה</th></tr></thead>
+      <tbody>
+        <tr><td><m>t &lt; 0</m></td><td><m>0</m></td><td>עוד אין שטח</td></tr>
+        <tr><td><m>0 ≤ t ≤ 1</m></td><td><m>t/3</m></td><td>מלבן ברוחב t</td></tr>
+        <tr><td><m>1 ≤ t ≤ 2</m></td><td><m>1/3</m></td><td>הצפיפות 0: F שטוחה</td></tr>
+        <tr><td><m>2 ≤ t ≤ 3</m></td><td><m>1/3 + (t − 2)/3</m></td><td>מה שהצטבר + מלבן חדש</td></tr>
+        <tr><td><m>3 ≤ t ≤ 5</m></td><td><m>1 − (5 − t)²/12</m></td><td>1 פחות המשולש שנשאר מימין</td></tr>
+        <tr><td><m>t ≥ 5</m></td><td><m>1</m></td><td>כל השטח</td></tr>
+      </tbody>
+    </table></div>
+    <p>הטריק בתחום האחרון: במקום לחשב את השטח שהצטבר, מחשבים את המשולש שנשאר מימין ל־t: בסיס <m>5 − t</m>, גובה <m>(5 − t)/6</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>בכל תחום F כוללת את <b>כל</b> השטח מהתחומים הקודמים. בדיקה: F רציפה, כלומר שני הביטויים בגבול בין תחומים חייבים לתת אותו ערך (כאן: ב־<m>t = 3</m> שניהם <m>2/3</m>).</p>
+  </div>
+  <div class="fill" data-ans="23/48">
+    <p class="tq">מבחן לדוגמה 1א: מה <m>Pr(1.5 ≤ X ≤ 3.5)</m>? (שבר או 4 ספרות)</p>
+    <div class="twhy" hidden><span><m>F(3.5) − F(1.5) = (1 − 1.5²/12) − 1/3 = 0.8125 − 0.3333 = 23/48 ≈ 0.479</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תוחלת ושונות של משתנה רציף">
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <p class="mb">𝔼(X) = ∫ x·f(x) dx &nbsp;&nbsp;&nbsp; 𝔼(g(X)) = ∫ g(x)·f(x) dx &nbsp;&nbsp;&nbsp; V(X) = 𝔼(X²) − μ²</p>
+    <p>אותן נוסחאות של יחידה 6, עם אינטגרל במקום סכום. וגם כל התכונות: לינאריות, <m>V(bX + a) = b²V(X)</m>.</p>
+    <p class="small">אינטגרל עזר מדף הנוסחאות: <m>∫ₐᵇ xⁿ dx = (bⁿ⁺¹ − aⁿ⁺¹)/(n + 1)</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">מבחן לדוגמה 1ב</span>
+    <p>על כל תחום בנפרד: <m>∫₀¹ x/3 dx = 1/6</m>, <m>∫₂³ x/3 dx = 5/6</m>, <m>∫₃⁵ x(5 − x)/6 dx = 11/9</m>.</p>
+    <p class="mb">𝔼(X) = 1/6 + 5/6 + 11/9 = 20/9 ≈ 2.22</p>
+    <p>באותה דרך <m>𝔼(X²) = 61/9</m>, ולכן <m>V(X) = 61/9 − (20/9)² = 149/81 ≈ 1.84</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>מפצלים את האינטגרל לפי התחומים של f, ובכל תחום משתמשים <b>בנוסחה של אותו תחום</b>. תחום שבו <m>f = 0</m> לא תורם כלום.</p>
+  </div>
+  <div class="fill" data-ans="2/3">
+    <p class="tq"><m>f(x) = 2x</m> על <m>[0, 1]</m>. מה <m>𝔼(X)</m>? (שבר)</p>
+    <div class="twhy" hidden><span><m>∫₀¹ x · 2x dx = 2 · (1/3) = 2/3</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="סימטריה: תוחלת בלי חישוב (מועד א׳, 3ב)">
+  <p>במועד א׳ הצפיפות היא שני משולשים: קודקודים ב־<m>−2</m> וב־<m>2</m> בגובה ¼, על <m>[−4, 4]</m>.</p>
+  <div class="dens" data-pts="-4:0,-2:0.25,0:0,2:0.25,4:0" data-a="-2" data-b="2"></div>
+  <div class="box def"><span class="lab">הכלל</span>
+    <p>אם הצפיפות סימטרית סביב נקודה m (כלומר <m>f(m + x) = f(m − x)</m>), אז <m>𝔼(X) = m</m>. השאלה אף רמזה: ״ייתכן שעבור אחת התשובות לא נדרש חישוב״.</p>
+    <p>כאן <m>𝔼(X) = 0</m>. לשונות כן צריך חישוב: <m>V(X) = 𝔼(X²) = 2∫₀⁴ x² f(x) dx = 14/3</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>סימטריה נותנת את התוחלת, לא את השונות. וכש־<m>μ = 0</m>, אז <m>V(X) = 𝔼(X²)</m> בדיוק.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מה <m>Pr(|X| ≤ 2)</m> בצפיפות הזו?</p>
+    <div class="tops">
+      <button data-ok><m>½</m></button>
+      <button data-fb="¼ הוא הגובה בקודקוד, לא שטח."><m>¼</m></button>
+      <button data-fb="יש גם שטח מחוץ ל־[−2, 2]: שני המשולשים החיצוניים."><m>1</m></button>
+    </div>
+    <div class="twhy" hidden><span>ב־<m>[−2, 2]</m> יש שני חצאי משולש, כל אחד <m>½ · 2 · ¼ = ¼</m>. ביחד <m>½</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="אחידה רציפה U(a, b)">
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <p><m>X ~ U(a, b)</m>: <m>f(x) = 1/(b − a)</m> על <m>[a, b]</m>. מלבן.</p>
+    <p class="mb">F(t) = (t − a)/(b − a) &nbsp;&nbsp;&nbsp; 𝔼(X) = (a + b)/2 &nbsp;&nbsp;&nbsp; V(X) = (b − a)²/12</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>האוטובוס מגיע בזמן אחיד בין 0 ל־10 דקות. <m>Pr(X &gt; 7) = 3/10</m>. <m>𝔼 = 5</m>, <m>V = 100/12 ≈ 8.33</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">מבחן לדוגמה 1ד (המבנה)</span>
+    <p><m>W ~ U(2, b)</m> ונתון <m>Pr(X ≥ 𝔼(W)) = 0.3</m>, עם X מסעיף א׳. מתרגמים: <m>F(m) = 0.7</m> עבור <m>m = 𝔼(W) = (2 + b)/2</m>. מכיוון ש־<m>F(3) = 2/3 &lt; 0.7</m>, m בתחום האחרון: <m>1 − (5 − m)²/12 = 0.7</m> ⇒ <m>m ≈ 3.10</m>, ולכן <m>b = 2m − 2 ≈ 4.21</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>השונות של האחידה הרציפה <m>(b − a)²/12</m> שונה מזו של הבדידה <m>((b − a + 1)² − 1)/12</m>. בדף הנוסחאות שתיהן מופיעות; לבחור לפי סוג המשתנה.</p>
+  </div>
+  <div class="fill" data-ans="3">
+    <p class="tq"><m>X ~ U(4, 10)</m>. מה <m>V(X)</m>?</p>
+    <div class="twhy" hidden><span><m>(10 − 4)²/12 = 36/12 = 3</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="אחוזון וחציון">
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p>האחוזון ה־p (בשבר: <m>0 &lt; p &lt; 1</m>) הוא הערך <m>xₚ</m> שמקיים <m>F(xₚ) = p</m>: אחוז p מההסתברות משמאלו. <b>החציון</b> הוא <m>x₀.₅</m>.</p>
+    <p>הדרך: מוצאים באיזה תחום של F נמצא p, ופותרים את המשוואה שם.</p>
+  </div>
+  <div class="box ex"><span class="lab">מבחן לדוגמה: החציון</span>
+    <p><m>F(2) = 1/3</m> ו־<m>F(3) = 2/3</m>, ולכן החציון ב־<m>[2, 3]</m>: <m>1/3 + (m − 2)/3 = ½</m> ⇒ <m>m = 2.5</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>פותרים את המשוואה של <b>התחום הנכון</b>. אם פותרים ״בתחום הלא נכון״, יוצא מספר שלא נמצא בתחום, וזו הסימן לטעות.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>X ~ U(0, 20)</m>. מה האחוזון ה־90?</p>
+    <div class="tops">
+      <button data-fb="זה האחוזון ה־50."><m>10</m></button>
+      <button data-ok><m>18</m></button>
+      <button data-fb="0.9 היא ההסתברות, לא הערך."><m>0.9</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>t/20 = 0.9</m> ⇒ <m>t = 18</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="הסתברות מותנית עם משתנה רציף">
+  <div class="box def"><span class="lab">אותה נוסחה מיחידה 4</span>
+    <p class="mb">Pr(X ∈ A | X ∈ B) = Pr(X ∈ A ∩ B) / Pr(X ∈ B)</p>
+    <p>בחוברת זה מופיע הרבה: <m>Pr(3 &lt; X &lt; 4 | X &gt; 1)</m>. החיתוך של הקטעים הוא קטע, וכל אחד מחושב עם F.</p>
+  </div>
+  <div class="box ex"><span class="lab">מבחן לדוגמה, אותה צפיפות</span>
+    <p><m>Pr(X &gt; 4 | X &gt; 3) = Pr(X &gt; 4)/Pr(X &gt; 3) = (1/12)/(1/3) = ¼</m>. החיתוך של <m>{X &gt; 4}</m> ו־<m>{X &gt; 3}</m> הוא <m>{X &gt; 4}</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>המונה הוא <b>חיתוך</b> הקטעים, לא הקטע של A. בשאלה <m>Pr(−½ &lt; X &lt; 1.5 | X &gt; 1)</m> המונה הוא <m>Pr(1 &lt; X &lt; 1.5)</m>.</p>
+  </div>
+  <div class="fill" data-ans="0.5">
+    <p class="tq"><m>X ~ U(0, 10)</m>. מה <m>Pr(X &gt; 8 | X &gt; 6)</m>?</p>
+    <div class="twhy" hidden><span><m>(2/10)/(4/10) = ½</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="סיכום: מסלול לשאלת צפיפות">
+  <div class="box def"><span class="lab">הסדר בבחינה</span>
+    <ol class="steps">
+      <li><span><b>c</b>: שטח כולל = 1 (צורות גיאומטריות כשאפשר).</span></li>
+      <li><span><b>F(t)</b>: תחום אחרי תחום, כולל <m>t &lt;</m> התחלה (0) ו־<m>t &gt;</m> סוף (1). לבדוק רציפות בגבולות.</span></li>
+      <li><span><b>הסתברויות</b>: <m>F(b) − F(a)</m>; מותנה: חיתוך חלקי תנאי.</span></li>
+      <li><span><b>𝔼 ו־V</b>: סימטריה אם יש; אחרת אינטגרל לכל תחום; <m>V = 𝔼(X²) − μ²</m>.</span></li>
+      <li><span><b>אחוזונים</b>: <m>F(x) = p</m> בתחום הנכון.</span></li>
+    </ol>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>בדיד (יחידות 5–6)</th><th>רציף</th></tr></thead>
+    <tbody>
+      <tr><td><m>p(k) = Pr(X = k)</m></td><td><m>f(x)</m>, ו־<m>Pr(X = k) = 0</m></td></tr>
+      <tr><td><m>Σ p(k) = 1</m></td><td><m>∫ f = 1</m></td></tr>
+      <tr><td><m>F</m> מדרגות</td><td><m>F</m> רציפה, <m>F′ = f</m></td></tr>
+      <tr><td><m>&lt;</m> מול <m>≤</m> משנה</td><td>לא משנה</td></tr>
+      <tr><td><m>𝔼 = Σ k·p(k)</m></td><td><m>𝔼 = ∫ x·f(x) dx</m></td></tr>
+    </tbody>
+  </table></div>
+  <details class="think"><summary>חשוב: במועד א׳ (3ג) מטילים מטבע; בעץ מקבלים <m>|X|</m>. למה <m>Pr(רווח ≥ 3) = 1/16</m>? (רק המבנה)</summary>
+    <p>צריך עץ <b>וגם</b> <m>|X| ≥ 3</m>, ב״ת: <m>½ · Pr(|X| ≥ 3)</m>. מימין ל־3 נשאר משולש קטן: בסיס 1, גובה <m>⅛</m>, שטח <m>1/16</m>, ועוד אחד כזה משמאל ל־<m>−3</m>. ביחד <m>⅛</m>, וחצי מזה <m>1/16</m>.</p>
+  </details>
+</section>
+</template>

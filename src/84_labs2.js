@@ -142,3 +142,97 @@ $('#jAddC').addEventListener('click', () => { JL.ys.push(String(JL.ys.length)); 
 $('#jDelR').addEventListener('click', () => { if (JL.xs.length>1){ JL.xs.pop(); JL.P.pop(); renderJoint(); } });
 $('#jDelC').addEventListener('click', () => { if (JL.ys.length>1){ JL.ys.pop(); JL.P.forEach(r=>r.pop()); renderJoint(); } });
 famControls(); drawFam(); renderJoint();
+
+/* ================= continuous densities (units 9-10) ================= */
+function parsePts(s){ return s.split(',').map(t => t.split(':').map(Number)); }
+function densY(pts, t, side){ // side: 1 = right limit, -1 = left limit
+  if (t < pts[0][0] || t > pts[pts.length-1][0]) return 0;
+  let y = 0;
+  for (let i=0;i<pts.length-1;i++){ const [x0,y0]=pts[i], [x1,y1]=pts[i+1]; if (x1===x0) continue;
+    if (side>0 ? (t>=x0 && t<x1) : (t>x0 && t<=x1)) return y0+(y1-y0)*(t-x0)/(x1-x0); }
+  return y;
+}
+function densF(pts, t){ let a = 0;
+  for (let i=0;i<pts.length-1;i++){ const [x0,y0]=pts[i], [x1,y1]=pts[i+1]; if (x1<=x0 || t<=x0) continue;
+    const u = Math.min(t,x1), yu = y0+(y1-y0)*(u-x0)/(x1-x0); a += (u-x0)*(y0+yu)/2; }
+  return a; }
+function densMoments(pts){ let E=0, E2=0; const N=4000; const lo=pts[0][0], hi=pts[pts.length-1][0], h=(hi-lo)/N;
+  for (let i=0;i<N;i++){ const x=lo+(i+.5)*h, y=densY(pts,x,1); E+=x*y*h; E2+=x*x*y*h; } return [E, E2-E*E]; }
+function densSVG(pts, a, b, o={}){
+  const W=o.W||440, H=o.H||230, lo=pts[0][0]-(o.pad??0.6), hi=pts[pts.length-1][0]+(o.pad??0.6);
+  const ymax0 = Math.max(...pts.map(p=>p[1])); const ys = niceStep(ymax0*1.15,4); const ytop = Math.ceil(ymax0*1.15/ys)*ys;
+  const yt=[]; for (let v=0; v<=ytop+1e-9; v+=ys) yt.push(+v.toFixed(6));
+  const st = (hi-lo)>14 ? Math.ceil((hi-lo)/10) : (hi-lo)>7 ? 1 : 1; const xt=[]; for (let v=Math.ceil(lo); v<=hi; v+=st) xt.push(v);
+  const f = frame(W,H,[44,14,26,40],lo,hi,0,ytop,o.xt||xt,yt,'x','f(x)'); let s = f.g;
+  if (a!=null){ const A=Math.max(a,lo), B=Math.min(b,hi); let poly = [[A,0],[A,densY(pts,A,1)]];
+    pts.forEach(([x,y]) => { if (x>A && x<B) poly.push([x,y]); }); poly.push([B,densY(pts,B,-1)],[B,0]);
+    s += '<polygon class="darea" points="'+poly.map(([x,y])=>f.sx(x)+','+f.sy(y)).join(' ')+'"/>'; }
+  const line = [[lo,0]].concat(pts).concat([[hi,0]]);
+  s += '<polyline class="curve acc" points="'+line.map(([x,y])=>f.sx(x)+','+f.sy(y)).join(' ')+'"/>';
+  if (o.mean!=null){ const X=f.sx(o.mean), Y=f.sy(0); s += '<path class="fulcrum" d="M'+X+' '+(Y+20)+' l-7 12 h14 z"/>'; }
+  return '<svg class="fig" viewBox="0 0 '+W+' '+(H)+'" role="img" aria-label="פונקציית צפיפות">'+s+'</svg>';
+}
+function initDens(box){
+  const pts = parsePts(box.dataset.pts); let a = +(box.dataset.a ?? pts[0][0]), b = +(box.dataset.b ?? pts[pts.length-1][0]);
+  const lo = pts[0][0]-0.5, hi = pts[pts.length-1][0]+0.5, step = (hi-lo)>20 ? 0.5 : 0.05;
+  const fig = el('div');
+  const sa = el('div',{class:'slider'}, '<label>a</label><input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+a+'" aria-label="a"><output></output>');
+  const sb = el('div',{class:'slider'}, '<label>b</label><input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+b+'" aria-label="b"><output></output>');
+  const rd = el('div',{class:'read'}); const vd = el('div',{class:'verd info'});
+  box.append(fig, sa, sb, rd, vd);
+  const ia = $('input',sa), ib = $('input',sb);
+  function draw(){
+    if (b < a) [a,b] = [b,a];
+    $('output',sa).textContent = r4(a); $('output',sb).textContent = r4(b);
+    fig.innerHTML = densSVG(pts, a, b);
+    const cd = box.dataset.cdf ? box.dataset.cdf.split(':').map((v,i)=>i?+v:v) : null;
+    const FF = t => !cd ? densF(pts,t) : cd[0]==='exp' ? (t<=0?0:1-Math.exp(-cd[1]*t)) : Phi((t-cd[1])/cd[2]);
+    const Fa = FF(a), Fb = FF(b);
+    rd.innerHTML = '<div class="rc"><span class="k">F(a)</span><span class="v">'+r4(Fa)+'</span></div><div class="rc"><span class="k">F(b)</span><span class="v">'+r4(Fb)+'</span></div><div class="rc"><span class="k">Pr(a ≤ X ≤ b) = F(b) − F(a)</span><span class="v">'+r4(Fb-Fa)+'</span></div>';
+    vd.innerHTML = 'השטח הצבוע הוא ההסתברות. אותו מספר עם <m>&lt;</m> או <m>≤</m>, כי לנקודה בודדת אין שטח.';
+  }
+  ia.addEventListener('input', () => { a = +ia.value; draw(); }); ib.addEventListener('input', () => { b = +ib.value; draw(); });
+  draw();
+}
+
+/* ================= normal table lab (unit 10) ================= */
+function erf(x){ const s = Math.sign(x); x = Math.abs(x); const t = 1/(1+0.3275911*x);
+  const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x); return s*y; }
+function Phi(z){ return 0.5*(1+erf(z/Math.SQRT2)); }
+function PhiInv(p){ let lo=-8, hi=8; for (let i=0;i<80;i++){ const m=(lo+hi)/2; if (Phi(m)<p) lo=m; else hi=m; } return (lo+hi)/2; }
+function normPts(mu, sg){ const pts=[]; for (let i=0;i<=120;i++){ const x = mu-4*sg+8*sg*i/120; pts.push([x, Math.exp(-(((x-mu)/sg)**2)/2)/(sg*Math.sqrt(2*Math.PI))]); } return pts; }
+const NL = {mu:22, sg:2, mode:'between', a:20, b:24, p:0.9};
+function drawNorm(){
+  const N = NL, mu=N.mu, sg=N.sg; const pts = normPts(mu,sg);
+  let a, b, txt;
+  const za = z => r4(Math.round(z*100)/100);
+  if (N.mode==='pct'){ const z = PhiInv(N.p), x = mu+sg*z; a = mu-4*sg; b = x;
+    txt = '<ol class="steps"><li><span>מחפשים x עם <m>F(x) = '+r4(N.p)+'</m>.</span></li><li><span>בטבלה: <m>Φ(z) = '+r4(N.p)+'</m> ⇒ <m>z ≈ '+za(z)+'</m>'+(N.p<0.5?' (שלילי: <m>Φ(−z) = 1 − Φ(z)</m>)':'')+'.</span></li><li><span>חוזרים מ־Z ל־X: <m>x = μ + zσ = '+r4(mu)+' + '+za(z)+'·'+r4(sg)+' ≈ '+r4(x)+'</m>.</span></li></ol>';
+  } else {
+    a = N.mode==='above' ? N.a : (N.mode==='below' ? mu-4*sg : N.a);
+    b = N.mode==='below' ? N.b : (N.mode==='above' ? mu+4*sg : N.b);
+    const z1 = (N.a-mu)/sg, z2 = (N.b-mu)/sg;
+    const st = (x,z) => '<m>z = ('+r4(x)+' − '+r4(mu)+')/'+r4(sg)+' = '+za(z)+'</m>';
+    if (N.mode==='below') txt = '<ol class="steps"><li><span>מתקננים: '+st(N.b,z2)+'.</span></li><li><span><m>Pr(X ≤ '+r4(N.b)+') = Φ('+za(z2)+') ≈ '+r4(Phi(z2))+'</m>'+(z2<0?' — מהטבלה: <m>1 − Φ('+za(-z2)+')</m>':'')+'.</span></li></ol>';
+    else if (N.mode==='above') txt = '<ol class="steps"><li><span>מתקננים: '+st(N.a,z1)+'.</span></li><li><span><m>Pr(X &gt; '+r4(N.a)+') = 1 − Φ('+za(z1)+') ≈ '+r4(1-Phi(z1))+'</m>.</span></li></ol>';
+    else txt = '<ol class="steps"><li><span>מתקננים את שני הקצוות: '+st(N.a,z1)+', '+st(N.b,z2)+'.</span></li><li><span><m>Pr('+r4(N.a)+' ≤ X ≤ '+r4(N.b)+') = Φ('+za(z2)+') − Φ('+za(z1)+') ≈ '+r4(Phi(z2)-Phi(z1))+'</m>.</span></li></ol>';
+  }
+  $('#nPlot').innerHTML = densSVG(pts, a, b, {pad:0, W:640, H:240}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+  $('#nOut').innerHTML = '<p class="small"><m>X ~ N('+r4(mu)+', '+r4(sg)+'²)</m>. <m>Z = (X − μ)/σ ~ N(0, 1)</m>.</p>' + txt;
+}
+function normControls(){
+  const N = NL, c = $('#nCtl'); const r = (id,lab,min,max,step,val) => '<div class="slider"><label for="'+id+'">'+lab+'</label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"><output>'+r4(val)+'</output></div>';
+  let h = r('nMu','μ',-50,200,0.5,N.mu) + r('nSg','σ',0.1,30,0.1,N.sg);
+  const lo = N.mu-4*N.sg, hi = N.mu+4*N.sg, s = +(N.sg/20).toPrecision(1);
+  if (N.mode==='pct') h += r('nP','אחוזון p',0.01,0.99,0.01,N.p);
+  else { if (N.mode!=='below') h += r('nA','a',lo,hi,s,N.a); if (N.mode!=='above') h += r('nB','b',lo,hi,s,N.b); }
+  c.innerHTML = h;
+  $$('input', c).forEach(inp => inp.addEventListener('input', () => { const v = +inp.value; inp.nextElementSibling.textContent = r4(v);
+    if (inp.id==='nMu'||inp.id==='nSg'){ const d = v - (inp.id==='nMu'?N.mu:0); if (inp.id==='nMu'){ N.a+=d; N.b+=d; N.mu=v; } else { N.sg=v; } drawNorm(); return; }
+    if (inp.id==='nA') N.a=v; if (inp.id==='nB') N.b=v; if (inp.id==='nP') N.p=v; drawNorm(); }));
+  $$('input', c).forEach(inp => { if (inp.id==='nMu'||inp.id==='nSg') inp.addEventListener('change', () => { normControls(); }); });
+}
+$$('#nMode .chip').forEach(b => b.addEventListener('click', () => { $$('#nMode .chip').forEach(x => x.setAttribute('aria-pressed', String(x===b))); NL.mode = b.dataset.nm; normControls(); drawNorm(); }));
+$$('[data-npre]').forEach(b => b.addEventListener('click', () => { const [mu,sg,mode,a,bb,p] = b.dataset.npre.split(','); Object.assign(NL,{mu:+mu,sg:+sg,mode,a:+a,b:+bb,p:+p});
+  $$('#nMode .chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.nm===mode))); normControls(); drawNorm(); }));
+normControls(); drawNorm();

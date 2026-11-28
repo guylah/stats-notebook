@@ -1,0 +1,226 @@
+
+<!-- ================= UNIT 10 · week 10 ================= -->
+<template id="unit-10">
+<p class="intro muted">שתי המשפחות הרציפות החשובות: <b>הנורמלית</b>, הפעמון שמתאר משקלים, ציונים, טמפרטורות ושגיאות מדידה, ו<b>המעריכית</b>, שמתארת זמני המתנה. בנורמלית אין נוסחה ל־F, ולכן עובדים עם טבלת Φ. שאלה שלמה על נורמלית הופיעה בשני המבחנים.</p>
+
+<section class="step" data-t="ההתפלגות הנורמלית">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>רוב הערכים קרובים לממוצע, ככל שמתרחקים יש פחות, והצורה סימטרית: פעמון. μ קובע איפה המרכז, ו־σ כמה הפעמון רחב.</p>
+  </div>
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <p><m>X ~ N(μ, σ²)</m>: <m>𝔼(X) = μ</m>, <m>V(X) = σ²</m>. הפרמטר השני הוא <b>השונות</b>.</p>
+    <p>כלל אצבע: בערך 68% מההסתברות ב־<m>μ ± σ</m>, 95% ב־<m>μ ± 2σ</m>, ו־99.7% ב־<m>μ ± 3σ</m>.</p>
+  </div>
+  <div class="dens" data-pts="16:0.0022,17:0.0088,18:0.027,19:0.0648,20:0.121,21:0.176,22:0.1995,23:0.176,24:0.121,25:0.0648,26:0.027,27:0.0088,28:0.0022" data-a="20" data-b="24" data-cdf="norm:22:2"></div>
+  <p class="small">מועד א׳ 2024: טמפרטורה בצהריים <m>N(22, 2²)</m>. הציור מקורב בקטעים ישרים, אבל ההסתברויות שמתחת מחושבות מ־Φ המדויקת.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p><m>N(170, 10²)</m> פירושו <m>σ = 10</m>. אבל ״<m>μ = 75</m>, <m>σ² = 25</m>״ פירושו <m>σ = 5</m>. לפני כל חישוב: לכתוב במפורש את σ.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>X ~ N(50, 100)</m>. מה σ?</p>
+    <div class="tops">
+      <button data-fb="100 היא השונות σ²."><m>100</m></button>
+      <button data-ok><m>10</m></button>
+      <button data-fb="50 היא התוחלת."><m>50</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>σ = √100 = 10</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תקנון: Z = (X − μ)/σ">
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <p class="mb">X ~ N(μ, σ²) &nbsp; ⇒ &nbsp; Z = (X − μ)/σ ~ N(0, 1)</p>
+    <p>Z אומר <b>כמה סטיות תקן</b> X רחוק מהתוחלת. ל־Z יש טבלה: <m>Φ(z) = Pr(Z ≤ z)</m>.</p>
+    <p class="mb">Pr(X ≤ x) = Φ((x − μ)/σ)</p>
+    <p>למה זה עובד: <m>{X ≤ x} = {(X − μ)/σ ≤ (x − μ)/σ}</m>, אותו מאורע. ותוחלת ושונות של Z לפי יחידה 6: <m>𝔼(Z) = (μ − μ)/σ = 0</m>, <m>V(Z) = σ²/σ² = 1</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>ציון במבחן <m>N(100, 15²)</m>. <m>Pr(X &gt; 130) = 1 − Φ((130 − 100)/15) = 1 − Φ(2) ≈ 1 − 0.9772 = 0.0228</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>מחלקים ב־<b>σ</b>, לא ב־σ². וטבלת Φ נותנת שטח <b>משמאל</b>; ל״יותר מ״ צריך <m>1 − Φ</m>.</p>
+  </div>
+  <div class="fill" data-ans="1.5">
+    <p class="tq">משקל ביצה <m>N(60, 5²)</m> גרם. מה ערך ה־z של ביצה במשקל 67.5 גרם?</p>
+    <div class="twhy" hidden><span><m>(67.5 − 60)/5 = 1.5</m>. כלומר סטייה וחצי מעל הממוצע.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="סימטריה וקטעים">
+  <div class="box def"><span class="lab">שלושה כללים</span>
+    <ol class="steps">
+      <li><span><m>Φ(−z) = 1 − Φ(z)</m>. הטבלה בדרך כלל רק ל־<m>z ≥ 0</m>.</span></li>
+      <li><span><m>Pr(a ≤ X ≤ b) = Φ(z_b) − Φ(z_a)</m>.</span></li>
+      <li><span>קטע סימטרי סביב μ: <m>Pr(|X − μ| ≤ kσ) = 2Φ(k) − 1</m>.</span></li>
+    </ol>
+  </div>
+  <div class="box ex"><span class="lab">מועד א׳ 1, הסעיף של ג׳ון</span>
+    <p><m>Pr(X &gt; 20)</m> כש־<m>X ~ N(22, 2²)</m>: <m>z = (20 − 22)/2 = −1</m>, ולכן <m>1 − Φ(−1) = Φ(1) ≈ 0.8413</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>מציירים את הפעמון ומסמנים את השטח <b>לפני</b> שמחפשים בטבלה. ערך z שלילי עם שאלת ״יותר מ״ נותן תשובה מעל ½. אם יצא מתחת ל־½, משהו התהפך.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>X ~ N(100, 15²)</m>. מה <m>Pr(85 ≤ X ≤ 115)</m>?</p>
+    <div class="tops">
+      <button data-fb="זה Φ(1), כל השטח משמאל ל־115."><m>0.8413</m></button>
+      <button data-ok><m>2Φ(1) − 1 ≈ 0.683</m></button>
+      <button data-fb="זה ±2σ."><m>0.954</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>Φ(1) − Φ(−1) = Φ(1) − (1 − Φ(1)) = 2·0.8413 − 1 ≈ 0.683</m>. כלל ה־68%.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="אחוזונים: מהסתברות לערך">
+  <div class="box def"><span class="lab">הכיוון ההפוך</span>
+    <ol class="steps">
+      <li><span>מחפשים בטבלה את z שמקיים <m>Φ(z) = p</m>.</span></li>
+      <li><span>חוזרים ל־X: <m>x = μ + z·σ</m>.</span></li>
+    </ol>
+  </div>
+  <div class="box ex"><span class="lab">מועד א׳ 1א</span>
+    <p>האחוזון ה־90 של <m>N(22, 2²)</m>: <m>Φ(1.28) ≈ 0.9</m>, ולכן <m>x = 22 + 1.28·2 = 24.56</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">מבחן לדוגמה 3א</span>
+    <p>משקל תינוק <m>N(3.5, 0.5²)</m>. גלי באחוזון 70: <m>z ≈ 0.52</m>, משקל <m>≈ 3.76</m> ק״ג. בר באחוזון 40: <m>Φ(z) = 0.4 &lt; ½</m>, ולכן z שלילי: <m>Φ(0.25) ≈ 0.6</m> ⇒ <m>z ≈ −0.25</m>, משקל <m>≈ 3.37</m> ק״ג.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>אחוזון מתחת ל־50 נותן z <b>שלילי</b>. בטבלה מחפשים <m>1 − p</m> ומוסיפים מינוס.</p>
+  </div>
+  <div class="fill" data-ans="83">
+    <p class="tq">ציון <m>N(70, 10²)</m>. 10% העליונים מקבלים מלגה. מה הציון המינימלי למלגה? (לעגל לשלם)</p>
+    <div class="twhy" hidden><span>10% העליונים = האחוזון ה־90: <m>z ≈ 1.28</m>, <m>70 + 1.28·10 = 82.8 ≈ 83</m>.</span></div>
+  </div>
+  <p class="small">ב<a href="#labs" data-golab="norm">מעבדת הנורמלית</a> אפשר לבחור ״אחוזון״ ולראות את כל השלבים.</p>
+</section>
+
+<section class="step" data-t="נורמלית ושינוי יחידות">
+  <div class="box def"><span class="lab">הכלל</span>
+    <p>אם <m>X ~ N(μ, σ²)</m> אז <m>aX + b ~ N(aμ + b, a²σ²)</m>. התוחלת והשונות לפי יחידה 6, וההתפלגות נשארת נורמלית.</p>
+  </div>
+  <div class="box ex"><span class="lab">מועד א׳ 1, ג׳ון (פתור צעד אחר צעד בבעיות הבחינה)</span>
+    <p>ג׳ון לובש מעיל מתחת ל־68°F. <m>F = 1.8·C + 32</m>, ולכן <m>68°F = 20°C</m>. במקום לתרגם את כל ההתפלגות, מתרגמים את <b>הסף</b>: <m>Pr(F &lt; 68) = Pr(C &lt; 20)</m>.</p>
+    <p class="small">בפתרון הרשמי כתוב <m>9/5(C + 32)</m>. זו טעות הקלדה; הנוסחה הנכונה <m>9/5·C + 32</m>, וזה מה שבפועל חושב שם.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>ב־<m>N(aμ + b, a²σ²)</m> הפרמטר השני הוא שונות: <m>a²σ²</m>. סטיית התקן היא <m>|a|σ</m>.</p>
+  </div>
+  <div class="try">
+    <p class="tq">טמפרטורה <m>C ~ N(25, 5²)</m>. מה ההתפלגות של <m>F = 1.8C + 32</m>?</p>
+    <div class="tops">
+      <button data-ok><m>N(77, 9²)</m></button>
+      <button data-fb="ההזזה 32 לא משפיעה על הפיזור."><m>N(77, 41²)</m></button>
+      <button data-fb="σ גדל פי 1.8, ולכן σ = 9, לא 5."><m>N(77, 5²)</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>𝔼 = 1.8·25 + 32 = 77</m>, <m>σ = 1.8·5 = 9</m>. אותם מספרים כמו ביחידה 6.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="סכום של נורמליים בלתי תלויים">
+  <div class="box def"><span class="lab">הכלל</span>
+    <p class="mb">X ~ N(μ₁, σ₁²), Y ~ N(μ₂, σ₂²) ב״ת &nbsp; ⇒ &nbsp; X ± Y ~ N(μ₁ ± μ₂, σ₁² + σ₂²)</p>
+    <p>התוחלות מתחברות (או מחסירות), והשונויות <b>תמיד מתחברות</b> (יחידה 8, עם <m>Cov = 0</m>).</p>
+  </div>
+  <div class="box ex"><span class="lab">מבחן לדוגמה 3ב</span>
+    <p>שלושה תינוקות ב״ת, כל אחד <m>N(3.5, 0.5²)</m>. הסכום <m>S ~ N(10.5, 3·0.25 = 0.75)</m>, <m>σ ≈ 0.866</m>.</p>
+    <p class="mb">Pr(S &gt; 9) = 1 − Φ((9 − 10.5)/0.866) = Φ(1.73) ≈ 0.958</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>סכום של שלושה תינוקות שונים ב״ת: <m>3σ² = 0.75</m>. לא <m>V(3X) = 9σ²</m>, שזה ״תינוק אחד פי שלוש״. אותו הבדל מיחידה 8 (דונמים).</p>
+  </div>
+  <div class="try">
+    <p class="tq">מבחן לדוגמה 3ד (בלי מידע מסעיף א׳): מה <m>Pr(G &gt; (D + B)/2)</m>, כש־G, D, B ב״ת ובאותה התפלגות?</p>
+    <div class="tops">
+      <button data-ok><m>½</m></button>
+      <button data-fb="ההפרש G − (D+B)/2 מתפלג נורמלית עם תוחלת 0, אז ההסתברות שהוא חיובי היא בדיוק חצי."><m>⅓</m></button>
+      <button data-fb="ממוצע של שניים פחות מפוזר, אבל זה לא משנה את הסימטריה סביב 0."><m>0.6</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>G − (D + B)/2 ~ N(0, 0.25 + 0.125)</m>, סימטרי סביב 0. (אם משתמשים במשקלים שנמצאו בסעיף א׳ התשובה שונה; בבחינה כדאי לציין באיזו קריאה בחרת.)</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="נורמלית בתוך בינומית וגיאומטרית">
+  <div class="box def"><span class="lab">שתי שכבות</span>
+    <p>שאלה נפוצה: הנורמלית נותנת הסתברות <m>q</m> למאורע אצל פריט אחד, ואז סופרים פריטים: <m>Bin(n, q)</m> אם n קבוע, או <m>G(q)</m> אם ממשיכים עד הראשון.</p>
+  </div>
+  <div class="box ex"><span class="lab">מועד א׳ 1, ג׳ון</span>
+    <p>4 ימים ב״ת, וכל יום הטמפרטורה מעל 20° בהסתברות <m>Φ(1) ≈ 0.8413</m>. ״לפחות יום אחד מתחת״ = משלים של ״כל הימים מעל״: <m>1 − 0.8413⁴ ≈ 0.50</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">מבחן לדוגמה 3ג</span>
+    <p>משפחת גולן ממשיכה עד תינוק באחוזון 90 ומעלה: כל לידה ״הצלחה״ בהסתברות 0.1, ומספר הילדים <m>G(0.1)</m>. נולדו כבר 4 בלי הצלחה. חוסר הזיכרון (יחידה 7): <m>Pr(X &gt; 10 | X &gt; 4) = Pr(X &gt; 6) = 0.9⁶ ≈ 0.53</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״אחוזון 90 ומעלה״ נותן הסתברות 0.1 <b>בלי שום טבלה</b>: זו ההגדרה של אחוזון (מועד א׳ 1ב).</p>
+  </div>
+  <div class="fill" data-ans="0.6513">
+    <p class="tq">10 שקיות ב״ת, כל אחת קלה מהמותר בהסתברות 0.1. מה ההסתברות שלפחות אחת קלה מדי? (4 ספרות)</p>
+    <div class="twhy" hidden><span><m>1 − 0.9¹⁰ ≈ 0.6513</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="ההתפלגות המעריכית">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>כמה זמן עד שהנורה תישרף? עד הלקוח הבא? כשאירועים מגיעים בקצב קבוע λ (כמו בפואסון), <b>הזמן עד האירוע הבא</b> מעריכי. זו ״הגיאומטרית של הרציף״.</p>
+  </div>
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <p><m>X ~ Exp(λ)</m>: <m>f(x) = λe^(−λx)</m> ל־<m>x ≥ 0</m>.</p>
+    <p class="mb">F(t) = 1 − e^(−λt) &nbsp;&nbsp; Pr(X &gt; t) = e^(−λt) &nbsp;&nbsp; 𝔼(X) = 1/λ &nbsp;&nbsp; V(X) = 1/λ²</p>
+  </div>
+  <div class="dens" data-pts="0:0.5,0.5:0.3894,1:0.3033,1.5:0.2362,2:0.1839,3:0.1116,4:0.0677,5:0.041,6:0.0249,8:0.0092,10:0.0034" data-a="1" data-b="3" data-cdf="exp:0.5"></div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>זמן עד הלקוח הבא, בממוצע 2 דקות: <m>λ = ½</m>. <m>Pr(X &gt; 3) = e^(−1.5) ≈ 0.223</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הנתון הוא לפעמים התוחלת (״בממוצע 500 שעות״), ואז <m>λ = 1/500</m>, לא 500. בחוברת פרק 12 הצפיפות כתובה עם <m>1/500</m> בדיוק בגלל זה.</p>
+  </div>
+  <div class="fill" data-ans="0.221">
+    <p class="tq">אורך חיי נורה מעריכי עם תוחלת 500 שעות. מה <m>Pr(200 ≤ X ≤ 400)</m>? (3 ספרות)</p>
+    <div class="twhy" hidden><span><m>F(400) − F(200) = e^(−0.4) − e^(−0.8) ≈ 0.670 − 0.449 = 0.221</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="חוסר הזיכרון של המעריכית">
+  <div class="box def"><span class="lab">התכונה (חוברת פרק 12 שאלה 9)</span>
+    <p class="mb">Pr(X &gt; t + s | X &gt; t) = Pr(X &gt; s)</p>
+    <p><b>הוכחה:</b> החיתוך הוא <m>{X &gt; t + s}</m>, ולכן <m>e^(−λ(t+s))/e^(−λt) = e^(−λs)</m>. בדיוק כמו בגיאומטרית.</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>נורה עם תוחלת 500 שעות כבר דלקה 300 שעות. הסיכוי שתחזיק עוד 100: <m>e^(−100/500) ≈ 0.819</m>, כמו לנורה חדשה.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>שואלים ״<b>עוד</b> 100 שעות״ או ״<b>עד</b> 400 שעות סך הכל״? בשני המקרים זה <m>s = 100</m>, אבל צריך לזהות את s נכון מהניסוח.</p>
+  </div>
+  <div class="try">
+    <p class="tq">זמן המתנה מעריכי עם תוחלת 10 דקות. כבר חיכית 15 דקות. מה הסיכוי לחכות יותר מ־5 דקות נוספות?</p>
+    <div class="tops">
+      <button data-fb="זה Pr(X > 20) מההתחלה."><m>e^(−2)</m></button>
+      <button data-ok><m>e^(−0.5) ≈ 0.61</m></button>
+      <button data-fb="ההמתנה הקודמת לא ״מקצרת״ את מה שנשאר."><m>1 − e^(−0.5)</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>Pr(X &gt; 5) = e^(−5/10)</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="סיכום: מסלול לשאלת נורמלית">
+  <div class="box def"><span class="lab">הסדר בבחינה</span>
+    <ol class="steps">
+      <li><span>לכתוב <m>X ~ N(μ, σ²)</m> ואת σ במפורש.</span></li>
+      <li><span>לצייר פעמון ולסמן את השטח המבוקש.</span></li>
+      <li><span>לתקנן: <m>z = (x − μ)/σ</m>. אחוזון: הפוך, <m>x = μ + zσ</m>.</span></li>
+      <li><span>טבלה, עם <m>Φ(−z) = 1 − Φ(z)</m> ו־<m>1 − Φ</m> ל״יותר מ״.</span></li>
+      <li><span>סכומים: לחבר תוחלות ו<b>שונויות</b>; פריטים רבים: בינומית או גיאומטרית מעל.</span></li>
+    </ol>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>משפחה</th><th>מתארת</th><th>𝔼</th><th>V</th></tr></thead>
+    <tbody>
+      <tr><td><m>U(a,b)</m></td><td>ערך אחיד בקטע</td><td><m>(a+b)/2</m></td><td><m>(b−a)²/12</m></td></tr>
+      <tr><td><m>N(μ,σ²)</m></td><td>פעמון סביב μ</td><td><m>μ</m></td><td><m>σ²</m></td></tr>
+      <tr><td><m>Exp(λ)</m></td><td>זמן עד האירוע הבא</td><td><m>1/λ</m></td><td><m>1/λ²</m></td></tr>
+    </tbody>
+  </table></div>
+  <details class="think"><summary>חשוב: האם אפשר לחשב <m>Pr(X ≤ 24.56)</m> בלי טבלה, אם ידוע ש־24.56 הוא האחוזון ה־90?</summary>
+    <p>כן: זו ההגדרה של אחוזון. <m>0.9</m>. וגם ״מעל אחוזון 90״ זה בדיוק <m>0.1</m> (מועד א׳ 1ב, 6 נקודות בלי חישוב).</p>
+  </details>
+</section>
+</template>

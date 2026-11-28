@@ -202,6 +202,7 @@ function initWidgets(root){
   $$('.diegrid', root).forEach(initDieGrid);
   $$('.fillF', root).forEach(initFillF);
   $$('.parab', root).forEach(initParab);
+  $$('.dens', root).forEach(initDens);
   $$('.fill', root).forEach(initFill);
   $$('.tf', root).forEach(initTF);
   $$('.vennshow', root).forEach(initVennShow);
@@ -448,6 +449,6 @@ function renderSheet(){ const v = $('#v-sheet'); if (!v.childElementCount) v.app
 function showLab(id){
   $$('#labTabs .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lab===id)));
   $$('[data-labpane]').forEach(p => p.hidden = p.dataset.labpane !== id);
-  if (id==='lin') drawLin(); if (id==='lln') drawLLN(); if (id==='dist') drawDist(); if (id==='venn') drawVennLab(); if (id==='tree') drawTree(); if (id==='fam') drawFam(); if (id==='joint') drawJoint();
+  if (id==='lin') drawLin(); if (id==='lln') drawLLN(); if (id==='dist') drawDist(); if (id==='venn') drawVennLab(); if (id==='tree') drawTree(); if (id==='fam') drawFam(); if (id==='joint') drawJoint(); if (id==='norm') drawNorm();
 }
 $$('#labTabs .chip').forEach(b => b.addEventListener('click', () => showLab(b.dataset.lab)));

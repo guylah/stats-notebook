@@ -101,6 +101,7 @@
       <button class="chip" data-lab="lln" aria-pressed="false">חוק המספרים הגדולים</button>
       <button class="chip" data-lab="fam" aria-pressed="false">משפחות ההתפלגות</button>
       <button class="chip" data-lab="joint" aria-pressed="false">טבלה משותפת</button>
+      <button class="chip" data-lab="norm" aria-pressed="false">נורמלית וטבלת Φ</button>
     </div>
   </div>
 
@@ -144,6 +145,30 @@
       <button class="btn sm ghost" id="jDelC" type="button">− עמודה</button>
     </div>
     <div class="out" id="jOut"></div>
+  </div>
+
+  <!-- normal lab -->
+  <div class="card lab" data-labpane="norm" hidden>
+    <div class="stack">
+      <h2>נורמלית וטבלת Φ</h2>
+      <p class="muted small">בוחרים <m>μ</m> ו־<m>σ</m> ואת סוג השאלה. המעבדה צובעת את השטח ורושמת את שלבי התקנון כמו בתשובה בבחינה: מ־X ל־Z, טבלה, וחזרה.</p>
+    </div>
+    <div class="row"><span class="small muted">דוגמאות:</span>
+      <button class="chip" data-npre="22,2,pct,20,24,0.9">מועד א׳: אחוזון 90</button>
+      <button class="chip" data-npre="22,2,above,20,24,0.9">מועד א׳: יותר מ־20°</button>
+      <button class="chip" data-npre="3.5,0.5,pct,3,4,0.7">תינוק באחוזון 70</button>
+      <button class="chip" data-npre="10.5,0.866,above,9,12,0.5">סכום 3 תינוקות &gt; 9</button>
+      <button class="chip" data-npre="100,15,between,85,115,0.5">±σ סביב התוחלת</button>
+    </div>
+    <div class="row" id="nMode">
+      <button class="chip" data-nm="below" aria-pressed="false">Pr(X ≤ b)</button>
+      <button class="chip" data-nm="above" aria-pressed="false">Pr(X &gt; a)</button>
+      <button class="chip" data-nm="between" aria-pressed="true">Pr(a ≤ X ≤ b)</button>
+      <button class="chip" data-nm="pct" aria-pressed="false">אחוזון</button>
+    </div>
+    <div id="nCtl"></div>
+    <svg class="fig" id="nPlot" viewBox="0 0 640 240" role="img" aria-label="צפיפות נורמלית"></svg>
+    <div class="out" id="nOut"></div>
   </div>
 
   <!-- venn lab -->
