@@ -1,0 +1,86 @@
+
+<!-- ================= SHEET ================= -->
+<template id="sheet-tpl">
+  <div class="col stack" style="margin:0;max-width:none">
+    <h1>דף נוסחאות</h1>
+    <p class="muted">כל ההגדרות, הנוסחאות והשיטות בעמוד אחד, לפי סדר היחידות. הסימון לפי המצגות, ובסוגריים כפי שהוא מופיע בדף הנוסחאות של הבחינה. היחידות שעוד בבנייה יתווספו כאן.</p>
+    <div class="row no-print"><button class="btn sm" type="button" id="printBtn">להדפסה</button><span class="small muted">אם הכפתור לא עובד, Ctrl+P (או ⌘P) מדפיס רק את הדף הזה.</span></div>
+  </div>
+  <div class="sheet">
+    <div class="box def"><span class="lab">1 · מרחב מדגם ומאורעות</span>
+      <div class="kv">
+        <span>מרחב המדגם</span><span><m>Ω</m> = כל התוצאות האפשריות; תוצאה <m>ω ∈ Ω</m></span>
+        <span>מאורע</span><span>תת־קבוצה <m>A ⊆ Ω</m>; ודאי <m>Ω</m>, ריק <m>∅</m></span>
+        <span>איחוד / חיתוך</span><span><m>A ∪ B</m> לפחות אחד · <m>A ∩ B</m> שניהם</span>
+        <span>משלים / הפרש</span><span><m>Ā = Ω ∖ A</m> · <m>A ∖ B = A ∩ B̄</m></span>
+        <span>הכלה / זרים</span><span><m>A ⊆ B</m>: אם A אז B · <m>A ∩ B = ∅</m></span>
+        <span>דה־מורגן</span><span><m>(A ∪ B)‾ = Ā ∩ B̄</m>, <m>(A ∩ B)‾ = Ā ∪ B̄</m></span>
+        <span>פילוג</span><span><m>(A ∪ B) ∩ C = (A ∩ C) ∪ (B ∩ C)</m>, <m>(A ∩ B) ∪ C = (A ∪ C) ∩ (B ∪ C)</m></span>
+        <span>בדיוק אחד</span><span><m>(A ∩ B̄) ∪ (Ā ∩ B)</m></span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">5 · משתנה מקרי בדיד</span>
+      <div class="kv">
+        <span>הגדרה</span><span><m>X: Ω → ℝ</m></span>
+        <span>פונקציית הסתברות</span><span><m>Pr(X = k)</m> לכל ערך <m>k</m></span>
+        <span>תנאים</span><span><m>0 ≤ Pr(X=k) ≤ 1</m>, <m>Σ Pr(X=k) = 1</m></span>
+        <span>מאורע</span><span><m>{X = k}</m> = כל התוצאות שמקבלות את הערך k</span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">5 · פונקציית ההתפלגות המצטברת</span>
+      <div class="kv">
+        <span>הגדרה</span><span><m>F(x) = Pr(X ≤ x)</m>, לכל x ממשי</span>
+        <span>קטע</span><span><m>Pr(a &lt; X ≤ b) = F(b) − F(a)</m></span>
+        <span>זנב</span><span><m>Pr(X &gt; a) = 1 − F(a)</m></span>
+        <span>קפיצה</span><span><m>Pr(X = k)</m> = גובה הקפיצה של F ב־k</span>
+        <span>תכונות</span><span>לא יורדת · <m>0</m> ב־<m>−∞</m>, <m>1</m> ב־<m>∞</m> · רציפה מימין · מדרגות</span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">6 · תוחלת ושונות</span>
+      <div class="kv">
+        <span>תוחלת</span><span><m>E[X] = Σ k·Pr(X=k)</m></span>
+        <span>פונקציה</span><span><m>E[g(X)] = Σ g(k)·Pr(X=k)</m></span>
+        <span>שונות</span><span><m>Var(X) = E[(X−E[X])²] = E[X²] − (E[X])²</m></span>
+        <span>סטיית תקן</span><span><m>σ(X) = √Var(X)</m></span>
+        <span>זהות</span><span><m>E[(X−c)²] = Var(X) + (E[X]−c)²</m></span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">6 · טרנספורמציה לינארית וסכומים</span>
+      <div class="kv">
+        <span>תוחלת</span><span><m>E[aX+b] = aE[X] + b</m></span>
+        <span>שונות</span><span><m>Var(aX+b) = a²Var(X)</m></span>
+        <span>ס״ת</span><span><m>σ(aX+b) = |a|σ(X)</m></span>
+        <span>סכום</span><span><m>E[X+Y] = E[X]+E[Y]</m> תמיד</span>
+        <span>בלתי תלויים</span><span><m>Var(X+Y) = Var(X)+Var(Y)</m></span>
+        <span>הצלחות</span><span><m>E[K] = np</m>, <m>Var(K) = np(1−p)</m></span>
+      </div>
+    </div>
+    <div class="box tip"><span class="lab">המתכון לפונקציית הסתברות</span>
+      <ol class="steps">
+        <li><span>כל הערכים של X, מהקטן לגדול</span></li>
+        <li><span>לכל ערך: מאורע, ואז ספירה / עץ / משלים</span></li>
+        <li><span>טבלה: k ו־<m>Pr(X=k)</m></span></li>
+        <li><span>בדיקה: הסכום 1</span></li>
+      </ol>
+    </div>
+    <div class="box tip"><span class="lab">טבלת החישוב</span>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th class="n">k</th><th class="n">Pr</th><th class="n">k·Pr</th><th class="n">k²·Pr</th><th class="n">F(k)</th></tr></thead>
+        <tbody><tr><td class="n">…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td></tr>
+        <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">E[X]</td><td class="n">E[X²]</td><td></td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="box trap"><span class="lab">המלכודות הנפוצות</span>
+      <ul>
+        <li>״רק A״ זה <m>A ∩ B̄</m>, לא <m>A</m>. ״או״ כולל גם את שניהם</li>
+        <li>הוצאה בלי החזרה: <m>3·2</m>, לא <m>3·3</m>. ובזוג סדור <m>(3,5) ≠ (5,3)</m></li>
+        <li><m>E[X²] ≠ (E[X])²</m></li>
+        <li>F נכתבת בתחומים: <m>a ≤ x &lt; b</m>, כולל <m>x &lt; min</m> ו־<m>x ≥ max</m></li>
+        <li>נקודה מלאה משמאל למדרגה, עיגול ריק מימין</li>
+        <li><m>&lt;</m> מול <m>≤</m>: האם הקצה נכלל?</li>
+        <li>נתונה σ? מעלים בריבוע. אגורות? הופכים לשקלים</li>
+        <li>שונות שלילית = טעות חישוב</li>
+      </ul>
+    </div>
+  </div>
+</template>
