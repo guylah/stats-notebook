@@ -1,0 +1,163 @@
+<!-- ================= SHEET ================= -->
+<template id="sheet-tpl">
+  <div class="col stack" style="margin:0;max-width:none">
+    <h1>דף נוסחאות</h1>
+    <p class="muted">כל ההגדרות, הנוסחאות והשיטות של הקורס לפי סדר היחידות. הסימון לפי המצגות; בדף הנוסחאות של הבחינה כתוב <m>E[X]</m>, <m>Var(X)</m> ו־<m>Pr(X = k)</m>, וזה אותו דבר. בסוף: טריקים ומלכודות של מבחנים.</p>
+    <div class="row no-print"><button class="btn sm" type="button" id="printBtn">להדפסה</button><span class="small muted">אם הכפתור לא עובד, Ctrl+P (או ⌘P) מדפיס רק את הדף הזה.</span></div>
+  </div>
+  <div class="sheet">
+    <div class="box def"><span class="lab">1–2 · מאורעות וחוקי ההסתברות</span>
+      <div class="kv">
+        <span>מאורעות</span><span><m>A ∪ B</m> לפחות אחד · <m>A ∩ B</m> שניהם · <m>Ā</m> משלים · <m>A ∩ B̄</m> רק A</span>
+        <span>דה־מורגן</span><span><m>(A ∪ B)‾ = Ā ∩ B̄</m>, <m>(A ∩ B)‾ = Ā ∪ B̄</m></span>
+        <span>משלים</span><span><m>Pr(Ā) = 1 − Pr(A)</m></span>
+        <span>הכלה והפרדה</span><span><m>Pr(A ∪ B) = Pr(A) + Pr(B) − Pr(A ∩ B)</m></span>
+        <span>שלושה</span><span><m>+Pr(A)+Pr(B)+Pr(C) −</m> זוגות <m>+ Pr(A∩B∩C)</m></span>
+        <span>מרחב סימטרי</span><span><m>Pr(A) = |A| / |Ω|</m></span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">3 · קומבינטוריקה</span>
+      <div class="kv">
+        <span>עקרון הכפל</span><span>שלבים ב״ת זה בזה: <m>n₁·n₂·⋯</m></span>
+        <span>סדור, עם החזרה</span><span><m>nᵏ</m></span>
+        <span>סדור, בלי החזרה</span><span><m>n!/(n−k)! = n(n−1)⋯(n−k+1)</m></span>
+        <span>לא סדור, בלי החזרה</span><span><m>C(n,k) = n!/(k!(n−k)!)</m></span>
+        <span>סידורים</span><span><m>n!</m> · עם חזרות: <m>n!/(n₁!·n₂!⋯)</m></span>
+        <span>תכונות</span><span><m>C(n,k) = C(n,n−k)</m>, <m>C(n,0) = C(n,n) = 1</m></span>
+        <span>בחירה מקבוצות</span><span><m>C(5,2)·C(8,3)/C(13,5)</m> (״2 מכאן ו־3 משם״)</span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">4 · הסתברות מותנית</span>
+      <div class="kv">
+        <span>הגדרה</span><span><m>Pr(A|B) = Pr(A ∩ B) / Pr(B)</m></span>
+        <span>כלל הכפל</span><span><m>Pr(A ∩ B) = Pr(A|B)·Pr(B)</m>; בשרשרת: <m>Pr(A)Pr(B|A)Pr(C|A∩B)</m></span>
+        <span>הסתברות שלמה</span><span><m>Pr(B) = Σ Pr(B|Aᵢ)·Pr(Aᵢ)</m> (Aᵢ חלוקה של Ω)</span>
+        <span>בייס</span><span><m>Pr(Aᵢ|B) = Pr(B|Aᵢ)Pr(Aᵢ) / Pr(B)</m></span>
+        <span>עץ</span><span>מכפילים לאורך ענף, מחברים בין ענפים</span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">5 · אי־תלות ומשתנה מקרי</span>
+      <div class="kv">
+        <span>ב״ת</span><span><m>Pr(A ∩ B) = Pr(A)·Pr(B)</m> ⟺ <m>Pr(A|B) = Pr(A)</m>; סימטרי</span>
+        <span>זרים</span><span>(עם הסתברויות חיוביות) תמיד <b>תלויים</b></span>
+        <span>משתנה מקרי</span><span><m>X: Ω → ℝ</m>; תומך <m>Supp(X)</m></span>
+        <span>פונקציית הסתברות</span><span><m>p(k) = Pr(X = k)</m>, <m>0 ≤ p(k)</m>, <m>Σ p(k) = 1</m></span>
+        <span>מצטברת</span><span><m>F(t) = Pr(X ≤ t)</m> לכל t; מדרגות, רציפה מימין</span>
+        <span>קטעים</span><span><m>Pr(a &lt; X ≤ b) = F(b) − F(a)</m> · <m>Pr(X &gt; a) = 1 − F(a)</m></span>
+        <span>≥ בבדיד</span><span><m>Pr(X ≥ k) = 1 − F(</m>הערך שלפני <m>k)</m></span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">6 · תוחלת ושונות</span>
+      <div class="kv">
+        <span>תוחלת</span><span><m>𝔼(X) = Σ k·p(k) = μ</m></span>
+        <span>פונקציה</span><span><m>𝔼(g(X)) = Σ g(k)·p(k)</m>; <m>𝔼(X²) ≠ (𝔼X)²</m></span>
+        <span>שונות</span><span><m>V(X) = 𝔼[(X − μ)²] = 𝔼(X²) − μ²</m></span>
+        <span>סטיית תקן</span><span><m>σ(X) = √V(X)</m></span>
+        <span>לינאריות</span><span><m>𝔼(bX + a) = b𝔼(X) + a</m> · <m>V(bX + a) = b²V(X)</m> · <m>σ = |b|σ(X)</m></span>
+        <span>סכום</span><span><m>𝔼(X + Y) = 𝔼(X) + 𝔼(Y)</m> <b>תמיד</b></span>
+        <span>זהות</span><span><m>𝔼(X − c)² = V(X) + (μ − c)²</m></span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">7 · התפלגויות בדידות</span>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>שם</th><th>p(k)</th><th>𝔼</th><th>V</th></tr></thead>
+        <tbody>
+          <tr><td><m>Ber(p)</m></td><td><m>p(1) = p</m></td><td><m>p</m></td><td><m>p(1−p)</m></td></tr>
+          <tr><td><m>U[a,b]</m></td><td><m>1/(b−a+1)</m></td><td><m>(a+b)/2</m></td><td><m>((b−a+1)²−1)/12</m></td></tr>
+          <tr><td><m>Bin(n,p)</m></td><td><m>C(n,k)pᵏ(1−p)ⁿ⁻ᵏ</m></td><td><m>np</m></td><td><m>np(1−p)</m></td></tr>
+          <tr><td><m>G(p)</m></td><td><m>(1−p)ᵏ⁻¹p</m>, <m>k ≥ 1</m></td><td><m>1/p</m></td><td><m>(1−p)/p²</m></td></tr>
+          <tr><td><m>Pois(λ)</m></td><td><m>e^(−λ)λᵏ/k!</m></td><td><m>λ</m></td><td><m>λ</m></td></tr>
+        </tbody>
+      </table></div>
+      <div class="kv">
+        <span>זנב גיאומטרי</span><span><m>Pr(X &gt; k) = (1−p)ᵏ</m>; חוסר זיכרון</span>
+        <span>λ לפי זמן</span><span>בפרק זמן באורך t: <m>Pois(λt)</m></span>
+        <span>קירוב</span><span>n גדול, p קטן: <m>Bin(n,p) ≈ Pois(np)</m></span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">8 · התפלגות משותפת</span>
+      <div class="kv">
+        <span>משותפת</span><span><m>p(k,l) = Pr(X = k, Y = l)</m>; סכום כל התאים 1</span>
+        <span>שוליות</span><span><m>p_X(k) = Σ_l p(k,l)</m> (שורה) · <m>p_Y(l) = Σ_k p(k,l)</m> (עמודה)</span>
+        <span>מותנית</span><span><m>Pr(Y = l | X = k) = p(k,l)/p_X(k)</m></span>
+        <span>תוחלת שלמה</span><span><m>𝔼(Y) = Σ_k 𝔼(Y|X = k)·Pr(X = k)</m></span>
+        <span>ב״ת</span><span><m>p(k,l) = p_X(k)p_Y(l)</m> <b>בכל</b> התאים</span>
+        <span>שונות משותפת</span><span><m>Cov(X,Y) = 𝔼(XY) − 𝔼(X)𝔼(Y)</m>; <m>Cov(X,X) = V(X)</m></span>
+        <span>תכונות</span><span><m>Cov(aX + b, Y) = a·Cov(X,Y)</m> · <m>Cov(X + Y, Z) = Cov(X,Z) + Cov(Y,Z)</m></span>
+        <span>סכום</span><span><m>V(aX ± bY) = a²V(X) + b²V(Y) ± 2ab·Cov(X,Y)</m></span>
+        <span>מתאם</span><span><m>ρ = Cov/(σ(X)σ(Y))</m>, <m>−1 ≤ ρ ≤ 1</m>; <m>ρ(aX+b, cY+d) = sign(ac)ρ</m></span>
+        <span>קשרים</span><span>ב״ת ⇒ <m>Cov = 0</m>; ההפך לא נכון</span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">9 · משתנה רציף</span>
+      <div class="kv">
+        <span>צפיפות</span><span><m>f ≥ 0</m>, <m>∫ f = 1</m>; <m>Pr(a ≤ X ≤ b) = ∫ₐᵇ f</m> = שטח</span>
+        <span>נקודה</span><span><m>Pr(X = k) = 0</m>, ולכן <m>&lt;</m> ו־<m>≤</m> שקולים</span>
+        <span>מצטברת</span><span><m>F(t) = ∫₋∞ᵗ f(x)dx</m>, <m>f = F′</m>; F רציפה</span>
+        <span>תוחלת</span><span><m>𝔼(X) = ∫ x f(x)dx</m> · <m>𝔼(g(X)) = ∫ g(x) f(x)dx</m></span>
+        <span>אחוזון</span><span><m>F(xₚ) = p</m>; חציון <m>F(m) = ½</m></span>
+        <span>אינטגרל עזר</span><span><m>∫ₐᵇ xⁿ dx = (bⁿ⁺¹ − aⁿ⁺¹)/(n+1)</m></span>
+        <span>אחידה</span><span><m>U(a,b)</m>: <m>F = (t−a)/(b−a)</m>, <m>𝔼 = (a+b)/2</m>, <m>V = (b−a)²/12</m></span>
+      </div>
+    </div>
+    <div class="box def"><span class="lab">10 · נורמלית ומעריכית</span>
+      <div class="kv">
+        <span>נורמלית</span><span><m>X ~ N(μ, σ²)</m>; הפרמטר השני הוא <b>שונות</b></span>
+        <span>תקנון</span><span><m>Z = (X − μ)/σ ~ N(0,1)</m>, <m>Pr(X ≤ x) = Φ((x − μ)/σ)</m></span>
+        <span>סימטריה</span><span><m>Φ(−z) = 1 − Φ(z)</m> · <m>Pr(|X − μ| ≤ kσ) = 2Φ(k) − 1</m></span>
+        <span>אחוזון</span><span><m>x = μ + zσ</m> עם <m>Φ(z) = p</m>; <m>Φ(1.28) ≈ 0.9</m>, <m>Φ(1.645) ≈ 0.95</m>, <m>Φ(1.96) ≈ 0.975</m></span>
+        <span>לינארי</span><span><m>aX + b ~ N(aμ + b, a²σ²)</m></span>
+        <span>סכום ב״ת</span><span><m>X ± Y ~ N(μ₁ ± μ₂, σ₁² + σ₂²)</m></span>
+        <span>מעריכית</span><span><m>Exp(λ)</m>: <m>f = λe^(−λx)</m>, <m>Pr(X &gt; t) = e^(−λt)</m>, <m>𝔼 = 1/λ</m>, <m>V = 1/λ²</m>; חוסר זיכרון</span>
+      </div>
+    </div>
+    <div class="box tip"><span class="lab">המתכון לפונקציית הסתברות</span>
+      <ol class="steps">
+        <li><span>כל הערכים של X, מהקטן לגדול</span></li>
+        <li><span>לכל ערך: מאורע, ואז ספירה / עץ / משלים</span></li>
+        <li><span>טבלה: k ו־<m>p(k)</m></span></li>
+        <li><span>בדיקה: הסכום 1</span></li>
+      </ol>
+    </div>
+    <div class="box tip"><span class="lab">טבלת החישוב (תוחלת ושונות)</span>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th class="n">k</th><th class="n">p(k)</th><th class="n">k·p(k)</th><th class="n">k²·p(k)</th><th class="n">F(k)</th></tr></thead>
+        <tbody><tr><td class="n">…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td><td class="n">…</td></tr>
+        <tr class="tot"><td>סה״כ</td><td class="n">1</td><td class="n">𝔼(X)</td><td class="n">𝔼(X²)</td><td></td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="box tip"><span class="lab">טריקים של מבחן</span>
+      <ul>
+        <li>״לפחות אחד״ ← משלים: <m>1 − Pr(</m>אף אחד<m>)</m></li>
+        <li>רווח של n ניסיונות ← <m>gK − l(n − K) = (g + l)K − ln</m>, ואז לינאריות</li>
+        <li>סכום של הרבה משתנים ← חיבוריות התוחלת, בלי ההתפלגות של הסכום</li>
+        <li>תהליך בשלבים (לאסוף את כל הסוגים) ← סכום של גיאומטריים</li>
+        <li>נתונים באחוזים ״מתוך״ ← הסתברויות מותנות, ואז כלל הכפל לתאים</li>
+        <li>תלות ← תא 0 עם שוליים חיוביים. ״האם מתואמים״ ← לחשב Cov</li>
+        <li>״האם ייתכן?״ ← <m>|ρ| ≤ 1</m> או <m>V(X ± Y) ≥ 0</m></li>
+        <li>צפיפות מגרף ← שטחים גיאומטריים; F בתחום האחרון = 1 פחות מה שנשאר מימין</li>
+        <li>צפיפות סימטרית ← תוחלת בלי חישוב</li>
+        <li>״מעל אחוזון 90״ ← 0.1 בלי טבלה</li>
+        <li>נורמלית לפריט, ואז סופרים פריטים ← בינומית או גיאומטרית מעל</li>
+        <li>״כבר חיכינו / כבר נכשלו m פעמים״ ← חוסר זיכרון</li>
+      </ul>
+    </div>
+    <div class="box trap"><span class="lab">המלכודות הנפוצות</span>
+      <ul>
+        <li>״רק A״ זה <m>A ∩ B̄</m>. ״או״ כולל גם את שניהם</li>
+        <li>בלי החזרה: <m>3·2</m>, לא <m>3·3</m>. וזה <b>לא</b> בינומי</li>
+        <li><m>Pr(A|B) ≠ Pr(B|A)</m> (בייס)</li>
+        <li>זרים ≠ ב״ת. ובלתי מתואמים ≠ ב״ת</li>
+        <li><m>𝔼(X²) ≠ (𝔼(X))²</m> · שונות שלילית = טעות</li>
+        <li>נתונה σ? מעלים בריבוע. <m>N(μ, σ²)</m>: מחלקים ב־σ, לא ב־σ²</li>
+        <li><m>V(X − Y) = V(X) + V(Y) − 2Cov</m>: השונויות מתחברות</li>
+        <li>n משתנים ב״ת: <m>nσ²</m>. אותו משתנה פי n: <m>n²σ²</m></li>
+        <li>בבדיד <m>&lt;</m> מול <m>≤</m> משנה; ברציף לא</li>
+        <li>F בתחומים, כולל <m>t &lt; min</m> (0) ו־<m>t ≥ max</m> (1)</li>
+        <li>λ מתאים לפרק הזמן שבשאלה; תוחלת 500 ⇒ <m>λ = 1/500</m></li>
+        <li><m>ρ(3X, 5Y) = ρ(X, Y)</m>: מכפילים חיוביים מתבטלים</li>
+        <li>ענה על מה שמבקשים: שונות או סטיית תקן</li>
+      </ul>
+    </div>
+  </div>
+</template>

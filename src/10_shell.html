@@ -1,0 +1,392 @@
+</style>
+<body>
+<div dir="rtl" lang="he">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home"><span class="logo">X</span>מחברת סטטיסטיקה</a>
+    <nav class="tabs" aria-label="ניווט ראשי">
+      <a href="#home" data-v="home">הבית</a>
+      <a href="#learn" data-v="learn">שיעורים</a>
+      <a href="#labs" data-v="labs">מעבדות</a>
+      <a href="#practice" data-v="practice">תרגול</a>
+      <a href="#build" data-v="build">בעיות בחינה</a>
+      <a href="#ex" data-v="ex">שאלות מהחוברת</a>
+      <a href="#sheet" data-v="sheet">דף נוסחאות</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home" hidden>
+  <div class="hero">
+    <div class="hero-text card">
+      <span class="eyebrow">סטטיסטיקה לכלכלנים א׳ · בן־גוריון · תשפ״ז · יבגני צודיקוביץ ואסף קוט</span>
+      <h1>כל הקורס, צעד אחרי צעד, עד הבחינה</h1>
+      <p class="lead">עשר יחידות לפי עשרת השבועות של הסילבוס, מאפס: אינטואיציה, הגדרה, דוגמה פתורה, המלכודת, ובדיקה קטנה בסוף כל צעד. אחרי זה מעבדות שמחשבות לבד, מאגר שאלות בסגנון הבחינה, ובעיות ארוכות שפותרים צעד אחרי צעד.</p>
+      <div class="row">
+        <a class="btn primary" id="continueBtn" href="#learn-1">להתחיל ביחידה 1</a>
+        <a class="btn" href="#practice">לתרגל שאלות</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card stack">
+    <h2>מה בבחינה</h2>
+    <p class="small">שלוש שאלות, כל אחת כ־25 נקודות ומחולקת ל־3–4 סעיפים, עם דף הנוסחאות של הקורס ומחשבון. לפי המבחן לדוגמה ומועד א׳ תשפ״ד, החומר שחוזר כמעט תמיד:</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>נושא</th><th>יחידה</th><th>איפה הופיע</th></tr></thead>
+      <tbody>
+        <tr><td>משתנה רציף: צפיפות, F, תוחלת ושונות</td><td>9</td><td>לדוגמה ש1, מועד א׳ ש3</td></tr>
+        <tr><td>התפלגות משותפת, תלות, Cov ו־ρ</td><td>8</td><td>לדוגמה ש2, ש4א–ב, מועד א׳ ש2</td></tr>
+        <tr><td>התפלגות נורמלית, אחוזונים, Z</td><td>10</td><td>לדוגמה ש3, מועד א׳ ש1</td></tr>
+        <tr><td>הסתברות מותנית, הסתברות שלמה, אי־תלות</td><td>4–5</td><td>מועד א׳ ש1ג, לדוגמה ש4ג</td></tr>
+        <tr><td>בינומית וגיאומטרית</td><td>7</td><td>לדוגמה ש2ד, ש3ג</td></tr>
+        <tr><td>תוחלת ושונות, <m>V(bX+a)</m></td><td>6</td><td>בכל השאלות</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+<div class="grid3">
+    <div class="card stat"><span class="eyebrow">יחידות שסיימת</span><b id="stUnits">0/6</b><div class="progress"><i id="pgUnits" style="width:0%"></i></div></div>
+    <div class="card stat"><span class="eyebrow">שאלות שפתרת נכון</span><b id="stQs">0</b><div class="progress"><i id="pgQs" style="width:0%"></i></div></div>
+    <div class="card stat"><span class="eyebrow">ימים בתוכנית</span><b id="stDays">0/0</b><div class="progress"><i id="pgDays" style="width:0%"></i></div></div>
+  </div>
+
+  <div class="card stack" id="planCard">
+    <div class="row" style="justify-content:space-between">
+      <h2>תוכנית יומית עד הבחינה</h2>
+      <label class="row small" style="gap:8px">תאריך הבחינה <input type="date" id="examDate" class="num" style="width:auto"></label>
+    </div>
+    <p class="small muted" id="planNote"></p>
+    <div class="plan" id="plan"></div>
+  </div>
+
+<div class="card stack">
+    <h3>איך ללמוד עם המחברת</h3>
+    <ol class="steps">
+      <li><span>לומדים יחידה צעד אחרי צעד. כל צעד מסביר רעיון אחד ומסתיים בבדיקה קטנה. לוחצים ״הבנתי״ כדי להמשיך.</span></li>
+      <li><span>בכל ״נסה בעצמך״ עונים <b>לפני</b> שמסתכלים. טעות זה טוב: ההסבר מופיע מיד, גם על התשובה שבחרת.</span></li>
+      <li><span>אחרי כל יחידה: המעבדה של הנושא, ושאלות בתרגול. ״שאלות שטעיתי״ אוסף את מה שצריך לחזור עליו.</span></li>
+      <li><span>בבעיות הבחינה בוחרים בכל שלב את הצעד הבא, עד שהפתרון שלם. ככה לומדים את הדרך, לא רק את התשובה.</span></li>
+    </ol>
+    <p class="small muted">הסימון לפי המצגות: <m>Pr</m>, <m>p(k)</m>, <m>Supp(X)</m>, <m>F(t)</m>, <m>𝔼(X)</m>, <m>V(X)</m>. בדף הנוסחאות של הבחינה כתוב <m>𝔼(X)</m> ו־<m>V(X)</m>: זה אותו דבר.</p>
+  </div>
+</section>
+
+<!-- LEARN LIST -->
+<section class="view col" id="v-learn" hidden>
+  <div class="stack">
+    <h1>שיעורים</h1>
+    <p class="muted">שש יחידות קצרות, לפי סדר הקורס. כל יחידה מסתיימת בבדיקה מהירה.</p>
+  </div>
+  <div class="unit-list" id="unitList"></div>
+</section>
+
+<!-- UNIT -->
+<section class="view col" id="v-unit" hidden></section>
+
+<!-- LABS -->
+<section class="view" id="v-labs" hidden>
+  <div class="col stack" style="margin:0;max-width:none">
+    <h1>מעבדות</h1>
+    <p class="muted">כלים שמחשבים לבד. משנים, לוחצים ורואים את התשובה עם כל שלבי החישוב.</p>
+    <div class="lab-tabs" role="tablist" id="labTabs">
+      <button class="chip" data-lab="venn" aria-pressed="true">ון והריבוע 2×2</button>
+      <button class="chip" data-lab="tree" aria-pressed="false">עץ ובייס</button>
+      <button class="chip" data-lab="dist" aria-pressed="false">מעבדת התפלגות</button>
+      <button class="chip" data-lab="urn" aria-pressed="false">מכונת הכד</button>
+      <button class="chip" data-lab="ftr" aria-pressed="false">מאמן F</button>
+      <button class="chip" data-lab="lin" aria-pressed="false">aX+b</button>
+      <button class="chip" data-lab="lln" aria-pressed="false">חוק המספרים הגדולים</button>
+      <button class="chip" data-lab="fam" aria-pressed="false">משפחות ההתפלגות</button>
+      <button class="chip" data-lab="joint" aria-pressed="false">טבלה משותפת</button>
+      <button class="chip" data-lab="norm" aria-pressed="false">נורמלית וטבלת Φ</button>
+    </div>
+  </div>
+
+  <!-- families lab -->
+  <div class="card lab" data-labpane="fam" hidden>
+    <div class="stack">
+      <h2>משפחות ההתפלגות</h2>
+      <p class="muted small">בוחרים משפחה ומזיזים את הפרמטרים. המעבדה מציירת את <m>p(k)</m>, מציבה בנוסחאות של דף הנוסחאות, ומחשבת הסתברות לכל k.</p>
+    </div>
+    <div class="row" id="fFam">
+      <button class="chip" data-ff="bin" data-fn="10" data-fp="0.3" aria-pressed="true">בינומית</button>
+      <button class="chip" data-ff="geo" data-fp="0.3" aria-pressed="false">גיאומטרית</button>
+      <button class="chip" data-ff="poi" data-fl="3" aria-pressed="false">פואסון</button>
+      <button class="chip" data-ff="uni" data-fa="1" data-fb2="6" aria-pressed="false">אחידה בדידה</button>
+    </div>
+    <div id="fCtl"></div>
+    <svg class="fig" id="fPmf" viewBox="0 0 420 248" role="img" aria-label="פונקציית ההסתברות"></svg>
+    <div class="slider"><label for="fK">k</label><input type="range" id="fK" min="0" max="10" step="1" value="3"><output id="fKo">3</output></div>
+    <div class="out" id="fOut"></div>
+  </div>
+
+  <!-- joint table lab -->
+  <div class="card lab" data-labpane="joint" hidden>
+    <div class="stack">
+      <h2>טבלה משותפת</h2>
+      <p class="muted small">כותבים ערכים של X (שורות), של Y (עמודות) והסתברויות (אפשר שברים). המעבדה מחשבת שוליים, בודקת אי־תלות תא אחר תא, ומחשבת <m>Cov</m>, <m>ρ</m> והתפלגות מותנית.</p>
+    </div>
+    <div class="row"><span class="small muted">דוגמאות:</span>
+      <button class="chip" data-jpre="coins">שלושה מטבעות</button>
+      <button class="chip" data-jpre="two">טבלה 2×2</button>
+      <button class="chip" data-jpre="ella">אלה והרופאה</button>
+      <button class="chip" data-jpre="sq">Y = X² (תלויים, Cov = 0)</button>
+      <button class="chip" data-jpre="ind">בלתי תלויים</button>
+    </div>
+    <p class="small" id="jNames"></p>
+    <div class="tbl-wrap"><table class="dtab" id="jTab"></table></div>
+    <div class="row">
+      <button class="btn sm" id="jAddR" type="button">+ שורה (ערך X)</button>
+      <button class="btn sm" id="jAddC" type="button">+ עמודה (ערך Y)</button>
+      <button class="btn sm ghost" id="jDelR" type="button">− שורה</button>
+      <button class="btn sm ghost" id="jDelC" type="button">− עמודה</button>
+    </div>
+    <div class="out" id="jOut"></div>
+  </div>
+
+  <!-- normal lab -->
+  <div class="card lab" data-labpane="norm" hidden>
+    <div class="stack">
+      <h2>נורמלית וטבלת Φ</h2>
+      <p class="muted small">בוחרים <m>μ</m> ו־<m>σ</m> ואת סוג השאלה. המעבדה צובעת את השטח ורושמת את שלבי התקנון כמו בתשובה בבחינה: מ־X ל־Z, טבלה, וחזרה.</p>
+    </div>
+    <div class="row"><span class="small muted">דוגמאות:</span>
+      <button class="chip" data-npre="22,2,pct,20,24,0.9">מועד א׳: אחוזון 90</button>
+      <button class="chip" data-npre="22,2,above,20,24,0.9">מועד א׳: יותר מ־20°</button>
+      <button class="chip" data-npre="3.5,0.5,pct,3,4,0.7">תינוק באחוזון 70</button>
+      <button class="chip" data-npre="10.5,0.866,above,9,12,0.5">סכום 3 תינוקות &gt; 9</button>
+      <button class="chip" data-npre="100,15,between,85,115,0.5">±σ סביב התוחלת</button>
+    </div>
+    <div class="row" id="nMode">
+      <button class="chip" data-nm="below" aria-pressed="false">Pr(X ≤ b)</button>
+      <button class="chip" data-nm="above" aria-pressed="false">Pr(X &gt; a)</button>
+      <button class="chip" data-nm="between" aria-pressed="true">Pr(a ≤ X ≤ b)</button>
+      <button class="chip" data-nm="pct" aria-pressed="false">אחוזון</button>
+    </div>
+    <div id="nCtl"></div>
+    <svg class="fig" id="nPlot" viewBox="0 0 640 240" role="img" aria-label="צפיפות נורמלית"></svg>
+    <div class="out" id="nOut"></div>
+  </div>
+
+  <!-- venn lab -->
+  <div class="card lab" data-labpane="venn">
+    <div class="stack">
+      <h2>ון והריבוע 2×2</h2>
+      <p class="muted small">בוחרים ביטוי, והמעבדה מסמנת אותו. או במצב ״אתגר״: מקבלים ביטוי אקראי, מסמנים בעצמך, ובודקים. כל ביטוי מופיע גם במילים.</p>
+    </div>
+    <div class="row" id="vlMode">
+      <button class="chip" data-vm="show" aria-pressed="true">להראות ביטוי</button>
+      <button class="chip" data-vm="quiz" aria-pressed="false">אתגר: לסמן לבד</button>
+    </div>
+    <div class="row" id="vlN">
+      <button class="chip" data-vn="2" aria-pressed="true">שני מאורעות</button>
+      <button class="chip" data-vn="3" aria-pressed="false">שלושה מאורעות</button>
+    </div>
+    <div class="row" id="vlExprs"></div>
+    <div id="vlBox"></div>
+  </div>
+
+  <!-- tree & bayes lab -->
+  <div class="card lab" data-labpane="tree" hidden>
+    <div class="stack">
+      <h2>עץ הסתברויות ובייס</h2>
+      <p class="muted small">מגדירים תרחישים (חלוקה של Ω), את הסיכוי לכל תרחיש, ואת הסיכוי למאורע B בתוך כל תרחיש. המעבדה מציירת את העץ, מחשבת את <m>Pr(B)</m> בהסתברות השלמה, ואת <m>Pr(Aᵢ|B)</m> בבייס.</p>
+    </div>
+    <div class="row"><span class="small muted">דוגמאות:</span>
+      <button class="chip" data-tp="test">בדיקה למחלה</button>
+      <button class="chip" data-tp="fac">חוגים ותואר שני</button>
+      <button class="chip" data-tp="heat">שרב והפסקת חשמל</button>
+      <button class="chip" data-tp="mc">מבחן אמריקאי</button>
+    </div>
+    <div class="tbl-wrap"><table class="dtab"><thead><tr><th>תרחיש</th><th>Pr(Aᵢ)</th><th>Pr(B|Aᵢ)</th></tr></thead><tbody id="tRows"></tbody></table></div>
+    <div class="row"><span class="small muted">B =</span><input type="text" id="tBname" class="num" style="width:12rem;direction:rtl;text-align:right" aria-label="שם המאורע B"></div>
+    <div id="tCheck"></div>
+    <svg class="fig" id="tSvg" viewBox="0 0 640 300" role="img" aria-label="עץ הסתברויות"></svg>
+    <div class="out" id="tOut"></div>
+  </div>
+
+  <!-- distribution lab -->
+  <div class="card lab" data-labpane="dist" hidden>
+    <div class="stack">
+      <h2>מעבדת התפלגות</h2>
+      <p class="muted small">כותבים ערכים והסתברויות (אפשר שברים כמו <m>1/6</m>). המעבדה בודקת שזו התפלגות, מציירת את פונקציית ההסתברות ואת F, ומחשבת תוחלת ושונות בטבלת ארבע העמודות. זה בדיוק מה שכותבים בתשובה.</p>
+    </div>
+    <div class="row">
+      <span class="small muted">דוגמאות:</span>
+      <button class="chip" data-dp="coins">ראשים ב־3 הטלות</button>
+      <button class="chip" data-dp="die">קובייה</button>
+      <button class="chip" data-dp="max">מקסימום של 2 קוביות</button>
+      <button class="chip" data-dp="tix">כובע התלושים</button>
+      <button class="chip" data-dp="stock">מניה (פ6 ש1)</button>
+    </div>
+    <div class="grid2" style="align-items:start">
+      <div class="stack">
+        <div class="tbl-wrap"><table class="dtab"><thead><tr><th>ערך k</th><th>p(k)</th><th></th></tr></thead><tbody id="dRows"></tbody></table></div>
+        <div class="row"><button class="btn sm" id="dAdd" type="button">+ שורה</button><button class="btn sm ghost" id="dSort" type="button">למיין לפי k</button></div>
+        <div id="dCheck"></div>
+      </div>
+      <div class="stack">
+        <svg class="fig" id="dPmf" viewBox="0 0 420 240" role="img" aria-label="פונקציית ההסתברות"></svg>
+        <svg class="fig" id="dCdf" viewBox="0 0 420 240" role="img" aria-label="הפונקציה המצטברת"></svg>
+        <div class="slider"><label for="dX">t</label><input type="range" id="dX" min="0" max="1" step="0.25" value="0"><output id="dXo">0</output></div>
+        <div class="read">
+          <div class="rc"><span class="k">p(t) = Pr(X = t)</span><span class="v" id="dPx">–</span></div>
+          <div class="rc"><span class="k">F(t) = Pr(X ≤ t)</span><span class="v" id="dF">–</span></div>
+          <div class="rc"><span class="k">Pr(X &gt; t) = 1 − F(t)</span><span class="v" id="dS">–</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="out" id="dOut"></div>
+  </div>
+
+  <!-- urn machine -->
+  <div class="card lab" data-labpane="urn" hidden>
+    <div class="stack">
+      <h2>מכונת הכד</h2>
+      <p class="muted small">בוחרים כמה כדורים לבנים ושחורים, כמה הוצאות ואיך מוציאים. המכונה כותבת את <b>כל</b> המסלולים של העץ עם ההסתברות של כל אחד, ומאחדת אותם לפונקציית הסתברות של <m>X</m> = מספר הלבנים שהוצאו.</p>
+    </div>
+    <div class="row" style="gap:18px">
+      <span class="stepper"><span class="small muted">לבנים</span><button type="button" data-u="w-">−</button><b id="uW">2</b><button type="button" data-u="w+">+</button></span>
+      <span class="stepper"><span class="small muted">שחורים</span><button type="button" data-u="b-">−</button><b id="uB">1</b><button type="button" data-u="b+">+</button></span>
+      <span class="stepper"><span class="small muted">הוצאות</span><button type="button" data-u="n-">−</button><b id="uN">3</b><button type="button" data-u="n+">+</button></span>
+    </div>
+    <div class="row" id="uMode">
+      <button class="chip" data-m="rep" aria-pressed="false">עם החזרה</button>
+      <button class="chip" data-m="norep" aria-pressed="false">בלי החזרה</button>
+      <button class="chip" data-m="polya" aria-pressed="true">מחזירים + עוד כדור באותו צבע</button>
+    </div>
+    <div class="ballrow" id="uBalls"></div>
+    <div class="out" id="uOut"></div>
+  </div>
+
+  <!-- F trainer -->
+  <div class="card lab" data-labpane="ftr" hidden>
+    <div class="stack">
+      <h2>מאמן F</h2>
+      <p class="muted small">מקבלים התפלגות ושאלה על אי־שוויון. רוב הטעויות בשאלות האלה הן בין <m>&lt;</m> ל־<m>≤</m>, ולכן המאמן מתמקד בדיוק שם.</p>
+    </div>
+    <div class="tbl-wrap"><table id="ftTab"></table></div>
+    <div class="trainer-q" id="ftQ"></div>
+    <div class="opts" id="ftOpts"></div>
+    <div id="ftFb"></div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="ftNext" type="button">שאלה הבאה ←</button></div>
+    <p class="small muted" style="text-align:center">רצף נוכחי: <b id="ftStreak">0</b> · שיא: <b id="ftBest">0</b></p>
+  </div>
+
+  <!-- linear transform -->
+  <div class="card lab" data-labpane="lin" hidden>
+    <div class="stack">
+      <h2>מתיחה והזזה: <m>Y = aX + b</m></h2>
+      <p class="muted small">ההתפלגות של <m>X</m> מקווקווה באדום, של <m>Y</m> בכחול. הקו האדום הוא <m>𝔼(Y)</m> והרצועה היא <m>𝔼(Y) ± σ(Y)</m>. שימו לב מה משנה את הרוחב של הרצועה ומה רק מזיז אותה.</p>
+    </div>
+    <div class="row" id="lBase"><span class="small muted">X הוא:</span>
+      <button class="chip" data-lb="coins" aria-pressed="true">ראשים ב־3 הטלות</button>
+      <button class="chip" data-lb="die" aria-pressed="false">קובייה</button>
+      <button class="chip" data-lb="tix" aria-pressed="false">כובע התלושים</button>
+    </div>
+    <svg class="fig" id="lPlot" viewBox="0 0 840 250" role="img" aria-label="X ו־aX+b"></svg>
+    <div class="slider"><label for="lA">a (מתיחה)</label><input type="range" id="lA" min="-3" max="3" step="0.5" value="2"><output id="lAo">2</output></div>
+    <div class="slider"><label for="lB">b (הזזה)</label><input type="range" id="lB" min="-20" max="20" step="1" value="0"><output id="lBo">0</output></div>
+    <div class="row"><span class="small muted">דוגמאות:</span>
+      <button class="chip" data-la="12" data-lbb="0">כוסות קפה → שקלים (a=12)</button>
+      <button class="chip" data-la="1" data-lbb="-10">רווח = זכייה − 10</button>
+      <button class="chip" data-la="-1" data-lbb="0">היפוך (a=−1)</button>
+      <button class="chip" data-la="0" data-lbb="5">a=0</button>
+    </div>
+    <div class="read">
+      <div class="rc"><span class="k">𝔼(X)</span><span class="v" id="lEX"></span></div>
+      <div class="rc"><span class="k">V(X)</span><span class="v" id="lVX"></span></div>
+      <div class="rc"><span class="k">𝔼(Y) = a𝔼(X)+b</span><span class="v" id="lEY"></span></div>
+      <div class="rc"><span class="k">V(Y) = a²V(X)</span><span class="v" id="lVY"></span></div>
+      <div class="rc"><span class="k">σ(Y) = |a|σ(X)</span><span class="v" id="lSY"></span></div>
+    </div>
+    <div class="verd info" id="lVerd"></div>
+  </div>
+
+  <!-- law of large numbers -->
+  <div class="card lab" data-labpane="lln" hidden>
+    <div class="stack">
+      <h2>חוק המספרים הגדולים: מה התוחלת אומרת באמת</h2>
+      <p class="muted small">מגרילים שוב ושוב מאותה התפלגות. הממוצע של התוצאות מתקרב לתוחלת, והשכיחויות היחסיות מתקרבות להסתברויות. זה הפירוש של ״תוחלת = ממוצע לטווח ארוך״.</p>
+    </div>
+    <div class="row" id="sBase"><span class="small muted">מגרילים:</span>
+      <button class="chip" data-sb="die" aria-pressed="true">קובייה</button>
+      <button class="chip" data-sb="tix" aria-pressed="false">כובע התלושים</button>
+      <button class="chip" data-sb="stock" aria-pressed="false">מניה</button>
+    </div>
+    <div class="row">
+      <button class="btn primary" data-sn="1" type="button">+1</button>
+      <button class="btn" data-sn="10" type="button">+10</button>
+      <button class="btn" data-sn="100" type="button">+100</button>
+      <button class="btn" data-sn="1000" type="button">+1000</button>
+      <button class="btn ghost" id="sReset" type="button">איפוס</button>
+    </div>
+    <div class="figs2">
+      <div><svg class="fig" id="sRun" viewBox="0 0 420 240" role="img" aria-label="הממוצע המצטבר"></svg><div class="figcap">הממוצע של כל ההגרלות עד עכשיו. הקו האדום: <m>𝔼(X)</m></div></div>
+      <div><svg class="fig" id="sHist" viewBox="0 0 420 240" role="img" aria-label="שכיחות מול הסתברות"></svg><div class="figcap">צהוב: שכיחות יחסית. מסגרת כחולה: ההסתברות</div></div>
+    </div>
+    <div class="read">
+      <div class="rc"><span class="k">מספר הגרלות</span><span class="v" id="sN">0</span></div>
+      <div class="rc"><span class="k">ממוצע התוצאות</span><span class="v" id="sM">–</span></div>
+      <div class="rc"><span class="k">𝔼(X)</span><span class="v" id="sE">–</span></div>
+      <div class="rc"><span class="k">ההפרש</span><span class="v" id="sD">–</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view col" id="v-practice" hidden>
+  <div class="stack">
+    <h1>תרגול</h1>
+    <p class="muted">שאלות קצרות עם הסבר מלא אחרי כל תשובה. המחברת זוכרת על מה ענית ומה כדאי לחזור.</p>
+  </div>
+  <div class="card stack">
+    <div class="row" id="pModes">
+      <button class="chip" data-mode="all" aria-pressed="true">כל השאלות</button>
+      <button class="chip" data-mode="wrong" aria-pressed="false">שאלות שטעיתי</button>
+      <button class="chip" data-mode="new" aria-pressed="false">שעוד לא עניתי</button>
+      <button class="chip" data-mode="exam" aria-pressed="false">בוחן דמה (12 שאלות)</button>
+    </div>
+    <div class="row" id="pTopics"></div>
+  </div>
+  <div class="card" id="pCard"></div>
+</section>
+
+<!-- EXAM-STYLE GUIDED PROBLEMS -->
+<section class="view col" id="v-build" hidden>
+  <div class="stack">
+    <h1>בעיות בחינה, צעד אחרי צעד</h1>
+    <p class="muted">שאלות ארוכות בסגנון הבחינה. בכל שלב בוחרים את הצעד הבא מתוך כמה אפשרויות. בחירה לא נכונה מקבלת הסבר, ובחירה נכונה מוסיפה שורה לפתרון, עד שהוא שלם.</p>
+  </div>
+  <div class="card stack"><div class="row" id="pbFilter"></div></div>
+  <div class="stack" id="pbList"></div>
+</section>
+
+<!-- BOOKLET EXERCISES -->
+<section class="view col" id="v-ex" hidden>
+  <div class="stack">
+    <h1>שאלות מהחוברת</h1>
+    <p class="muted">השאלות של תרגיל 6, כפי שהן מופיעות בחוברת, עם מספר השאלה במודל. קודם מנסים על דף. נתקעת? פותחים את הרמז הראשון. את הפתרון לשאלות של התרגיל בודקים יחד, ולכן הן מגיעות עם רמזים ושיטה בלבד.</p>
+  </div>
+  <div class="card stack">
+    <div class="box tip"><span class="lab">שלד לכל שאלה בתרגיל</span>
+      <ol class="steps">
+        <li><span>מגדירים במילים מה <m>X</m> סופר או מודד, ורושמים את <b>כל</b> הערכים שלו.</span></li>
+        <li><span>לכל ערך: מתרגמים את <m>{X=k}</m> למאורע ומחשבים (ספירה, עץ או משלים).</span></li>
+        <li><span>טבלה + בדיקה שהסכום 1. רק אחרי זה F, תוחלת ושונות.</span></li>
+        <li><span>שאלה על יחידות אחרות (כסף, רווח)? כותבים <m>Y=aX+b</m> ולא בונים טבלה חדשה.</span></li>
+      </ol>
+    </div>
+    <div class="row" id="exFilter"></div>
+  </div>
+  <div class="stack" id="exList"></div>
+</section>
+
+<!-- SHEET -->
+<section class="view" id="v-sheet" hidden></section>
+</main>
+<footer>נבנה מהסילבוס, מחוברת התרגילים ומדף הנוסחאות של הקורס ״סטטיסטיקה לכלכלנים״. ההתקדמות נשמרת בדפדפן הזה בלבד.</footer>
+</div>

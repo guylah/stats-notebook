@@ -1,0 +1,295 @@
+
+<!-- ================= UNIT 8 · week 8 ================= -->
+<template id="unit-8">
+<p class="intro muted">עד עכשיו הסתכלנו על משתנה אחד בכל פעם. בכלכלה כמעט תמיד מעניין <b>הקשר</b> בין שניים: מזג אוויר וטמפרטורה, תשואה של שתי מניות, השכלה ושכר. היחידה בונה טבלה משותפת לשני משתנים, ואז מודדת כמה הם ״זזים יחד״: שונות משותפת ומקדם מתאם. זו שאלה שלמה בכל מבחן עד עכשיו.</p>
+
+<section class="step" data-t="פונקציית הסתברות משותפת">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>מטילים 3 מטבעות. X = האם ההטלה <b>הראשונה</b> עץ (0 או 1). Y = <b>מספר העצים</b> בסך הכל. שניהם מוגדרים על אותו ניסוי, ולכן הם קשורים: אם הראשונה עץ, Y לא יכול להיות 0.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p class="mb">p(k, l) = Pr(X = k, Y = l) = Pr({X = k} ∩ {Y = l})</p>
+    <p>רושמים בטבלה: שורה לכל ערך של X, עמודה לכל ערך של Y. סכום <b>כל</b> התאים הוא 1.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p>8 תוצאות שוות הסתברות. למשל <m>X = 0, Y = 1</m>: הראשונה פלי, ובדיוק עץ אחד בשתי ההטלות האחרות: (פ,ע,פ) ו־(פ,פ,ע). שתי תוצאות מתוך 8: <m>2/8</m>.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>X \ Y</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th></tr></thead>
+      <tbody>
+        <tr><th>0</th><td class="n">1/8</td><td class="n">2/8</td><td class="n">1/8</td><td class="n">0</td></tr>
+        <tr><th>1</th><td class="n">0</td><td class="n">1/8</td><td class="n">2/8</td><td class="n">1/8</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>תא עם 0 הוא חלק מהטבלה. כותבים אותו במפורש: הוא בדיוק מה שמראה תלות (בהמשך).</p>
+  </div>
+  <div class="fill" data-ans="2/8">
+    <p class="tq">מה <m>p(1, 2) = Pr(X = 1, Y = 2)</m>? (אפשר שבר)</p>
+    <div class="twhy" hidden><span>הראשונה עץ, ובדיוק עוד עץ אחד בשתיים האחרות: (ע,ע,פ) ו־(ע,פ,ע). <m>2/8 = ¼</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="התפלגויות שוליות">
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p>מהטבלה המשותפת מקבלים את ההתפלגות של כל משתנה לבד, ״בשוליים״ של הטבלה:</p>
+    <p class="mb">p_X(k) = Σ_l p(k, l) &nbsp; (סכום שורה) &nbsp;&nbsp;&nbsp; p_Y(l) = Σ_k p(k, l) &nbsp; (סכום עמודה)</p>
+    <p>זו ההסתברות השלמה של יחידה 4: המאורעות <m>{Y = l}</m> הם חלוקה של Ω.</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>X \ Y</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">p_X</th></tr></thead>
+    <tbody>
+      <tr><th>0</th><td class="n">1/8</td><td class="n">2/8</td><td class="n">1/8</td><td class="n">0</td><td class="n"><b>1/2</b></td></tr>
+      <tr><th>1</th><td class="n">0</td><td class="n">1/8</td><td class="n">2/8</td><td class="n">1/8</td><td class="n"><b>1/2</b></td></tr>
+      <tr class="tot"><th>p_Y</th><td class="n">1/8</td><td class="n">3/8</td><td class="n">3/8</td><td class="n">1/8</td><td class="n">1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">השוליות יוצאות מה שציפינו: <m>X ~ Ber(½)</m> ו־<m>Y ~ Bin(3, ½)</m>.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>מהשוליות <b>אי אפשר</b> לשחזר את הטבלה המשותפת (חוץ ממקרה של אי־תלות). אותן שוליות יכולות לבוא מהרבה טבלאות שונות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">טבלה משותפת: <m>p(0,0) = 0.1</m>, <m>p(0,1) = 0.3</m>, <m>p(1,0) = 0.2</m>, <m>p(1,1) = 0.4</m>. מה <m>Pr(Y = 1)</m>?</p>
+    <div class="tops">
+      <button data-fb="זה סכום השורה X = 1, כלומר Pr(X = 1)."><m>0.6</m></button>
+      <button data-ok><m>0.7</m></button>
+      <button data-fb="זה תא אחד בלבד, p(1,1)."><m>0.4</m></button>
+    </div>
+    <div class="twhy" hidden><span>סכום העמודה <m>Y = 1</m>: <m>0.3 + 0.4 = 0.7</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="התפלגות מותנית ותוחלת מותנית">
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p class="mb">Pr(Y = l | X = k) = p(k, l) / p_X(k)</p>
+    <p>לוקחים <b>שורה אחת</b> ומחלקים בסכום שלה. זו הגדרת ההסתברות המותנית מיחידה 4, על מאורעות של משתנים. התוצאה היא התפלגות לכל דבר: סכומה 1, ויש לה תוחלת.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות, בהינתן X = 1</span>
+    <p>השורה <m>X = 1</m>: <m>0, 1/8, 2/8, 1/8</m>. מחלקים ב־<m>½</m>: <m>Pr(Y = l | X = 1) = 0, ¼, ½, ¼</m> ל־<m>l = 0,1,2,3</m>.</p>
+    <p class="mb">𝔼(Y | X = 1) = 0·0 + 1·¼ + 2·½ + 3·¼ = 2</p>
+    <p>הגיוני: עץ אחד בטוח, ועוד ממוצע של 1 משתי ההטלות האחרות.</p>
+  </div>
+  <div class="box def"><span class="lab">נוסחת התוחלת השלמה · דף הנוסחאות</span>
+    <p class="mb">𝔼(Y) = Σ_k 𝔼(Y | X = k) · Pr(X = k)</p>
+    <p>בדוגמה: <m>𝔼(Y|X=0) = 1</m> ו־<m>𝔼(Y|X=1) = 2</m>, ולכן <m>𝔼(Y) = 1·½ + 2·½ = 1.5</m>. אותו רעיון כמו ההסתברות השלמה: ממוצע של ממוצעים, משוקלל.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>שוכחים לחלק בסכום השורה, ומקבלים ״התפלגות״ שסכומה <m>½</m>. בדיקה מהירה: סכום ההתפלגות המותנית חייב להיות 1.</p>
+  </div>
+  <div class="fill" data-ans="0.75">
+    <p class="tq">באותה טבלה מהשלב הקודם (<m>0.1, 0.3 / 0.2, 0.4</m>): מה <m>Pr(Y = 1 | X = 0)</m>?</p>
+    <div class="twhy" hidden><span>השורה <m>X = 0</m> סוכמת ל־<m>0.4</m>. <m>0.3 / 0.4 = 0.75</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="משתנים בלתי תלויים">
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">X, Y ב״ת ⟺ p(k, l) = p_X(k) · p_Y(l) &nbsp; לכל זוג k, l</p>
+    <p>כלומר כל תא בטבלה הוא מכפלת השוליים שלו. שקול: ההתפלגות המותנית של Y זהה בכל שורה.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p><m>p(1, 0) = 0</m>, אבל <m>p_X(1) · p_Y(0) = ½ · ⅛ = 1/16 ≠ 0</m>. לכן X ו־Y <b>תלויים</b>. מספיק תא אחד.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>כדי להראות <b>תלות</b> מספיק תא אחד שבו המכפלה לא מתקיימת. כדי להראות <b>אי־תלות</b> צריך לבדוק את <b>כל</b> התאים. ותא 0 עם שוליים חיוביים הוא הוכחה מיידית לתלות.</p>
+  </div>
+  <div class="tf">
+    <p class="tq">נכון או לא נכון?</p>
+    <div class="tfi" data-v="1" data-why="p_X(0) = 0.4 ו־p_Y(0) = 0.3, המכפלה 0.12 ≠ p(0,0) = 0.1. תא אחד מספיק כדי להראות תלות.">בטבלה <m>0.1, 0.3 / 0.2, 0.4</m> המשתנים תלויים</div>
+    <div class="tfi" data-v="0" data-why="אי־תלות דורשת את כל התאים. תא אחד שמתקיים לא מספיק.">אם <m>p(0,0) = p_X(0)·p_Y(0)</m> אז X ו־Y ב״ת</div>
+    <div class="tfi" data-v="1" data-why="כל שורה מתחלקת באותו יחס 1:3, ולכן ההתפלגות המותנית של Y לא תלויה ב־X.">בטבלה <m>0.1, 0.3 / 0.15, 0.45</m> המשתנים ב״ת</div>
+  </div>
+</section>
+
+<section class="step" data-t="בניית טבלה מסיפור (מועד א׳ 2024, שאלה 2)">
+  <p>המחלקה המטאורולוגית: הטמפרטורה (נמוכה, בינונית, גבוהה) מתפלגת <b>אחיד</b>. ימים שמשיים הם 15% מהימים עם טמפרטורה נמוכה, 36% מהבינוניים ו־42% מהגבוהים. ימים מעוננים: 45%, 24% ו־18%. השאר גשומים.</p>
+  <div class="box ex"><span class="lab">הדרך</span>
+    <ol class="steps">
+      <li><span>הנתונים הם הסתברויות <b>מותנות</b>: <m>Pr(שמשי | נמוכה) = 0.15</m>.</span></li>
+      <li><span>כלל הכפל (יחידה 4): <m>Pr(שמשי ∩ נמוכה) = 0.15 · ⅓ = 0.05</m>.</span></li>
+      <li><span>כל עמודה מסתכמת ל־⅓, ולכן התא ״גשום״ הוא מה שנשאר: <m>⅓ − 0.05 − 0.15 ≈ 0.133</m>.</span></li>
+    </ol>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th class="n">נמוכה</th><th class="n">בינונית</th><th class="n">גבוהה</th><th class="n">סה״כ</th></tr></thead>
+    <tbody>
+      <tr><th>שמשי</th><td class="n">0.05</td><td class="n">0.12</td><td class="n">0.14</td><td class="n">0.31</td></tr>
+      <tr><th>מעונן</th><td class="n">0.15</td><td class="n">0.08</td><td class="n">0.06</td><td class="n">0.29</td></tr>
+      <tr><th>גשום</th><td class="n">0.133</td><td class="n">0.133</td><td class="n">0.133</td><td class="n">0.40</td></tr>
+      <tr class="tot"><th>סה״כ</th><td class="n">⅓</td><td class="n">⅓</td><td class="n">⅓</td><td class="n">1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">תלויים: <m>0.31 · ⅓ ≈ 0.103 ≠ 0.14</m>. את הטבלה הזו אפשר לפתוח ב<a href="#labs" data-golab="joint">מעבדת הטבלה המשותפת</a>.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״15% מהימים הנמוכים״ זה <m>Pr(שמשי | נמוכה)</m>, לא <m>Pr(שמשי ∩ נמוכה)</m>. לפני שכותבים מספר בתא: לשאול ״אחוז מתוך מה?״.</p>
+  </div>
+  <div class="fill" data-ans="0.276">
+    <p class="tq">בהינתן שהיום מעונן, מה ההסתברות שהטמפרטורה בינונית? (3 ספרות)</p>
+    <div class="twhy" hidden><span><m>0.08 / 0.29 ≈ 0.276</m>. מחלקים בסכום <b>השורה</b> של מעונן.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תוחלת של פונקציה של שני משתנים">
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p class="mb">𝔼(g(X, Y)) = Σ_k Σ_l g(k, l) · p(k, l)</p>
+    <p>אותו רעיון כמו <m>𝔼(g(X))</m> ביחידה 6: עוברים על כל התאים, מחשבים את g בתא, ומשקללים בהסתברות של התא.</p>
+  </div>
+  <div class="box ex"><span class="lab">𝔼(XY) בשלושה מטבעות</span>
+    <p>בשורה <m>X = 0</m> המכפלה XY היא תמיד 0. בשורה <m>X = 1</m>: <m>XY = Y</m>.</p>
+    <p class="mb">𝔼(XY) = 1·1·⅛ + 1·2·2/8 + 1·3·⅛ = 8/8 = 1</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>באופן כללי <m>𝔼(XY) ≠ 𝔼(X)·𝔼(Y)</m>. כאן <m>𝔼(X)𝔼(Y) = ½ · 1.5 = 0.75 ≠ 1</m>. השוויון מתקיים כשהם ב״ת, וההפרש ביניהם הוא בדיוק השונות המשותפת.</p>
+  </div>
+  <div class="try">
+    <p class="tq">טבלה: <m>p(0,0) = 0.1</m>, <m>p(0,1) = 0.3</m>, <m>p(1,0) = 0.2</m>, <m>p(1,1) = 0.4</m>. מה <m>𝔼(XY)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>0.4</m></button>
+      <button data-fb="זה 𝔼(X)·𝔼(Y) = 0.6·0.7. צריך לשקלל את המכפלה בכל תא."><m>0.42</m></button>
+      <button data-fb="זה 𝔼(X) + 𝔼(Y) = 0.6 + 0.7, סכום ולא מכפלה."><m>1.3</m></button>
+    </div>
+    <div class="twhy" hidden><span>רק בתא <m>(1,1)</m> המכפלה לא 0: <m>1·1·0.4 = 0.4</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="שונות משותפת: האם הם זזים יחד">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>כש־X מעל התוחלת שלו, האם Y נוטה להיות מעל התוחלת שלו? אם כן, המכפלה <m>(X − μ_X)(Y − μ_Y)</m> בדרך כלל חיובית. השונות המשותפת היא הממוצע של המכפלה הזו.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">Cov(X, Y) = 𝔼[(X − 𝔼X)(Y − 𝔼Y)] = 𝔼(XY) − 𝔼(X)·𝔼(Y)</p>
+    <p><m>Cov &gt; 0</m>: נוטים לזוז באותו כיוון. <m>Cov &lt; 0</m>: בכיוונים הפוכים. <m>Cov = 0</m>: ״בלתי מתואמים״.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p><m>Cov(X, Y) = 1 − ½ · 1.5 = ¼</m>. חיובית: עץ בהטלה הראשונה מעלה את סך העצים.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הנוסחה המקוצרת היא זו לשימוש בבחינה (כמו <m>V = 𝔼(X²) − μ²</m>). והמקרה הפרטי: <m>Cov(X, X) = V(X)</m>.</p>
+  </div>
+  <div class="fill" data-ans="-0.02">
+    <p class="tq">באותה טבלה (<m>0.1, 0.3 / 0.2, 0.4</m>): <m>𝔼(XY) = 0.4</m>, <m>𝔼(X) = 0.6</m>, <m>𝔼(Y) = 0.7</m>. מה <m>Cov(X, Y)</m>?</p>
+    <div class="twhy" hidden><span><m>0.4 − 0.6 · 0.7 = 0.4 − 0.42 = −0.02</m>. קשר שלילי חלש.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תכונות השונות המשותפת">
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <ol class="steps">
+      <li><span><m>Cov(aX + b, Y) = a·Cov(X, Y)</m>: הזזה לא משנה, מכפיל יוצא החוצה.</span></li>
+      <li><span><m>Cov(X + Y, Z) = Cov(X, Z) + Cov(Y, Z)</m>: חיבוריות בכל אחד מהמקומות.</span></li>
+      <li><span>סימטריה: <m>Cov(X, Y) = Cov(Y, X)</m>.</span></li>
+      <li><span>אם X, Y ב״ת אז <m>𝔼(XY) = 𝔼(X)𝔼(Y)</m>, ולכן <m>Cov = 0</m>.</span></li>
+    </ol>
+  </div>
+  <div class="box ex"><span class="lab">הכיוון ההפוך לא נכון</span>
+    <p>X אחיד על <m>{−1, 0, 1}</m>, ו־<m>Y = X²</m>. Y נקבע לגמרי מ־X, ולכן הם תלויים. אבל <m>𝔼(XY) = 𝔼(X³) = 0</m> ו־<m>𝔼(X) = 0</m>, ולכן <m>Cov = 0</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״בלתי מתואמים״ ≠ ״בלתי תלויים״. ב״ת ⇒ בלתי מתואמים, אבל לא להפך. בשאלה ״האם תלויים? האם מתואמים?״ (מבחן לדוגמה 2ב) עונים על כל אחת בנפרד, עם חישוב.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>Cov(X, Y) = 3</m>. מה <m>Cov(2X + 5, −Y)</m>?</p>
+    <div class="tops">
+      <button data-fb="ה־5 לא משפיע, אבל המכפיל של Y הוא −1."><m>6</m></button>
+      <button data-ok><m>−6</m></button>
+      <button data-fb="ה־5 הוא הזזה, והזזה לא משנה שונות משותפת."><m>−1</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>2 · (−1) · 3 = −6</m>. המכפילים יוצאים משני הצדדים.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="שונות של סכום">
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <p class="mb">V(X ± Y) = V(X) + V(Y) ± 2·Cov(X, Y)</p>
+    <p>ובכלל: <m>V(aX + bY) = a²V(X) + b²V(Y) + 2ab·Cov(X, Y)</m>. ב״ת או בלתי מתואמים: האיבר האחרון נעלם (מה שהשתמשנו בו ביחידה 6).</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p><m>V(X) = ¼</m>, <m>V(Y) = 3·½·½ = ¾</m>, <m>Cov = ¼</m>. <m>V(X + Y) = ¼ + ¾ + 2·¼ = 1.5</m>.</p>
+    <p>בדיקה: <m>X + Y = 2X + R</m>, כש־R = עצים בשתי ההטלות האחרות, ב״ת ב־X: <m>4·¼ + ½ = 1.5</m> ✓.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p><m>V(X − Y)</m> הוא <m>V(X) <b>+</b> V(Y) − 2Cov</m>. השונויות תמיד מתחברות, כי <m>(−1)² = 1</m>. רק סימן ה־Cov מתחלף.</p>
+  </div>
+  <div class="box ex"><span class="lab">״אותו משתנה״ מול ״ב״ת״ (הרעיון של חוברת פרק 9 שאלה 8)</span>
+    <p>יבול דונם: תוחלת 3 טון, שונות 2. שדה של 5 דונם.</p>
+    <p><b>אם היבול של כל דונם ב״ת:</b> <m>V(X₁ + ⋯ + X₅) = 5 · 2 = 10</m>.</p>
+    <p><b>אם כל הדונמים זהים (אותו X):</b> <m>V(5X) = 25 · 2 = 50</m>.</p>
+    <p>בשני המקרים התוחלת 15. ההבדל הוא בשונויות המשותפות בין הדונמים.</p>
+  </div>
+  <div class="fill" data-ans="15">
+    <p class="tq"><m>V(X) = 4</m>, <m>V(Y) = 3</m>, <m>Cov(X, Y) = 1</m>. מה <m>V(2X − Y)</m>?</p>
+    <div class="twhy" hidden><span><m>a = 2</m>, <m>b = −1</m>: <m>4·4 + 1·3 + 2·2·(−1)·1 = 16 + 3 − 4 = 15</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="מקדם המתאם">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>הגודל של Cov תלוי ביחידות: אם מודדים בשקלים במקום באלפי שקלים, Cov גדל פי 1,000. רוצים מדד <b>בלי יחידות</b> לחוזק הקשר.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">ρ(X, Y) = Cov(X, Y) / (σ(X) · σ(Y)), &nbsp;&nbsp; −1 ≤ ρ ≤ 1</p>
+    <p><m>ρ = ±1</m> רק כשיש קשר לינארי מדויק <m>Y = aX + b</m>. <m>ρ</m> מודד קשר <b>לינארי</b> בלבד.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p><m>ρ = ¼ / (½ · √3/2) = 1/√3 ≈ 0.577</m>.</p>
+  </div>
+  <div class="box def"><span class="lab">שינוי יחידות</span>
+    <p class="mb">ρ(aX + b, cY + d) = sign(a·c) · ρ(X, Y)</p>
+    <p>המכפילים מתבטלים בין המונה למכנה. רק <b>הסימן</b> שלהם יכול להשפיע.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>מבחן לדוגמה, 4א: נתון <m>ρ(3X, 5Y) = −0.25</m>. התשובה <m>ρ(X, Y) = −0.25</m>, בלי לחלק ב־15. כש־a ו־c חיוביים, המתאם לא משתנה.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>ρ(X, Y) = 0.6</m>. מה <m>ρ(−2X + 1, 3Y)</m>?</p>
+    <div class="tops">
+      <button data-fb="המכפילים מתבטלים. רק הסימן נשאר."><m>−3.6</m></button>
+      <button data-fb="הסימן של −2 הופך את הכיוון."><m>0.6</m></button>
+      <button data-ok><m>−0.6</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>sign(−2 · 3) = −1</m>, ולכן <m>−0.6</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="האם ייתכן? (מבחן לדוגמה, 4ב)">
+  <div class="box def"><span class="lab">הכלי</span>
+    <p>מ־<m>|ρ| ≤ 1</m>: <m>|Cov(X, Y)| ≤ σ(X) · σ(Y)</m>. וגם: כל שונות, כולל <m>V(X + Y)</m>, חייבת להיות <m>≥ 0</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">השאלה</span>
+    <p>נתון <m>V(X) = 17</m>, <m>Cov(X, Y) = −10</m>. האם ייתכן <m>V(Y) = 1</m>?</p>
+    <p><m>σ(X)σ(Y) = √17 · 1 ≈ 4.12</m>, אבל <m>|Cov| = 10 &gt; 4.12</m>. לכן <m>|ρ| ≈ 2.43 &gt; 1</m>: <b>לא ייתכן</b>.</p>
+    <p>דרך הרמז (שונות של סכום): <m>V(X + Y) = 17 + 1 − 20 = −2 &lt; 0</m>. סתירה.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>תשובה בלי נימוק לא מתקבלת. כותבים את החישוב שמראה את הסתירה, ואת הכלל שהוא סותר.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>V(X) = 4</m>, <m>V(Y) = 9</m>. איזה ערך של <m>Cov(X, Y)</m> בלתי אפשרי?</p>
+    <div class="tops">
+      <button data-fb="|−5| ≤ 2·3 = 6. אפשרי."><m>−5</m></button>
+      <button data-ok><m>7</m></button>
+      <button data-fb="6 = σσ בדיוק, כלומר ρ = 1. אפשרי (קשר לינארי מדויק)."><m>6</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>σ(X)σ(Y) = 2 · 3 = 6</m>, ו־<m>7 &gt; 6</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="סיכום: מסלול לשאלת התפלגות משותפת">
+  <div class="box def"><span class="lab">הסדר שבו עונים בבחינה</span>
+    <ol class="steps">
+      <li><span><b>תומכים:</b> איזה ערכים X ו־Y יכולים לקבל (יחידה 5).</span></li>
+      <li><span><b>טבלה:</b> לכל תא, איזה תוצאות של הניסוי נותנות אותו; תאים בלתי אפשריים = 0. בדיקה: סכום הכל 1.</span></li>
+      <li><span><b>שוליים:</b> סכומי שורות ועמודות.</span></li>
+      <li><span><b>תלות:</b> תא אחד שבו המכפלה נכשלת (תא 0 הוא הקל ביותר).</span></li>
+      <li><span><b>מתאם:</b> <m>𝔼(X)</m>, <m>𝔼(Y)</m>, <m>𝔼(XY)</m> ← <m>Cov</m>. אם <m>Cov ≠ 0</m>: מתואמים.</span></li>
+      <li><span><b>מותנה:</b> שורה אחת חלקי סכומה, ואז תוחלת רגילה.</span></li>
+    </ol>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הניסוח בשאלה ״בהינתן ש...״ קובע איזו <b>שורה</b> (או עמודה) לוקחים. לפני שמחשבים: לסמן אותה בטבלה.</p>
+  </div>
+  <details class="think"><summary>חשוב: במבחן לדוגמה (שאלה 2, אלה והרופאה), למה X ו־Y תלויים? (רק הרעיון)</summary>
+    <p>אם התור הוקדם ליום 3 (<m>X = 3</m>), אלה בהכרח הייתה חולה 3 ימים, ולכן <m>Pr(X = 3, Y = 0) = 0</m>, אבל לשני המאורעות לבד יש הסתברות חיובית. תא 0 עם שוליים חיוביים. השאלה כולה פתורה צעד אחר צעד ב<a href="#build">בעיות הבחינה</a>.</p>
+  </details>
+</section>
+</template>
