@@ -130,3 +130,5 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
 #tSvg text.tn{font-size:14px;fill:var(--ink)}
 #tSvg text.tn.hit,#tSvg text.tprod.hit{fill:var(--accent);font-weight:700}
 #tSvg text.tprod{font-family:var(--f-math);font-size:14px;fill:var(--muted)}
+
+#fPmf{max-width:620px;margin-inline:auto;display:block}

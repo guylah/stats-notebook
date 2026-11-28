@@ -452,6 +452,8 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
 #tSvg text.tn{font-size:14px;fill:var(--ink)}
 #tSvg text.tn.hit,#tSvg text.tprod.hit{fill:var(--accent);font-weight:700}
 #tSvg text.tprod{font-family:var(--f-math);font-size:14px;fill:var(--muted)}
+
+#fPmf{max-width:620px;margin-inline:auto;display:block}
 </style>
 <body>
 <div dir="rtl" lang="he">
@@ -553,7 +555,51 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
       <button class="chip" data-lab="ftr" aria-pressed="false">מאמן F</button>
       <button class="chip" data-lab="lin" aria-pressed="false">aX+b</button>
       <button class="chip" data-lab="lln" aria-pressed="false">חוק המספרים הגדולים</button>
+      <button class="chip" data-lab="fam" aria-pressed="false">משפחות ההתפלגות</button>
+      <button class="chip" data-lab="joint" aria-pressed="false">טבלה משותפת</button>
     </div>
+  </div>
+
+  <!-- families lab -->
+  <div class="card lab" data-labpane="fam" hidden>
+    <div class="stack">
+      <h2>משפחות ההתפלגות</h2>
+      <p class="muted small">בוחרים משפחה ומזיזים את הפרמטרים. המעבדה מציירת את <m>p(k)</m>, מציבה בנוסחאות של דף הנוסחאות, ומחשבת הסתברות לכל k.</p>
+    </div>
+    <div class="row" id="fFam">
+      <button class="chip" data-ff="bin" data-fn="10" data-fp="0.3" aria-pressed="true">בינומית</button>
+      <button class="chip" data-ff="geo" data-fp="0.3" aria-pressed="false">גיאומטרית</button>
+      <button class="chip" data-ff="poi" data-fl="3" aria-pressed="false">פואסון</button>
+      <button class="chip" data-ff="uni" data-fa="1" data-fb2="6" aria-pressed="false">אחידה בדידה</button>
+    </div>
+    <div id="fCtl"></div>
+    <svg class="fig" id="fPmf" viewBox="0 0 420 248" role="img" aria-label="פונקציית ההסתברות"></svg>
+    <div class="slider"><label for="fK">k</label><input type="range" id="fK" min="0" max="10" step="1" value="3"><output id="fKo">3</output></div>
+    <div class="out" id="fOut"></div>
+  </div>
+
+  <!-- joint table lab -->
+  <div class="card lab" data-labpane="joint" hidden>
+    <div class="stack">
+      <h2>טבלה משותפת</h2>
+      <p class="muted small">כותבים ערכים של X (שורות), של Y (עמודות) והסתברויות (אפשר שברים). המעבדה מחשבת שוליים, בודקת אי־תלות תא אחר תא, ומחשבת <m>Cov</m>, <m>ρ</m> והתפלגות מותנית.</p>
+    </div>
+    <div class="row"><span class="small muted">דוגמאות:</span>
+      <button class="chip" data-jpre="coins">שלושה מטבעות</button>
+      <button class="chip" data-jpre="two">טבלה 2×2</button>
+      <button class="chip" data-jpre="ella">אלה והרופאה</button>
+      <button class="chip" data-jpre="sq">Y = X² (תלויים, Cov = 0)</button>
+      <button class="chip" data-jpre="ind">בלתי תלויים</button>
+    </div>
+    <p class="small" id="jNames"></p>
+    <div class="tbl-wrap"><table class="dtab" id="jTab"></table></div>
+    <div class="row">
+      <button class="btn sm" id="jAddR" type="button">+ שורה (ערך X)</button>
+      <button class="btn sm" id="jAddC" type="button">+ עמודה (ערך Y)</button>
+      <button class="btn sm ghost" id="jDelR" type="button">− שורה</button>
+      <button class="btn sm ghost" id="jDelC" type="button">− עמודה</button>
+    </div>
+    <div class="out" id="jOut"></div>
   </div>
 
   <!-- venn lab -->
@@ -616,11 +662,11 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
       <div class="stack">
         <svg class="fig" id="dPmf" viewBox="0 0 420 240" role="img" aria-label="פונקציית ההסתברות"></svg>
         <svg class="fig" id="dCdf" viewBox="0 0 420 240" role="img" aria-label="הפונקציה המצטברת"></svg>
-        <div class="slider"><label for="dX">x</label><input type="range" id="dX" min="0" max="1" step="0.25" value="0"><output id="dXo">0</output></div>
+        <div class="slider"><label for="dX">t</label><input type="range" id="dX" min="0" max="1" step="0.25" value="0"><output id="dXo">0</output></div>
         <div class="read">
-          <div class="rc"><span class="k">Pr(X = x)</span><span class="v" id="dPx">–</span></div>
-          <div class="rc"><span class="k">F(x) = Pr(X ≤ x)</span><span class="v" id="dF">–</span></div>
-          <div class="rc"><span class="k">Pr(X &gt; x)</span><span class="v" id="dS">–</span></div>
+          <div class="rc"><span class="k">p(t) = Pr(X = t)</span><span class="v" id="dPx">–</span></div>
+          <div class="rc"><span class="k">F(t) = Pr(X ≤ t)</span><span class="v" id="dF">–</span></div>
+          <div class="rc"><span class="k">Pr(X &gt; t) = 1 − F(t)</span><span class="v" id="dS">–</span></div>
         </div>
       </div>
     </div>
@@ -2208,6 +2254,574 @@ details.allwhy ul{margin:6px 0 0;padding-inline-start:1.1rem;display:grid;gap:4p
 </section>
 </template>
 
+<!-- ================= UNIT 7 · week 7 ================= -->
+<template id="unit-7">
+<p class="intro muted">ביחידות 5–6 בנינו כל טבלת התפלגות מאפס. אבל הרבה ניסויים שונים בונים את אותה טבלה בדיוק: ״כמה הצלחות מתוך n״, ״כמה ניסיונות עד ההצלחה הראשונה״, ״כמה אירועים בשעה״. למבנים האלה יש שם, נוסחה ל־<m>p(k)</m>, ותוחלת ושונות מוכנות בדף הנוסחאות. העבודה בבחינה היא בעיקר <b>לזהות</b> את המשפחה ואת הפרמטרים.</p>
+
+<section class="step" data-t="ברנולי: ניסוי אחד, הצלחה או כישלון">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>הכי פשוט שיש: ניסוי אחד, ושואלים רק ״הצליח או לא״. פגום או תקין, עץ או פלי, חולה או בריא. משתנה כזה כבר פגשנו: <b>המחוון</b> מיחידה 6.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p><m>X ~ Ber(p)</m> אם <m>Supp(X) = {0, 1}</m>, עם <m>p(1) = p</m> ו־<m>p(0) = 1 − p</m>.</p>
+    <p class="mb">𝔼(X) = p &nbsp;&nbsp;&nbsp; V(X) = p(1 − p)</p>
+    <p class="small">(מיחידה 6: <m>𝔼(X²) = 𝔼(X) = p</m>, כי <m>0² = 0</m> ו־<m>1² = 1</m>.)</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״הצלחה״ היא פשוט מה שסופרים, לא משהו טוב. מוצר פגום יכול להיות ה״הצלחה״ אם זה מה שסופרים.</p>
+  </div>
+  <div class="try">
+    <p class="tq">לאיזה ערך של p השונות של ברנולי הכי גדולה?</p>
+    <div class="tops">
+      <button data-fb="כש־p = 1 אין שום אי־ודאות: V = 1·0 = 0."><m>p = 1</m></button>
+      <button data-ok><m>p = ½</m></button>
+      <button data-fb="ב־p = 0 גם אין אי־ודאות: V = 0."><m>p = 0</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>p(1−p)</m> היא פרבולה שהמקסימום שלה ב־<m>p = ½</m>, וערכו <m>¼</m>. מטבע הוגן הוא הכי ״לא צפוי״.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="אחידה בדידה: כל הערכים שווים">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>קובייה הוגנת, רולטה הוגנת, ספרה אקראית: כל מספר שלם בין a ל־b באותה הסתברות. זה המרחב הסימטרי של יחידה 2, כשהתוצאות הן מספרים עוקבים.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p><m>X ~ U[a, b]</m> (a, b שלמים): <m>p(k) = 1/(b − a + 1)</m> לכל <m>k = a, a+1, …, b</m>.</p>
+    <p class="mb">𝔼(X) = (a + b)/2 &nbsp;&nbsp;&nbsp; V(X) = ((b − a + 1)² − 1)/12</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>קובייה: <m>U[1, 6]</m>. <m>𝔼 = 7/2 = 3.5</m> (כמו ביחידה 6), <m>V = (36 − 1)/12 = 35/12 ≈ 2.92</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>מספר הערכים הוא <m>b − a + 1</m>, לא <m>b − a</m>. בין 3 ל־7 יש 5 מספרים: 3, 4, 5, 6, 7.</p>
+  </div>
+  <div class="fill" data-ans="21/4">
+    <p class="tq">רולטה הוגנת עם המספרים 1 עד 8. מה <m>V(X)</m>? (מותר לכתוב שבר)</p>
+    <div class="twhy" hidden><span><m>((8 − 1 + 1)² − 1)/12 = 63/12 = 21/4 = 5.25</m>. והתוחלת <m>4.5</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="בינומית: כמה הצלחות מתוך n">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>חוזרים על אותו ניסוי ברנולי <m>n</m> פעמים, <b>באופן בלתי תלוי</b> ו<b>באותה הסתברות</b>, וסופרים הצלחות. למשל: מטילים קובייה 6 פעמים וסופרים כמה פעמים יצא 6.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">X ~ Bin(n, p): &nbsp; p(k) = C(n,k) · pᵏ · (1 − p)ⁿ⁻ᵏ, &nbsp; k = 0, 1, …, n</p>
+    <p><b>מאיפה זה בא:</b> סדרה מסוימת עם k הצלחות (למשל ה־k הראשונות) מסתברת <m>pᵏ(1−p)ⁿ⁻ᵏ</m> (כלל הכפל וב״ת, יחידה 5). כמה סדרות כאלה יש? כמה דרכים לבחור <b>איפה</b> יהיו ההצלחות: <m>C(n,k)</m> (יחידה 3).</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>6 הטלות קובייה, K = מספר השישיות, <m>K ~ Bin(6, ⅙)</m>:</p>
+    <p class="mb">Pr(K = 2) = C(6,2) · (1/6)² · (5/6)⁴ = 15 · 0.02778 · 0.48225 ≈ 0.201</p>
+  </div>
+  <div class="pmfmini" data-d="0:0.3349,1:0.4019,2:0.2009,3:0.0536,4:0.008,5:0.0006,6:0" data-mean="1"></div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>בלי <m>C(n,k)</m> מחשבים את ההסתברות של <b>סדר אחד</b> בלבד. ״בדיוק 2 שישיות״ כולל את כל 15 המיקומים האפשריים שלהן.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מה <m>Pr(K ≥ 1)</m>, הסיכוי לפחות לשישייה אחת ב־6 הטלות?</p>
+    <div class="tops">
+      <button data-fb="6 · ⅙ = 1 זו התוחלת, לא הסתברות. ואי אפשר לחבר הסתברויות של מאורעות לא זרים.">1</button>
+      <button data-ok><m>1 − (5/6)⁶ ≈ 0.665</m></button>
+      <button data-fb="זה Pr(K = 1) בלבד."><m>0.402</m></button>
+    </div>
+    <div class="twhy" hidden><span>״לפחות אחד״ ← משלים: <m>1 − Pr(K = 0) = 1 − (5/6)⁶</m>. אותו טריק מיחידה 3.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תוחלת ושונות של הבינומית">
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <p class="mb">𝔼(X) = np &nbsp;&nbsp;&nbsp; V(X) = np(1 − p)</p>
+    <p>הוכחנו את זה ביחידה 6: <m>X = I₁ + ⋯ + Iₙ</m>, סכום של n מחוונים ב״ת. חיבוריות התוחלת נותנת <m>np</m>, וחיבוריות השונות (כי ב״ת) נותנת <m>np(1−p)</m>. אין צורך לסכום את הטבלה.</p>
+  </div>
+  <div class="box ex"><span class="lab">רווח במשחק (כמו ביחידה 6)</span>
+    <p>10 הטלות של מטבע מוטה עם <m>Pr(עץ) = 0.4</m>. על כל עץ מקבלים 5 ₪, ועל כל פלי משלמים 2 ₪. K = מספר העצים, <m>K ~ Bin(10, 0.4)</m>.</p>
+    <p>רווח: <m>5K − 2(10 − K) = 7K − 20</m>. <m>𝔼(K) = 4</m>, <m>V(K) = 2.4</m>. לכן <m>𝔼 = 7·4 − 20 = 8</m> ו־<m>V = 49 · 2.4 = 117.6</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>קודם מאחדים לצורה <m>bK + a</m>, ורק אז מפעילים <m>b²</m>. אם מחשבים <m>V(5K) + V(2(10−K))</m> בנפרד, מתעלמים מכך ששני החלקים תלויים לחלוטין.</p>
+  </div>
+  <div class="fill" data-ans="1.5">
+    <p class="tq">מבחן אמריקאי: 12 שאלות, 4 תשובות לכל שאלה, וסטודנט מנחש בכל שאלה. K = מספר התשובות הנכונות. מה <m>σ(K)</m>?</p>
+    <div class="twhy" hidden><span><m>K ~ Bin(12, ¼)</m>: <m>V = 12 · ¼ · ¾ = 2.25</m>, ולכן <m>σ = √2.25 = 1.5</m>. והתוחלת: <m>12 · ¼ = 3</m> תשובות נכונות.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="מתי זו לא בינומית">
+  <div class="tf">
+    <p class="tq">האם X בינומי? (לכל שורה)</p>
+    <div class="tfi" data-v="1" data-why="10 ניסיונות ב״ת, באותה הסתברות ½, וסופרים הצלחות.">X = מספר העצים ב־10 הטלות מטבע</div>
+    <div class="tfi" data-v="0" data-why="בלי החזרה ההסתברות משתנה מניסיון לניסיון (יחידה 4). הטבלה נבנית עם C(n,k) של יחידה 3 (היפרגאומטרית), לא עם הבינומית.">X = מספר האדומים כשמוציאים 3 כדורים <b>בלי החזרה</b> מכד עם 5 אדומים ו־5 שחורים</div>
+    <div class="tfi" data-v="0" data-why="מספר הניסיונות לא קבוע מראש. זה משתנה גיאומטרי (השלב הבא).">X = מספר ההטלות עד שיוצא 6 לראשונה</div>
+    <div class="tfi" data-v="1" data-why="12 שבועות, בלתי תלויים, ולכל אחד אותו סיכוי q להיות ״טוב״. (מבחן לדוגמה, שאלה 2ד)">X = מספר השבועות ״הטובים״ מתוך 12, כשכל שבוע טוב בהסתברות q באופן ב״ת</div>
+  </div>
+  <div class="box def"><span class="lab">הצ׳קליסט לבינומית</span>
+    <ol class="steps">
+      <li><span>מספר ניסיונות <b>קבוע</b> n.</span></li>
+      <li><span>כל ניסיון: הצלחה או כישלון.</span></li>
+      <li><span>אותה הסתברות p בכל ניסיון, ו<b>אי־תלות</b> בין הניסיונות.</span></li>
+      <li><span>X סופר את <b>מספר</b> ההצלחות.</span></li>
+    </ol>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>בבחינה כותבים במפורש: ״<m>X ~ Bin(12, q)</m> כי…״, עם שלושת התנאים. זו חצי מהנקודות של הסעיף.</p>
+  </div>
+</section>
+
+<section class="step" data-t="גיאומטרית: כמה ניסיונות עד ההצלחה הראשונה">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>זורקים לסל עד שנכנס. עכשיו n לא קבוע: ממשיכים עד ההצלחה, וסופרים <b>כמה ניסיונות</b> לקח (כולל ההצלחה עצמה).</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">X ~ G(p): &nbsp; p(k) = (1 − p)ᵏ⁻¹ · p, &nbsp; k = 1, 2, 3, …</p>
+    <p><b>מאיפה זה בא:</b> <m>X = k</m> אומר: <m>k − 1</m> כישלונות ואז הצלחה. סדר אחד בלבד, ולכן אין <m>C(n,k)</m>.</p>
+    <p class="mb">𝔼(X) = 1/p &nbsp;&nbsp;&nbsp; V(X) = (1 − p)/p² &nbsp;&nbsp;&nbsp; Pr(X &gt; k) = (1 − p)ᵏ</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>קולע לסל בהסתברות 0.3 בכל זריקה, ב״ת. <m>Pr(X = 3) = 0.7² · 0.3 = 0.147</m>. <m>𝔼(X) = 1/0.3 ≈ 3.33</m> זריקות.</p>
+    <p><m>Pr(X &gt; 4)</m> = ״4 הזריקות הראשונות החטיאו״ <m>= 0.7⁴ ≈ 0.24</m>. בלי לסכום סדרה אינסופית.</p>
+  </div>
+  <div class="pmfmini" data-d="1:0.3,2:0.21,3:0.147,4:0.1029,5:0.072,6:0.0504,7:0.0353,8:0.0247" data-mean="1" data-lo="0" data-hi="9"></div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>בדף הנוסחאות הספירה כוללת את ההצלחה (<m>k ≥ 1</m>). אם בשאלה סופרים ״כמה כישלונות לפני ההצלחה״, זה <m>X − 1</m>, ותוחלתו <m>1/p − 1</m>.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מטילים קובייה עד שיוצא 6. מה ההסתברות שיידרשו <b>יותר</b> מ־3 הטלות?</p>
+    <div class="tops">
+      <button data-ok><m>(5/6)³ ≈ 0.579</m></button>
+      <button data-fb="זה Pr(X = 4): שלוש החטאות ואז 6. ״יותר מ־3״ כולל גם 5, 6, …"><m>(5/6)³ · ⅙</m></button>
+      <button data-fb="זה Pr(X ≤ 3)."><m>1 − (5/6)³</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>Pr(X &gt; 3)</m> = שלוש ההטלות הראשונות לא 6: <m>(5/6)³</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="חוסר הזיכרון">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>החטאת 10 פעמים. האם עכשיו ״מגיע לך״ לקלוע? לא. ההטלות בלתי תלויות, והניסוי ״מתחיל מחדש״ אחרי כל כישלון.</p>
+  </div>
+  <div class="box def"><span class="lab">התכונה</span>
+    <p class="mb">Pr(X &gt; m + k | X &gt; m) = Pr(X &gt; k)</p>
+    <p><b>הוכחה:</b> <m>{X &gt; m+k} ⊆ {X &gt; m}</m>, ולכן החיתוך הוא <m>{X &gt; m+k}</m>. <m>(1−p)^(m+k) / (1−p)^m = (1−p)^k</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״כשל המהמר״: אחרי הרבה פלי, הסיכוי לעץ בהטלה הבאה עדיין ½. אותה תכונה תחזור במשתנה המעריכי (יחידה 10).</p>
+  </div>
+  <div class="try">
+    <p class="tq">קולע בהסתברות 0.3. כבר החטיא 5 פעמים. מה הסיכוי שיצטרך יותר מ־2 זריקות נוספות?</p>
+    <div class="tops">
+      <button data-fb="זה Pr(X > 7) מההתחלה, בלי התנאי."><m>0.7⁷</m></button>
+      <button data-ok><m>0.7² = 0.49</m></button>
+      <button data-fb="המידע שהחטיא לא משנה את הסיכוי. אין ״מגיע לו״."><m>0.3</m></button>
+    </div>
+    <div class="twhy" hidden><span>חוסר הזיכרון: <m>Pr(X &gt; 7 | X &gt; 5) = Pr(X &gt; 2) = 0.7²</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="סכום של גיאומטריים: לאסוף את כל הסוגים">
+  <div class="box ex"><span class="lab">רעיון</span>
+    <p>סביבון עם 3 צדדים שווים (A, B, C). מסובבים עד שראינו את כל השלושה. כמה סיבובים בממוצע?</p>
+    <ol class="steps">
+      <li><span>הסיבוב הראשון תמיד חדש: 1 סיבוב.</span></li>
+      <li><span>עד הסוג השני: בכל סיבוב סיכוי <m>2/3</m> לסוג חדש, ולכן <m>G(2/3)</m>, תוחלת <m>3/2</m>.</span></li>
+      <li><span>עד הסוג השלישי: <m>G(1/3)</m>, תוחלת 3.</span></li>
+    </ol>
+    <p class="mb">𝔼 = 1 + 3/2 + 3 = 5.5</p>
+    <p>המפתח: מפרקים את התהליך <b>לשלבים</b>, כל שלב גיאומטרי, ומשתמשים בחיבוריות התוחלת (יחידה 6). זו בדיוק הדרך בשאלה 8 בפרק 7 בחוברת.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>ההסתברות להצלחה <b>משתנה בין השלבים</b>. בכל שלב שואלים: מה הסיכוי שהסיבוב הבא יביא משהו חדש?</p>
+  </div>
+  <details class="think"><summary>חשוב: איך זה ייראה עם קובייה ו־6 פאות? (רק המבנה)</summary>
+    <p>6 שלבים. בשלב ה־i כבר ראינו <m>i − 1</m> פאות, וההסתברות לפאה חדשה היא <m>(6 − i + 1)/6</m>. התוחלת היא סכום ההופכיים. את המספר תחשב לבד בחוברת.</p>
+  </details>
+</section>
+
+<section class="step" data-t="פואסון: כמה אירועים בפרק זמן">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>מספר הלקוחות שנכנסים לחנות בשעה, מספר השגיאות בעמוד, מספר השיחות למוקד בדקה. אין כאן ״n ניסיונות״ ברורים, יש רק <b>קצב ממוצע</b> λ (למדא) של אירועים ליחידת זמן או שטח.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">X ~ Pois(λ): &nbsp; p(k) = e^(−λ) · λᵏ / k!, &nbsp; k = 0, 1, 2, …</p>
+    <p class="mb">𝔼(X) = λ &nbsp;&nbsp;&nbsp; V(X) = λ</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>לחנות נכנסים בממוצע 3 לקוחות ב־10 דקות, <m>X ~ Pois(3)</m>.</p>
+    <p><m>Pr(X = 0) = e^(−3) ≈ 0.050</m>. <m>Pr(X ≥ 2) = 1 − e^(−3)(1 + 3) ≈ 0.801</m>.</p>
+  </div>
+  <div class="pmfmini" data-d="0:0.0498,1:0.1494,2:0.224,3:0.224,4:0.168,5:0.1008,6:0.0504,7:0.0216,8:0.0081" data-mean="1" data-lo="-1" data-hi="9"></div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>התומך אינסופי, ולכן ״לפחות״ מחשבים תמיד עם משלים. ואל תשכח את <m>0! = 1</m> ו־<m>λ⁰ = 1</m>: <m>p(0) = e^(−λ)</m>.</p>
+  </div>
+  <div class="try">
+    <p class="tq">מה <m>Pr(X = 2)</m> כש־<m>X ~ Pois(3)</m>?</p>
+    <div class="tops">
+      <button data-fb="חסר החילוק ב־2!."><m>9e^(−3) ≈ 0.448</m></button>
+      <button data-ok><m>e^(−3)·9/2 ≈ 0.224</m></button>
+      <button data-fb="זו לא הנוסחה: λᵏ, לא λ·k."><m>6e^(−3)/2</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>e^(−3) · 3²/2! ≈ 0.0498 · 4.5 ≈ 0.224</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="להתאים את λ לפרק הזמן">
+  <div class="box def"><span class="lab">הכלל</span>
+    <p>אם האירועים מגיעים בקצב קבוע, ממוצע של λ ליחידת זמן אחת נותן ממוצע של <m>λ·t</m> ל־t יחידות. מספר האירועים בפרק זמן באורך t הוא <m>Pois(λt)</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>למוקד מגיעות בממוצע 6 שיחות בשעה. ב־20 דקות (שליש שעה): <m>Pois(2)</m>. הסיכוי שאין שיחה ב־20 דקות: <m>e^(−2) ≈ 0.135</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הטעות הנפוצה: משתמשים ב־λ של השעה גם לשאלה על 20 דקות. קודם שואלים: <b>על איזה פרק זמן שואלים?</b> ורק אז מחשבים את הפרמטר.</p>
+  </div>
+  <div class="fill" data-ans="0.0067">
+    <p class="tq">מדפסת עושה בממוצע 0.5 שגיאות בעמוד. מה הסיכוי שבמסמך של 10 עמודים לא תהיה אף שגיאה? (4 ספרות אחרי הנקודה)</p>
+    <div class="twhy" hidden><span>ב־10 עמודים: <m>λ = 10 · 0.5 = 5</m>. <m>Pr(0) = e^(−5) ≈ 0.0067</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="פואסון כקירוב לבינומית">
+  <div class="box def"><span class="lab">הכלל</span>
+    <p>כש־n גדול ו־p קטן (אירוע נדיר בהרבה ניסיונות), <m>Bin(n, p) ≈ Pois(np)</m>. זה שימושי כי עם 500 ניסיונות <m>C(500, k)</m> מסורבל.</p>
+  </div>
+  <div class="box ex"><span class="lab">דוגמה</span>
+    <p>500 מוצרים, כל אחד פגום בהסתברות 0.004 באופן ב״ת. בדיוק: <m>Pr(0) = 0.996⁵⁰⁰ ≈ 0.1348</m>. בקירוב: <m>λ = 500 · 0.004 = 2</m>, <m>e^(−2) ≈ 0.1353</m>. כמעט זהה.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הקירוב טוב רק כש־p קטן. ל־10 הטלות מטבע (<m>p = ½</m>) הוא גרוע: השונות של פואסון היא λ, ושל הבינומית <m>np(1−p)</m>, והן קרובות רק כש־<m>1 − p ≈ 1</m>.</p>
+  </div>
+  <div class="try">
+    <p class="tq">1,000 לקוחות, כל אחד מתלונן בהסתברות 0.003 באופן ב״ת. מה הפרמטר של קירוב הפואסון?</p>
+    <div class="tops">
+      <button data-ok><m>λ = 3</m></button>
+      <button data-fb="זה p עצמו. λ הוא מספר התלונות הצפוי."><m>λ = 0.003</m></button>
+      <button data-fb="זו השונות של הבינומית, לא הפרמטר. (והיא כמעט 3 בכל מקרה)"><m>λ = 2.991</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>λ = np = 1000 · 0.003 = 3</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="לזהות את המשפחה">
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>השאלה סופרת…</th><th>משפחה</th><th>𝔼</th><th>V</th></tr></thead>
+    <tbody>
+      <tr><td>הצלחה אחת או לא</td><td><m>Ber(p)</m></td><td><m>p</m></td><td><m>p(1−p)</m></td></tr>
+      <tr><td>ערך שלם אקראי בין a ל־b</td><td><m>U[a,b]</m></td><td><m>(a+b)/2</m></td><td><m>((b−a+1)²−1)/12</m></td></tr>
+      <tr><td>הצלחות מתוך n קבוע, ב״ת</td><td><m>Bin(n,p)</m></td><td><m>np</m></td><td><m>np(1−p)</m></td></tr>
+      <tr><td>ניסיונות עד ההצלחה הראשונה</td><td><m>G(p)</m></td><td><m>1/p</m></td><td><m>(1−p)/p²</m></td></tr>
+      <tr><td>אירועים בפרק זמן, בקצב λ</td><td><m>Pois(λ)</m></td><td><m>λ</m></td><td><m>λ</m></td></tr>
+    </tbody>
+  </table></div>
+  <div class="try">
+    <p class="tq">בודק איכות בודק מוצרים בזה אחר זה עד שהוא מוצא מוצר פגום (כל מוצר פגום בהסתברות 0.05, ב״ת). מה ההתפלגות של מספר המוצרים שבדק?</p>
+    <div class="tops">
+      <button data-fb="אין n קבוע: הבדיקה נמשכת עד הפגום הראשון."><m>Bin(n, 0.05)</m></button>
+      <button data-fb="אין כאן קצב בזמן, אלא ניסיונות נפרדים עד הצלחה."><m>Pois(0.05)</m></button>
+      <button data-ok><m>G(0.05)</m></button>
+    </div>
+    <div class="twhy" hidden><span>ניסיונות עד ההצלחה הראשונה (״הצלחה״ = פגום): <m>G(0.05)</m>, תוחלת 20 מוצרים.</span></div>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>שאלות בבחינה משלבות: למשל, סיכוי ש״שבוע טוב״ מחושב משאלה אחת, ואז ״מספר השבועות הטובים מתוך 12״ הוא בינומי עם הסיכוי הזה (מבחן לדוגמה, שאלה 2ד). מזהים את המשפחה בכל שכבה בנפרד.</p>
+  </div>
+  <p class="small">במעבדת <a href="#labs" data-golab="fam">משפחות ההתפלגות</a> משנים את הפרמטרים ורואים את הגרף, התוחלת והשונות.</p>
+</section>
+</template>
+
+<!-- ================= UNIT 8 · week 8 ================= -->
+<template id="unit-8">
+<p class="intro muted">עד עכשיו הסתכלנו על משתנה אחד בכל פעם. בכלכלה כמעט תמיד מעניין <b>הקשר</b> בין שניים: מזג אוויר וטמפרטורה, תשואה של שתי מניות, השכלה ושכר. היחידה בונה טבלה משותפת לשני משתנים, ואז מודדת כמה הם ״זזים יחד״: שונות משותפת ומקדם מתאם. זו שאלה שלמה בכל מבחן עד עכשיו.</p>
+
+<section class="step" data-t="פונקציית הסתברות משותפת">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>מטילים 3 מטבעות. X = האם ההטלה <b>הראשונה</b> עץ (0 או 1). Y = <b>מספר העצים</b> בסך הכל. שניהם מוגדרים על אותו ניסוי, ולכן הם קשורים: אם הראשונה עץ, Y לא יכול להיות 0.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p class="mb">p(k, l) = Pr(X = k, Y = l) = Pr({X = k} ∩ {Y = l})</p>
+    <p>רושמים בטבלה: שורה לכל ערך של X, עמודה לכל ערך של Y. סכום <b>כל</b> התאים הוא 1.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p>8 תוצאות שוות הסתברות. למשל <m>X = 0, Y = 1</m>: הראשונה פלי, ובדיוק עץ אחד בשתי ההטלות האחרות: (פ,ע,פ) ו־(פ,פ,ע). שתי תוצאות מתוך 8: <m>2/8</m>.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>X \ Y</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th></tr></thead>
+      <tbody>
+        <tr><th>0</th><td class="n">1/8</td><td class="n">2/8</td><td class="n">1/8</td><td class="n">0</td></tr>
+        <tr><th>1</th><td class="n">0</td><td class="n">1/8</td><td class="n">2/8</td><td class="n">1/8</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>תא עם 0 הוא חלק מהטבלה. כותבים אותו במפורש: הוא בדיוק מה שמראה תלות (בהמשך).</p>
+  </div>
+  <div class="fill" data-ans="2/8">
+    <p class="tq">מה <m>p(1, 2) = Pr(X = 1, Y = 2)</m>? (אפשר שבר)</p>
+    <div class="twhy" hidden><span>הראשונה עץ, ובדיוק עוד עץ אחד בשתיים האחרות: (ע,ע,פ) ו־(ע,פ,ע). <m>2/8 = ¼</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="התפלגויות שוליות">
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p>מהטבלה המשותפת מקבלים את ההתפלגות של כל משתנה לבד, ״בשוליים״ של הטבלה:</p>
+    <p class="mb">p_X(k) = Σ_l p(k, l) &nbsp; (סכום שורה) &nbsp;&nbsp;&nbsp; p_Y(l) = Σ_k p(k, l) &nbsp; (סכום עמודה)</p>
+    <p>זו ההסתברות השלמה של יחידה 4: המאורעות <m>{Y = l}</m> הם חלוקה של Ω.</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>X \ Y</th><th class="n">0</th><th class="n">1</th><th class="n">2</th><th class="n">3</th><th class="n">p_X</th></tr></thead>
+    <tbody>
+      <tr><th>0</th><td class="n">1/8</td><td class="n">2/8</td><td class="n">1/8</td><td class="n">0</td><td class="n"><b>1/2</b></td></tr>
+      <tr><th>1</th><td class="n">0</td><td class="n">1/8</td><td class="n">2/8</td><td class="n">1/8</td><td class="n"><b>1/2</b></td></tr>
+      <tr class="tot"><th>p_Y</th><td class="n">1/8</td><td class="n">3/8</td><td class="n">3/8</td><td class="n">1/8</td><td class="n">1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">השוליות יוצאות מה שציפינו: <m>X ~ Ber(½)</m> ו־<m>Y ~ Bin(3, ½)</m>.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>מהשוליות <b>אי אפשר</b> לשחזר את הטבלה המשותפת (חוץ ממקרה של אי־תלות). אותן שוליות יכולות לבוא מהרבה טבלאות שונות.</p>
+  </div>
+  <div class="try">
+    <p class="tq">טבלה משותפת: <m>p(0,0) = 0.1</m>, <m>p(0,1) = 0.3</m>, <m>p(1,0) = 0.2</m>, <m>p(1,1) = 0.4</m>. מה <m>Pr(Y = 1)</m>?</p>
+    <div class="tops">
+      <button data-fb="זה סכום השורה X = 1, כלומר Pr(X = 1)."><m>0.6</m></button>
+      <button data-ok><m>0.7</m></button>
+      <button data-fb="זה תא אחד בלבד, p(1,1)."><m>0.4</m></button>
+    </div>
+    <div class="twhy" hidden><span>סכום העמודה <m>Y = 1</m>: <m>0.3 + 0.4 = 0.7</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="התפלגות מותנית ותוחלת מותנית">
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p class="mb">Pr(Y = l | X = k) = p(k, l) / p_X(k)</p>
+    <p>לוקחים <b>שורה אחת</b> ומחלקים בסכום שלה. זו הגדרת ההסתברות המותנית מיחידה 4, על מאורעות של משתנים. התוצאה היא התפלגות לכל דבר: סכומה 1, ויש לה תוחלת.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות, בהינתן X = 1</span>
+    <p>השורה <m>X = 1</m>: <m>0, 1/8, 2/8, 1/8</m>. מחלקים ב־<m>½</m>: <m>Pr(Y = l | X = 1) = 0, ¼, ½, ¼</m> ל־<m>l = 0,1,2,3</m>.</p>
+    <p class="mb">𝔼(Y | X = 1) = 0·0 + 1·¼ + 2·½ + 3·¼ = 2</p>
+    <p>הגיוני: עץ אחד בטוח, ועוד ממוצע של 1 משתי ההטלות האחרות.</p>
+  </div>
+  <div class="box def"><span class="lab">נוסחת התוחלת השלמה · דף הנוסחאות</span>
+    <p class="mb">𝔼(Y) = Σ_k 𝔼(Y | X = k) · Pr(X = k)</p>
+    <p>בדוגמה: <m>𝔼(Y|X=0) = 1</m> ו־<m>𝔼(Y|X=1) = 2</m>, ולכן <m>𝔼(Y) = 1·½ + 2·½ = 1.5</m>. אותו רעיון כמו ההסתברות השלמה: ממוצע של ממוצעים, משוקלל.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>שוכחים לחלק בסכום השורה, ומקבלים ״התפלגות״ שסכומה <m>½</m>. בדיקה מהירה: סכום ההתפלגות המותנית חייב להיות 1.</p>
+  </div>
+  <div class="fill" data-ans="0.75">
+    <p class="tq">באותה טבלה מהשלב הקודם (<m>0.1, 0.3 / 0.2, 0.4</m>): מה <m>Pr(Y = 1 | X = 0)</m>?</p>
+    <div class="twhy" hidden><span>השורה <m>X = 0</m> סוכמת ל־<m>0.4</m>. <m>0.3 / 0.4 = 0.75</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="משתנים בלתי תלויים">
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">X, Y ב״ת ⟺ p(k, l) = p_X(k) · p_Y(l) &nbsp; לכל זוג k, l</p>
+    <p>כלומר כל תא בטבלה הוא מכפלת השוליים שלו. שקול: ההתפלגות המותנית של Y זהה בכל שורה.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p><m>p(1, 0) = 0</m>, אבל <m>p_X(1) · p_Y(0) = ½ · ⅛ = 1/16 ≠ 0</m>. לכן X ו־Y <b>תלויים</b>. מספיק תא אחד.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>כדי להראות <b>תלות</b> מספיק תא אחד שבו המכפלה לא מתקיימת. כדי להראות <b>אי־תלות</b> צריך לבדוק את <b>כל</b> התאים. ותא 0 עם שוליים חיוביים הוא הוכחה מיידית לתלות.</p>
+  </div>
+  <div class="tf">
+    <p class="tq">נכון או לא נכון?</p>
+    <div class="tfi" data-v="1" data-why="p_X(0) = 0.4 ו־p_Y(0) = 0.3, המכפלה 0.12 ≠ p(0,0) = 0.1. תא אחד מספיק כדי להראות תלות.">בטבלה <m>0.1, 0.3 / 0.2, 0.4</m> המשתנים תלויים</div>
+    <div class="tfi" data-v="0" data-why="אי־תלות דורשת את כל התאים. תא אחד שמתקיים לא מספיק.">אם <m>p(0,0) = p_X(0)·p_Y(0)</m> אז X ו־Y ב״ת</div>
+    <div class="tfi" data-v="1" data-why="כל שורה מתחלקת באותו יחס 1:3, ולכן ההתפלגות המותנית של Y לא תלויה ב־X.">בטבלה <m>0.1, 0.3 / 0.15, 0.45</m> המשתנים ב״ת</div>
+  </div>
+</section>
+
+<section class="step" data-t="בניית טבלה מסיפור (מועד א׳ 2024, שאלה 2)">
+  <p>המחלקה המטאורולוגית: הטמפרטורה (נמוכה, בינונית, גבוהה) מתפלגת <b>אחיד</b>. ימים שמשיים הם 15% מהימים עם טמפרטורה נמוכה, 36% מהבינוניים ו־42% מהגבוהים. ימים מעוננים: 45%, 24% ו־18%. השאר גשומים.</p>
+  <div class="box ex"><span class="lab">הדרך</span>
+    <ol class="steps">
+      <li><span>הנתונים הם הסתברויות <b>מותנות</b>: <m>Pr(שמשי | נמוכה) = 0.15</m>.</span></li>
+      <li><span>כלל הכפל (יחידה 4): <m>Pr(שמשי ∩ נמוכה) = 0.15 · ⅓ = 0.05</m>.</span></li>
+      <li><span>כל עמודה מסתכמת ל־⅓, ולכן התא ״גשום״ הוא מה שנשאר: <m>⅓ − 0.05 − 0.15 ≈ 0.133</m>.</span></li>
+    </ol>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th class="n">נמוכה</th><th class="n">בינונית</th><th class="n">גבוהה</th><th class="n">סה״כ</th></tr></thead>
+    <tbody>
+      <tr><th>שמשי</th><td class="n">0.05</td><td class="n">0.12</td><td class="n">0.14</td><td class="n">0.31</td></tr>
+      <tr><th>מעונן</th><td class="n">0.15</td><td class="n">0.08</td><td class="n">0.06</td><td class="n">0.29</td></tr>
+      <tr><th>גשום</th><td class="n">0.133</td><td class="n">0.133</td><td class="n">0.133</td><td class="n">0.40</td></tr>
+      <tr class="tot"><th>סה״כ</th><td class="n">⅓</td><td class="n">⅓</td><td class="n">⅓</td><td class="n">1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">תלויים: <m>0.31 · ⅓ ≈ 0.103 ≠ 0.14</m>. את הטבלה הזו אפשר לפתוח ב<a href="#labs" data-golab="joint">מעבדת הטבלה המשותפת</a>.</p>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״15% מהימים הנמוכים״ זה <m>Pr(שמשי | נמוכה)</m>, לא <m>Pr(שמשי ∩ נמוכה)</m>. לפני שכותבים מספר בתא: לשאול ״אחוז מתוך מה?״.</p>
+  </div>
+  <div class="fill" data-ans="0.276">
+    <p class="tq">בהינתן שהיום מעונן, מה ההסתברות שהטמפרטורה בינונית? (3 ספרות)</p>
+    <div class="twhy" hidden><span><m>0.08 / 0.29 ≈ 0.276</m>. מחלקים בסכום <b>השורה</b> של מעונן.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תוחלת של פונקציה של שני משתנים">
+  <div class="box def"><span class="lab">הגדרה</span>
+    <p class="mb">𝔼(g(X, Y)) = Σ_k Σ_l g(k, l) · p(k, l)</p>
+    <p>אותו רעיון כמו <m>𝔼(g(X))</m> ביחידה 6: עוברים על כל התאים, מחשבים את g בתא, ומשקללים בהסתברות של התא.</p>
+  </div>
+  <div class="box ex"><span class="lab">𝔼(XY) בשלושה מטבעות</span>
+    <p>בשורה <m>X = 0</m> המכפלה XY היא תמיד 0. בשורה <m>X = 1</m>: <m>XY = Y</m>.</p>
+    <p class="mb">𝔼(XY) = 1·1·⅛ + 1·2·2/8 + 1·3·⅛ = 8/8 = 1</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>באופן כללי <m>𝔼(XY) ≠ 𝔼(X)·𝔼(Y)</m>. כאן <m>𝔼(X)𝔼(Y) = ½ · 1.5 = 0.75 ≠ 1</m>. השוויון מתקיים כשהם ב״ת, וההפרש ביניהם הוא בדיוק השונות המשותפת.</p>
+  </div>
+  <div class="try">
+    <p class="tq">טבלה: <m>p(0,0) = 0.1</m>, <m>p(0,1) = 0.3</m>, <m>p(1,0) = 0.2</m>, <m>p(1,1) = 0.4</m>. מה <m>𝔼(XY)</m>?</p>
+    <div class="tops">
+      <button data-ok><m>0.4</m></button>
+      <button data-fb="זה 𝔼(X)·𝔼(Y) = 0.6·0.7. צריך לשקלל את המכפלה בכל תא."><m>0.42</m></button>
+      <button data-fb="זה 𝔼(X) + 𝔼(Y) = 0.6 + 0.7, סכום ולא מכפלה."><m>1.3</m></button>
+    </div>
+    <div class="twhy" hidden><span>רק בתא <m>(1,1)</m> המכפלה לא 0: <m>1·1·0.4 = 0.4</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="שונות משותפת: האם הם זזים יחד">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>כש־X מעל התוחלת שלו, האם Y נוטה להיות מעל התוחלת שלו? אם כן, המכפלה <m>(X − μ_X)(Y − μ_Y)</m> בדרך כלל חיובית. השונות המשותפת היא הממוצע של המכפלה הזו.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">Cov(X, Y) = 𝔼[(X − 𝔼X)(Y − 𝔼Y)] = 𝔼(XY) − 𝔼(X)·𝔼(Y)</p>
+    <p><m>Cov &gt; 0</m>: נוטים לזוז באותו כיוון. <m>Cov &lt; 0</m>: בכיוונים הפוכים. <m>Cov = 0</m>: ״בלתי מתואמים״.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p><m>Cov(X, Y) = 1 − ½ · 1.5 = ¼</m>. חיובית: עץ בהטלה הראשונה מעלה את סך העצים.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הנוסחה המקוצרת היא זו לשימוש בבחינה (כמו <m>V = 𝔼(X²) − μ²</m>). והמקרה הפרטי: <m>Cov(X, X) = V(X)</m>.</p>
+  </div>
+  <div class="fill" data-ans="-0.02">
+    <p class="tq">באותה טבלה (<m>0.1, 0.3 / 0.2, 0.4</m>): <m>𝔼(XY) = 0.4</m>, <m>𝔼(X) = 0.6</m>, <m>𝔼(Y) = 0.7</m>. מה <m>Cov(X, Y)</m>?</p>
+    <div class="twhy" hidden><span><m>0.4 − 0.6 · 0.7 = 0.4 − 0.42 = −0.02</m>. קשר שלילי חלש.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="תכונות השונות המשותפת">
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <ol class="steps">
+      <li><span><m>Cov(aX + b, Y) = a·Cov(X, Y)</m>: הזזה לא משנה, מכפיל יוצא החוצה.</span></li>
+      <li><span><m>Cov(X + Y, Z) = Cov(X, Z) + Cov(Y, Z)</m>: חיבוריות בכל אחד מהמקומות.</span></li>
+      <li><span>סימטריה: <m>Cov(X, Y) = Cov(Y, X)</m>.</span></li>
+      <li><span>אם X, Y ב״ת אז <m>𝔼(XY) = 𝔼(X)𝔼(Y)</m>, ולכן <m>Cov = 0</m>.</span></li>
+    </ol>
+  </div>
+  <div class="box ex"><span class="lab">הכיוון ההפוך לא נכון</span>
+    <p>X אחיד על <m>{−1, 0, 1}</m>, ו־<m>Y = X²</m>. Y נקבע לגמרי מ־X, ולכן הם תלויים. אבל <m>𝔼(XY) = 𝔼(X³) = 0</m> ו־<m>𝔼(X) = 0</m>, ולכן <m>Cov = 0</m>.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>״בלתי מתואמים״ ≠ ״בלתי תלויים״. ב״ת ⇒ בלתי מתואמים, אבל לא להפך. בשאלה ״האם תלויים? האם מתואמים?״ (מבחן לדוגמה 2ב) עונים על כל אחת בנפרד, עם חישוב.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>Cov(X, Y) = 3</m>. מה <m>Cov(2X + 5, −Y)</m>?</p>
+    <div class="tops">
+      <button data-fb="ה־5 לא משפיע, אבל המכפיל של Y הוא −1."><m>6</m></button>
+      <button data-ok><m>−6</m></button>
+      <button data-fb="ה־5 הוא הזזה, והזזה לא משנה שונות משותפת."><m>−1</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>2 · (−1) · 3 = −6</m>. המכפילים יוצאים משני הצדדים.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="שונות של סכום">
+  <div class="box def"><span class="lab">דף הנוסחאות</span>
+    <p class="mb">V(X ± Y) = V(X) + V(Y) ± 2·Cov(X, Y)</p>
+    <p>ובכלל: <m>V(aX + bY) = a²V(X) + b²V(Y) + 2ab·Cov(X, Y)</m>. ב״ת או בלתי מתואמים: האיבר האחרון נעלם (מה שהשתמשנו בו ביחידה 6).</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p><m>V(X) = ¼</m>, <m>V(Y) = 3·½·½ = ¾</m>, <m>Cov = ¼</m>. <m>V(X + Y) = ¼ + ¾ + 2·¼ = 1.5</m>.</p>
+    <p>בדיקה: <m>X + Y = 2X + R</m>, כש־R = עצים בשתי ההטלות האחרות, ב״ת ב־X: <m>4·¼ + ½ = 1.5</m> ✓.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p><m>V(X − Y)</m> הוא <m>V(X) <b>+</b> V(Y) − 2Cov</m>. השונויות תמיד מתחברות, כי <m>(−1)² = 1</m>. רק סימן ה־Cov מתחלף.</p>
+  </div>
+  <div class="box ex"><span class="lab">״אותו משתנה״ מול ״ב״ת״ (הרעיון של חוברת פרק 9 שאלה 8)</span>
+    <p>יבול דונם: תוחלת 3 טון, שונות 2. שדה של 5 דונם.</p>
+    <p><b>אם היבול של כל דונם ב״ת:</b> <m>V(X₁ + ⋯ + X₅) = 5 · 2 = 10</m>.</p>
+    <p><b>אם כל הדונמים זהים (אותו X):</b> <m>V(5X) = 25 · 2 = 50</m>.</p>
+    <p>בשני המקרים התוחלת 15. ההבדל הוא בשונויות המשותפות בין הדונמים.</p>
+  </div>
+  <div class="fill" data-ans="15">
+    <p class="tq"><m>V(X) = 4</m>, <m>V(Y) = 3</m>, <m>Cov(X, Y) = 1</m>. מה <m>V(2X − Y)</m>?</p>
+    <div class="twhy" hidden><span><m>a = 2</m>, <m>b = −1</m>: <m>4·4 + 1·3 + 2·2·(−1)·1 = 16 + 3 − 4 = 15</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="מקדם המתאם">
+  <div class="part intu"><span class="pl">אינטואיציה</span>
+    <p>הגודל של Cov תלוי ביחידות: אם מודדים בשקלים במקום באלפי שקלים, Cov גדל פי 1,000. רוצים מדד <b>בלי יחידות</b> לחוזק הקשר.</p>
+  </div>
+  <div class="box def"><span class="lab">הגדרה · דף הנוסחאות</span>
+    <p class="mb">ρ(X, Y) = Cov(X, Y) / (σ(X) · σ(Y)), &nbsp;&nbsp; −1 ≤ ρ ≤ 1</p>
+    <p><m>ρ = ±1</m> רק כשיש קשר לינארי מדויק <m>Y = aX + b</m>. <m>ρ</m> מודד קשר <b>לינארי</b> בלבד.</p>
+  </div>
+  <div class="box ex"><span class="lab">שלושה מטבעות</span>
+    <p><m>ρ = ¼ / (½ · √3/2) = 1/√3 ≈ 0.577</m>.</p>
+  </div>
+  <div class="box def"><span class="lab">שינוי יחידות</span>
+    <p class="mb">ρ(aX + b, cY + d) = sign(a·c) · ρ(X, Y)</p>
+    <p>המכפילים מתבטלים בין המונה למכנה. רק <b>הסימן</b> שלהם יכול להשפיע.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>מבחן לדוגמה, 4א: נתון <m>ρ(3X, 5Y) = −0.25</m>. התשובה <m>ρ(X, Y) = −0.25</m>, בלי לחלק ב־15. כש־a ו־c חיוביים, המתאם לא משתנה.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>ρ(X, Y) = 0.6</m>. מה <m>ρ(−2X + 1, 3Y)</m>?</p>
+    <div class="tops">
+      <button data-fb="המכפילים מתבטלים. רק הסימן נשאר."><m>−3.6</m></button>
+      <button data-fb="הסימן של −2 הופך את הכיוון."><m>0.6</m></button>
+      <button data-ok><m>−0.6</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>sign(−2 · 3) = −1</m>, ולכן <m>−0.6</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="האם ייתכן? (מבחן לדוגמה, 4ב)">
+  <div class="box def"><span class="lab">הכלי</span>
+    <p>מ־<m>|ρ| ≤ 1</m>: <m>|Cov(X, Y)| ≤ σ(X) · σ(Y)</m>. וגם: כל שונות, כולל <m>V(X + Y)</m>, חייבת להיות <m>≥ 0</m>.</p>
+  </div>
+  <div class="box ex"><span class="lab">השאלה</span>
+    <p>נתון <m>V(X) = 17</m>, <m>Cov(X, Y) = −10</m>. האם ייתכן <m>V(Y) = 1</m>?</p>
+    <p><m>σ(X)σ(Y) = √17 · 1 ≈ 4.12</m>, אבל <m>|Cov| = 10 &gt; 4.12</m>. לכן <m>|ρ| ≈ 2.43 &gt; 1</m>: <b>לא ייתכן</b>.</p>
+    <p>דרך הרמז (שונות של סכום): <m>V(X + Y) = 17 + 1 − 20 = −2 &lt; 0</m>. סתירה.</p>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>תשובה בלי נימוק לא מתקבלת. כותבים את החישוב שמראה את הסתירה, ואת הכלל שהוא סותר.</p>
+  </div>
+  <div class="try">
+    <p class="tq"><m>V(X) = 4</m>, <m>V(Y) = 9</m>. איזה ערך של <m>Cov(X, Y)</m> בלתי אפשרי?</p>
+    <div class="tops">
+      <button data-fb="|−5| ≤ 2·3 = 6. אפשרי."><m>−5</m></button>
+      <button data-ok><m>7</m></button>
+      <button data-fb="6 = σσ בדיוק, כלומר ρ = 1. אפשרי (קשר לינארי מדויק)."><m>6</m></button>
+    </div>
+    <div class="twhy" hidden><span><m>σ(X)σ(Y) = 2 · 3 = 6</m>, ו־<m>7 &gt; 6</m>.</span></div>
+  </div>
+</section>
+
+<section class="step" data-t="סיכום: מסלול לשאלת התפלגות משותפת">
+  <div class="box def"><span class="lab">הסדר שבו עונים בבחינה</span>
+    <ol class="steps">
+      <li><span><b>תומכים:</b> איזה ערכים X ו־Y יכולים לקבל (יחידה 5).</span></li>
+      <li><span><b>טבלה:</b> לכל תא, איזה תוצאות של הניסוי נותנות אותו; תאים בלתי אפשריים = 0. בדיקה: סכום הכל 1.</span></li>
+      <li><span><b>שוליים:</b> סכומי שורות ועמודות.</span></li>
+      <li><span><b>תלות:</b> תא אחד שבו המכפלה נכשלת (תא 0 הוא הקל ביותר).</span></li>
+      <li><span><b>מתאם:</b> <m>𝔼(X)</m>, <m>𝔼(Y)</m>, <m>𝔼(XY)</m> ← <m>Cov</m>. אם <m>Cov ≠ 0</m>: מתואמים.</span></li>
+      <li><span><b>מותנה:</b> שורה אחת חלקי סכומה, ואז תוחלת רגילה.</span></li>
+    </ol>
+  </div>
+  <div class="box trap"><span class="lab">מלכודת</span>
+    <p>הניסוח בשאלה ״בהינתן ש...״ קובע איזו <b>שורה</b> (או עמודה) לוקחים. לפני שמחשבים: לסמן אותה בטבלה.</p>
+  </div>
+  <details class="think"><summary>חשוב: במבחן לדוגמה (שאלה 2, אלה והרופאה), למה X ו־Y תלויים? (רק הרעיון)</summary>
+    <p>אם התור הוקדם ליום 3 (<m>X = 3</m>), אלה בהכרח הייתה חולה 3 ימים, ולכן <m>Pr(X = 3, Y = 0) = 0</m>, אבל לשני המאורעות לבד יש הסתברות חיובית. תא 0 עם שוליים חיוביים. השאלה כולה פתורה צעד אחר צעד ב<a href="#build">בעיות הבחינה</a>.</p>
+  </details>
+</section>
+</template>
+
 <!-- ================= SHEET ================= -->
 <template id="sheet-tpl">
   <div class="col stack" style="margin:0;max-width:none">
@@ -2303,8 +2917,8 @@ const UNITS = [
   {n:4, w:4, t:'הסתברות מותנית', s:'Pr(A|B), כלל הכפל, הסתברות שלמה, בייס', lab:'tree', ready:true},
   {n:5, w:5, t:'אי־תלות ומשתנה מקרי', s:'מאורעות ב״ת, X: Ω → ℝ, תומך, p(k), פונקציית ההתפלגות המצטברת', lab:'dist', ready:true, weak:true},
   {n:6, w:6, t:'תוחלת ושונות', s:'𝔼(X), לינאריות, 𝔼(g(X)), V(X), σ(X), V(bX+a)', lab:'dist', ready:true, weak:true},
-  {n:7, w:7, t:'התפלגויות בדידות מיוחדות', s:'ברנולי, אחידה, בינומית, גיאומטרית, פואסון', lab:'dist', ready:false},
-  {n:8, w:8, t:'התפלגות משותפת', s:'טבלה משותפת, שוליות, מותנות, Cov, ρ, משתנים ב״ת', lab:'joint', ready:false},
+  {n:7, w:7, t:'התפלגויות בדידות מיוחדות', s:'ברנולי, אחידה, בינומית, גיאומטרית, פואסון', lab:'fam', ready:true},
+  {n:8, w:8, t:'התפלגות משותפת', s:'טבלה משותפת, שוליות, מותנות, Cov, ρ, משתנים ב״ת', lab:'joint', ready:true},
   {n:9, w:9, t:'משתנה מקרי רציף', s:'פונקציית צפיפות, F, תוחלת ושונות, אחידה רציפה', lab:null, ready:false},
   {n:10, w:10, t:'נורמלית ומעריכית', s:'Z, טבלת Φ, אחוזונים, סכום של נורמליים, Exp(λ)', lab:'norm', ready:false}
 ];
@@ -2884,6 +3498,170 @@ PROBS.push(
     w:'<m>𝔼(X²) = 6</m>, <m>V(X) = 6 − 1² = 5</m>, ו־<m>σ = √5</m>.'}
   ]}
 );
+QN.push(
+ // ---------- unit 7 · special discrete distributions
+ {id:'u7q1',u:7,q:'מטילים מטבע הוגן 8 פעמים. מה ההסתברות לבדיוק 3 עצים?',a:2,o:[
+   ['<m>(½)⁸</m>','זו ההסתברות של סדרה מסוימת אחת. חסר <m>C(8,3)</m>.'],['<m>3/8</m>','זו לא הסתברות של בינומית.'],
+   ['<m>C(8,3)·(½)⁸ = 56/256 ≈ 0.219</m>','נכון: <m>Bin(8, ½)</m>.'],['<m>C(8,3)·(½)³</m>','חסרות 5 ההטלות של פלי: <m>(½)⁵</m>.']],
+  e:'<m>p(k) = C(n,k)pᵏ(1−p)ⁿ⁻ᵏ</m> עם <m>n = 8</m>, <m>k = 3</m>, <m>p = ½</m>.'},
+ {id:'u7q2',u:7,q:'<m>X ~ Bin(20, 0.3)</m>. מה <m>𝔼(X)</m> ו־<m>V(X)</m>?',a:0,o:[
+   ['<m>6</m> ו־<m>4.2</m>','נכון: <m>np = 6</m>, <m>np(1−p) = 6·0.7</m>.'],['<m>6</m> ו־<m>6</m>','שונות שווה לתוחלת זה פואסון, לא בינומית.'],
+   ['<m>6</m> ו־<m>1.8</m>','זה <m>np·p</m>. צריך <m>np(1−p)</m>.'],['<m>14</m> ו־<m>4.2</m>','זו התוחלת של מספר הכישלונות.']],
+  e:'בדף הנוסחאות: <m>np</m> ו־<m>np(1−p)</m>.'},
+ {id:'u7q3',u:7,q:'מוציאים 4 קלפים <b>בלי החזרה</b> מחפיסה, וסופרים מלכים. האם זה <m>Bin(4, 1/13)</m>?',a:3,o:[
+   ['כן, יש 4 ניסיונות','מספר קבוע של ניסיונות זה רק תנאי אחד.'],['כן, כל קלף מלך בהסתברות 1/13','ההסתברות השולית אכן 1/13, אבל הניסיונות תלויים.'],
+   ['רק אם המלך הראשון יוצא בראשונה','אין קשר לסדר.'],['לא: בלי החזרה הניסיונות תלויים','נכון. סופרים עם <m>C(4,k)C(48,4−k)/C(52,4)</m> (יחידה 3).']],
+  e:'בינומית דורשת אי־תלות. בלי החזרה אין אי־תלות.'},
+ {id:'u7q4',u:7,q:'מטילים קובייה עד שיוצא 6. מה תוחלת מספר ההטלות?',a:1,o:[
+   ['<m>3.5</m>','זו התוחלת של תוצאת הטלה אחת.'],['<m>6</m>','נכון: <m>G(⅙)</m>, תוחלת <m>1/p</m>.'],['<m>5</m>','זו תוחלת מספר הכישלונות <b>לפני</b> ה־6.'],['<m>30</m>','זו השונות <m>(1−p)/p² = (5/6)·36</m>.']],
+  e:'<m>𝔼 = 1/p = 6</m>.'},
+ {id:'u7q5',u:7,q:'<m>X ~ G(0.2)</m>. מה <m>Pr(X &gt; 5)</m>?',a:0,o:[
+   ['<m>0.8⁵ ≈ 0.328</m>','נכון: 5 הכישלונות הראשונים.'],['<m>0.8⁴ · 0.2</m>','זה <m>Pr(X = 5)</m>.'],['<m>1 − 0.8⁵</m>','זה <m>Pr(X ≤ 5)</m>.'],['<m>0.2⁵</m>','זה 5 הצלחות ברצף.']],
+  e:'<m>Pr(X &gt; k) = (1−p)ᵏ</m>.'},
+ {id:'u7q6',u:7,q:'מספר הלקוחות בשעה <m>~ Pois(4)</m>. מה <m>Pr(X = 0)</m>?',a:2,o:[
+   ['<m>0</m>','בפואסון לכל ערך שלם אי־שלילי יש הסתברות חיובית.'],['<m>e^(−4)·4</m>','זה <m>Pr(X = 1)</m>.'],['<m>e^(−4) ≈ 0.018</m>','נכון: <m>λ⁰/0! = 1</m>.'],['<m>1/4</m>','זו לא הנוסחה.']],
+  e:'<m>p(0) = e^(−λ)</m>.'},
+ {id:'u7q7',u:7,q:'למוקד מגיעות בממוצע 12 שיחות בשעה. מה ההתפלגות של מספר השיחות ב־15 דקות?',a:1,o:[
+   ['<m>Pois(12)</m>','זה לשעה שלמה. השאלה על רבע שעה.'],['<m>Pois(3)</m>','נכון: <m>12 · ¼ = 3</m>.'],['<m>Pois(48)</m>','כפלת במקום לחלק.'],['<m>Bin(15, 12/60)</m>','אין כאן ניסיונות נפרדים. זה קצב בזמן.']],
+  e:'בפרק זמן באורך t: <m>Pois(λt)</m>.'},
+ {id:'u7q8',u:7,q:'לאיזו משפחה <m>𝔼(X) = V(X)</m> תמיד?',a:3,o:[
+   ['בינומית','<m>np(1−p) &lt; np</m> תמיד (כש־<m>0 &lt; p</m>).'],['גיאומטרית','<m>(1−p)/p² ≠ 1/p</m> באופן כללי.'],['אחידה בדידה','לא, למשל קובייה: 3.5 מול 2.92.'],['פואסון','נכון: שתיהן λ.']],
+  e:'בפואסון <m>𝔼 = V = λ</m>. בדיקה מהירה לזיהוי בשאלות ״איזו התפלגות?״.'},
+ {id:'u7q9',u:7,q:'רולטה הוגנת עם המספרים 0 עד 9. מה <m>𝔼(X)</m>?',a:0,o:[
+   ['<m>4.5</m>','נכון: <m>(0 + 9)/2</m>.'],['<m>5</m>','זה <m>10/2</m>: מספר הערכים חלקי 2, לא הממוצע שלהם.'],['<m>5.5</m>','זה <m>U[1,10]</m>.'],['<m>8.25</m>','זו השונות: <m>(10² − 1)/12</m>.']],
+  e:'<m>U[a,b]</m>: <m>𝔼 = (a+b)/2</m>.'},
+ {id:'u7q10',u:7,q:'אחוז הפגומים בייצור הוא 0.2%. בודקים 1,500 מוצרים. בקירוב, מה ההסתברות שאין אף פגום?',a:2,o:[
+   ['<m>e^(−0.002)</m>','<m>λ</m> הוא <m>np</m>, לא p.'],['<m>0.998</m>','זה לגבי מוצר אחד.'],['<m>e^(−3) ≈ 0.050</m>','נכון: <m>λ = 1500 · 0.002 = 3</m>.'],['<m>1 − e^(−3)</m>','זה ״לפחות אחד פגום״.']],
+  e:'n גדול, p קטן: <m>Bin(n,p) ≈ Pois(np)</m>.'},
+
+ // ---------- unit 8 · joint distributions, covariance, correlation
+ {id:'u8q1',u:8,q:'בטבלה משותפת <m>p(0,0) = 0.2</m>, <m>p(0,1) = 0.1</m>, <m>p(1,0) = 0.3</m>, <m>p(1,1) = 0.4</m>. מה <m>Pr(X = 1)</m>?',a:1,o:[
+   ['<m>0.4</m>','זה תא אחד. צריך את כל השורה.'],['<m>0.7</m>','נכון: <m>0.3 + 0.4</m>.'],['<m>0.5</m>','זו העמודה <m>Y = 1</m>.'],['<m>0.12</m>','זו לא שולית.']],
+  e:'שולית של X: סכום השורה.'},
+ {id:'u8q2',u:8,q:'באותה טבלה, מה <m>Pr(Y = 1 | X = 1)</m>?',a:3,o:[
+   ['<m>0.4</m>','זו ההסתברות המשותפת. צריך לחלק בסכום השורה.'],['<m>0.8</m>','חילקת בעמודה <m>Y = 1</m>, כלומר זה <m>Pr(X=1|Y=1)</m>.'],['<m>0.5</m>','זו השולית של Y.'],['<m>4/7 ≈ 0.571</m>','נכון: <m>0.4 / 0.7</m>.']],
+  e:'בהינתן X = 1: לוקחים את השורה ומחלקים בסכומה.'},
+ {id:'u8q3',u:8,q:'באותה טבלה, האם X ו־Y בלתי תלויים?',a:0,o:[
+   ['לא: <m>p(0,0) = 0.2</m>, אבל <m>0.3 · 0.5 = 0.15</m>','נכון. תא אחד מספיק.'],['כן: כל התאים חיוביים','תאים חיוביים לא מבטיחים אי־תלות.'],['כן: סכום הטבלה 1','זה נכון לכל טבלה.'],['אי אפשר לדעת בלי Cov','אפשר: בודקים מכפלה בתא.']],
+  e:'אי־תלות: <m>p(k,l) = p_X(k)p_Y(l)</m> בכל התאים.'},
+ {id:'u8q4',u:8,q:'<m>𝔼(X) = 2</m>, <m>𝔼(Y) = 3</m>, <m>𝔼(XY) = 5</m>. מה <m>Cov(X, Y)</m>?',a:2,o:[
+   ['<m>5</m>','זה <m>𝔼(XY)</m> בלבד.'],['<m>11</m>','זה <m>5 + 6</m>. צריך להחסיר.'],['<m>−1</m>','נכון: <m>5 − 6</m>.'],['<m>0</m>','לא נתון שהם ב״ת.']],
+  e:'<m>Cov = 𝔼(XY) − 𝔼(X)𝔼(Y)</m>.'},
+ {id:'u8q5',u:8,q:'<m>Cov(X, Y) = 0</m>. מה בהכרח נכון?',a:1,o:[
+   ['X ו־Y ב״ת','לא בהכרח: <m>Y = X²</m> עם X סימטרי סביב 0.'],['<m>V(X + Y) = V(X) + V(Y)</m>','נכון: האיבר <m>2Cov</m> מתאפס.'],['<m>𝔼(XY) = 0</m>','<m>𝔼(XY) = 𝔼(X)𝔼(Y)</m>, וזה לא בהכרח 0.'],['<m>ρ = 1</m>','<m>ρ = 0</m>.']],
+  e:'בלתי מתואמים ⇒ השונות מתחברת. אבל לא ⇒ ב״ת.'},
+ {id:'u8q6',u:8,q:'<m>V(X) = 4</m>, <m>V(Y) = 1</m>, <m>Cov(X, Y) = 1.5</m>. מה <m>V(X − Y)</m>?',a:3,o:[
+   ['<m>3</m>','<m>V(X) − V(Y)</m>: שונויות לא מחסירים.'],['<m>8</m>','זה <m>V(X + Y)</m>.'],['<m>6.5</m>','חסר <m>−2Cov</m>: זה <m>5 + 1.5</m>.'],['<m>2</m>','נכון: <m>4 + 1 − 2·1.5</m>.']],
+  e:'<m>V(X − Y) = V(X) + V(Y) − 2Cov</m>.'},
+ {id:'u8q7',u:8,q:'<m>ρ(X, Y) = 0.4</m>. מה <m>ρ(10X − 3, 2Y + 7)</m>?',a:0,o:[
+   ['<m>0.4</m>','נכון: שני המכפילים חיוביים.'],['<m>8</m>','המכפילים מתבטלים במקדם המתאם.'],['<m>−0.4</m>','הסימן מתחלף רק כשמכפילים במספר שלילי. כאן 10 ו־2 חיוביים.'],['<m>0</m>','הזזה ומתיחה לא מבטלות את הקשר. רק המכפילים מתבטלים.']],
+  e:'<m>ρ(aX+b, cY+d) = sign(ac)·ρ</m>.'},
+ {id:'u8q8',u:8,q:'<m>V(X) = 9</m>, <m>V(Y) = 4</m>. איזה ערך של <m>Cov(X, Y)</m> אפשרי?',a:2,o:[
+   ['<m>7</m>','<m>|Cov| ≤ 3·2 = 6</m>.'],['<m>−6.5</m>','<m>6.5 &gt; 6</m>.'],['<m>−4</m>','נכון: <m>|−4| ≤ 6</m>, כלומר <m>ρ = −⅔</m>.'],['<m>36</m>','זה <m>V(X)V(Y)</m>. החסם הוא <m>σσ</m>, לא מכפלת השונויות.']],
+  e:'<m>|Cov| ≤ σ(X)σ(Y)</m>.'},
+ {id:'u8q9',u:8,q:'X ו־Y ב״ת עם <m>V(X) = V(Y) = 2</m>. מה <m>Cov(X + Y, X − Y)</m>?',a:1,o:[
+   ['<m>4</m>','זה <m>V(X) + V(Y)</m>.'],['<m>0</m>','נכון: <m>V(X) − Cov + Cov − V(Y) = 2 − 2</m>.'],['<m>2</m>','פתח לפי חיבוריות: ארבעה איברים.'],['<m>−4</m>','<m>Cov(X,X) = +V(X)</m>. רק <m>Cov(Y,−Y) = −V(Y)</m> שלילי, והאיברים המעורבים 0 (ב״ת).']],
+  e:'פותחים כמו סוגריים: <m>Cov(X,X) − Cov(X,Y) + Cov(Y,X) − Cov(Y,Y)</m>.'},
+ {id:'u8q10',u:8,q:'יבול של דונם: <m>V = 3</m>. שדה של 4 דונם. מה שונות היבול הכולל אם היבול של כל דונם <b>ב״ת</b>?',a:2,o:[
+   ['<m>48</m>','זה <m>V(4X)</m>: כאילו כל הדונמים <b>זהים</b>.'],['<m>3</m>','יש 4 דונמים, לא אחד.'],['<m>12</m>','נכון: <m>4 · 3</m>.'],['<m>6</m>','זה <m>√4·3</m>. השונויות מתחברות.']],
+  e:'סכום של ב״ת: <m>V(X₁+⋯+X₄) = 4V</m>. אותו משתנה: <m>V(4X) = 16V</m>.'}
+);
+
+PROBS.push(
+ {id:'p7a', u:7, src:'מבחן לדוגמה · שאלה 2ד (בלי התלות בשאר השאלה)', title:'כמה שבועות טובים בחורף',
+  s:'בכל יום אלה חולה בהסתברות 0.25, באופן ב״ת. שבוע (ימים א׳–ה׳) נקרא ״טוב״ אם אלה חולה בו לכל היותר יומיים. בחורף יש 12 שבועות, ב״ת זה בזה. (א) מה תוחלת מספר השבועות הטובים? (ב) מה ההסתברות לפחות ל־10 שבועות טובים?',
+  steps:[
+   {q:'מה ההתפלגות של מספר ימי המחלה בשבוע אחד?', o:[
+     ['<m>Bin(5, 0.25)</m>',1,'נכון: 5 ימים קבועים, כל יום חולה או לא, אותה הסתברות, ב״ת.'],
+     ['<m>G(0.25)</m>',0,'לא מחכים ליום חולה הראשון. סופרים ימים מתוך 5.'],
+     ['<m>Pois(0.25)</m>',0,'יש מספר קבוע של ימים, ולכן בינומית.']],
+    w:'S = ימי מחלה בשבוע, <m>S ~ Bin(5, 0.25)</m>. (הנחה: השבוע הוא ימים א׳–ה׳, כמו בשאלה.)'},
+   {q:'מה q, הסיכוי ששבוע טוב?', o:[
+     ['<m>Pr(S ≤ 2) = Σ_{k=0}^{2} C(5,k)·0.25ᵏ·0.75⁵⁻ᵏ ≈ 0.897</m>',1,'נכון: <m>0.237 + 0.396 + 0.264</m>.'],
+     ['<m>Pr(S = 2) ≈ 0.264</m>',0,'״לכל היותר יומיים״ כולל גם 0 ו־1.'],
+     ['<m>1 − 0.25²</m>',0,'זו לא ההסתברות ל״לכל היותר 2 מתוך 5״.']],
+    w:'<m>q = Pr(S ≤ 2) ≈ 0.8965</m>.'},
+   {q:'(א) מה ההתפלגות של מספר השבועות הטובים W, ומה תוחלתו?', o:[
+     ['<m>W ~ Bin(12, q)</m>, <m>𝔼(W) = 12q ≈ 10.76</m>',1,'נכון: 12 שבועות ב״ת, כל אחד טוב בהסתברות q.'],
+     ['<m>W ~ Bin(12, 0.25)</m>',0,'0.25 הוא הסיכוי ליום חולה, לא לשבוע טוב.'],
+     ['<m>𝔼(W) = 12 · 2</m>',0,'2 הוא סף ימי המחלה, לא הסתברות.']],
+    w:'<m>W ~ Bin(12, 0.8965)</m>, <m>𝔼(W) ≈ 10.76</m>.'},
+   {q:'(ב) איך מחשבים <m>Pr(W ≥ 10)</m>?', o:[
+     ['<m>Σ_{k=10}^{12} C(12,k)·qᵏ·(1−q)¹²⁻ᵏ ≈ 0.880</m>',1,'נכון: שלושה איברים, 10, 11 ו־12.'],
+     ['<m>1 − Pr(W ≤ 10)</m>',0,'זה <m>Pr(W &gt; 10)</m>, בלי 10.'],
+     ['<m>C(12,10)·q¹⁰·(1−q)²</m>',0,'זה רק <m>Pr(W = 10)</m>.']],
+    w:'<m>Pr(W ≥ 10) ≈ 0.880</m>. שתי שכבות של בינומית: ימים בתוך שבוע, ושבועות בתוך חורף.'}
+  ]},
+ {id:'p7b', u:7, src:'בסגנון חוברת פרק 12', title:'פואסון: מוקד שירות',
+  s:'למוקד מגיעות בממוצע 6 שיחות בשעה, לפי פואסון. (א) מה ההסתברות שב־20 דקות לא תגיע שיחה? (ב) מה ההסתברות שבשעה יגיעו לפחות 3 שיחות? (ג) המוקד מטפל לכל היותר ב־2 שיחות ב־20 דקות. מה הסיכוי שלא יעמוד בעומס?',
+  steps:[
+   {q:'(א) מה הפרמטר ל־20 דקות?', o:[['<m>λ = 2</m>',1,'נכון: 20 דקות הן שליש שעה, <m>6 · ⅓</m>.'],['<m>λ = 6</m>',0,'זה לשעה שלמה.'],['<m>λ = 20</m>',0,'20 הוא משך הזמן בדקות, לא הממוצע.']],
+    w:'ב־20 דקות: <m>Pois(2)</m>, ולכן <m>Pr(0) = e^(−2) ≈ 0.135</m>.'},
+   {q:'(ב) איך מחשבים ״לפחות 3״ בשעה?', o:[
+     ['<m>1 − e^(−6)(1 + 6 + 36/2) ≈ 0.938</m>',1,'נכון: משלים של 0, 1, 2.'],
+     ['<m>e^(−6)·6³/3!</m>',0,'זה בדיוק 3.'],
+     ['<m>1 − e^(−6)(1 + 6)</m>',0,'חסר <m>Pr(X = 2)</m>.']],
+    w:'<m>Pr(X ≥ 3) = 1 − e^(−6)(1 + 6 + 18) = 1 − 25e^(−6) ≈ 0.938</m>.'},
+   {q:'(ג) ״לא יעמוד בעומס״ זה איזה מאורע?', o:[
+     ['<m>Pr(X ≥ 3)</m> עם <m>λ = 2</m>: <m>1 − e^(−2)(1 + 2 + 2) ≈ 0.323</m>',1,'נכון: יותר מ־2 שיחות ב־20 דקות.'],
+     ['<m>Pr(X ≥ 2)</m>',0,'ב־2 שיחות הוא עדיין מטפל.'],
+     ['<m>Pr(X ≥ 3)</m> עם <m>λ = 6</m>',0,'השאלה על 20 דקות, לא על שעה.']],
+    w:'<m>1 − 5e^(−2) ≈ 0.323</m>.'}
+  ]},
+ {id:'p8a', u:8, src:'מבחן לדוגמה · שאלה 2', title:'אלה והרופאה: טבלה משותפת, תלות ומתאם',
+  s:'אלה חולה בכל יום בהסתברות 0.25, באופן ב״ת. יש לה תור קבוע ביום ה׳. אם היא חולה בשלושה ימים שונים לפני יום ה׳, האב מקדים את התור ליום המחלה השלישי. X = מספר הימים עד הביקור (מיום א׳, כולל). Y = מספר ימי המחלה עד הביקור (כולל יום הביקור, אם חולה בו). (א) רשמו את ההתפלגות המשותפת. (ב) האם X, Y תלויים? מתואמים? (ג) בהינתן שהתור לא הוקדם, מה תוחלת ימי המחלה?',
+  steps:[
+   {q:'מה הערכים האפשריים של X?', o:[
+     ['<m>{3, 4, 5}</m>',1,'נכון: הקדמה אפשרית ליום 3 (חולה א׳, ב׳, ג׳) או ליום 4. אחרת יום ה׳.'],
+     ['<m>{1, …, 5}</m>',0,'אי אפשר להגיע ל־3 ימי מחלה לפני היום השלישי.'],
+     ['<m>{5}</m>',0,'התור יכול להיות מוקדם.']],
+    w:'<m>Supp(X) = {3, 4, 5}</m>. אם <m>X &lt; 5</m> אז בהכרח <m>Y = 3</m>.'},
+   {q:'מה <m>Pr(X = 3, Y = 3)</m> ו־<m>Pr(X = 4, Y = 3)</m>?', o:[
+     ['<m>0.25³ = 1/64</m>, ו־<m>C(3,2)·0.25²·0.75·0.25 = 9/256</m>',1,'נכון: ביום 4 צריך בדיוק 2 מתוך 3 הימים הראשונים, ואז מחלה ביום 4.'],
+     ['<m>0.25³</m> לשניהם',0,'ליום 4 צריך גם בחירה של אילו 2 מ־3 הימים הראשונים, וגם יום בריא אחד.'],
+     ['<m>C(4,3)·0.25³·0.75</m> ל־<m>X = 4</m>',0,'זה כולל גם את המקרה שהשלישי היה ביום 3. היום ה־4 חייב להיות יום המחלה השלישי.']],
+    w:'<m>p(3,3) = 1/64 ≈ 0.0156</m>, <m>p(4,3) = 9/256 ≈ 0.0352</m>.'},
+   {q:'איך מוצאים את השורה <m>X = 5</m>?', o:[
+     ['S = ימי מחלה בימים א׳–ד׳ (לכל היותר 2), ועוד מחלה ביום ה׳ (ב״ת): <m>Y = S + I₅</m>',1,'נכון. <m>Pr(S=0,1,2) = 81, 108, 54</m> חלקי 256.'],
+     ['<m>Y ~ Bin(5, 0.25)</m>',0,'אז היו אפשריים 3 ימים לפני יום ה׳, אבל אז התור היה מוקדם.'],
+     ['<m>Y = S</m>',0,'הביקור ביום ה׳ נספר אם היא חולה בו.']],
+    w:'<m>p(5,0) = 243/1024 ≈ 0.237</m>, <m>p(5,1) = 405/1024 ≈ 0.396</m>, <m>p(5,2) = 135/512 ≈ 0.264</m>, <m>p(5,3) = 27/512 ≈ 0.053</m>. כל השאר 0. סכום: 1 ✓.'},
+   {q:'(ב) האם X ו־Y תלויים?', o:[
+     ['כן: <m>p(3,0) = 0</m>, אבל <m>Pr(X=3)·Pr(Y=0) &gt; 0</m>',1,'נכון: תא 0 עם שוליים חיוביים.'],
+     ['לא: ימי המחלה ב״ת',0,'הימים ב״ת זה בזה, אבל X ו־Y שניהם נקבעים מאותם ימים.'],
+     ['אי אפשר לדעת בלי Cov',0,'תלות נבדקת בטבלה.']],
+    w:'תלויים.'},
+   {q:'ומתואמים? (צריך <m>Cov</m>)', o:[
+     ['<m>𝔼(X) ≈ 4.934</m>, <m>𝔼(Y) ≈ 1.233</m>, <m>𝔼(XY) ≈ 5.968</m>, ולכן <m>Cov ≈ −0.117 ≠ 0</m>: מתואמים (שלילית)',1,'נכון. הגיוני: הקדמה (X קטן) באה עם Y = 3, גדול.'],
+     ['תלויים ⇒ בהכרח מתואמים',0,'לא נכון באופן כללי. צריך לחשב.'],
+     ['<m>Cov = 0</m> כי הימים ב״ת',0,'החישוב נותן ערך שלילי.']],
+    w:'<m>Cov(X,Y) = 𝔼(XY) − 𝔼(X)𝔼(Y) ≈ −0.117</m>. מתואמים.'},
+   {q:'(ג) מה <m>𝔼(Y | X = 5)</m>?', o:[
+     ['השורה <m>X = 5</m> חלקי <m>Pr(X=5) = 243/256</m>, ואז תוחלת: <m>41/36 ≈ 1.139</m>',1,'נכון. גם: <m>𝔼(S | S ≤ 2) + 0.25 = 216/243 + 0.25</m>.'],
+     ['<m>𝔼(Y) ≈ 1.233</m>',0,'זו התוחלת בלי התנאי.'],
+     ['<m>5 · 0.25 = 1.25</m>',0,'בהינתן שלא הוקדם, לא ייתכנו 3 ימי מחלה בא׳–ד׳, ולכן התוחלת קטנה יותר.']],
+    w:'<m>𝔼(Y | X = 5) = 41/36 ≈ 1.139</m>.'}
+  ]},
+ {id:'p8b', u:8, src:'מבחן לדוגמה · שאלה 4א–ב', title:'מקדם מתאם: יחידות ו״האם ייתכן״',
+  s:'(א) נתון <m>ρ(3X, 5Y) = −0.25</m>. חשבו את <m>ρ(X, Y)</m>. (ב) נתון <m>V(X) = 17</m>, <m>Cov(X, Y) = −10</m>. האם ייתכן ש־<m>V(Y) = 1</m>?',
+  steps:[
+   {q:'(א) מה הקשר בין <m>ρ(3X, 5Y)</m> ל־<m>ρ(X, Y)</m>?', o:[
+     ['שווים: <m>Cov(3X,5Y) = 15Cov</m> ו־<m>σ(3X)σ(5Y) = 15σσ</m>',1,'נכון: 15 מתבטל.'],
+     ['<m>ρ(3X,5Y) = 15ρ(X,Y)</m>',0,'המכנה גדל גם הוא פי 15.'],
+     ['<m>ρ(3X,5Y) = 225ρ(X,Y)</m>',0,'225 שייך לשונות של מכפלה, לא למתאם.']],
+    w:'<m>ρ(X,Y) = −0.25</m>.'},
+   {q:'(ב) מה בודקים?', o:[
+     ['<m>|ρ| ≤ 1</m>: <m>|Cov| = 10</m> מול <m>σ(X)σ(Y) = √17 ≈ 4.12</m>',1,'נכון: <m>|ρ| ≈ 2.43 &gt; 1</m>.'],
+     ['ש־<m>Cov</m> חיובית',0,'Cov יכולה להיות שלילית.'],
+     ['ש־<m>V(Y) &lt; V(X)</m>',0,'אין דרישה כזו.']],
+    w:'<m>ρ = −10/√17 ≈ −2.43</m>, מחוץ ל־<m>[−1, 1]</m>.'},
+   {q:'מה המסקנה, ואיך מראים אותה גם דרך הרמז?', o:[
+     ['לא ייתכן: גם <m>V(X + Y) = 17 + 1 − 20 = −2 &lt; 0</m>',1,'נכון: שונות שלילית היא סתירה.'],
+     ['ייתכן, כי כל הנתונים חיוביים',0,'Cov = −10 הוא שלילי, והחישוב נותן סתירה.'],
+     ['ייתכן רק אם X ו־Y ב״ת',0,'אם ב״ת אז Cov = 0, בניגוד לנתון.']],
+    w:'לא ייתכן: <m>|ρ| &gt; 1</m>, ושקול לכך <m>V(X+Y) &lt; 0</m>.'}
+  ]}
+);
 
 /* ---------- storage ---------- */
 const KEY = 'stats-course-v2';
@@ -3334,7 +4112,7 @@ function renderSheet(){ const v = $('#v-sheet'); if (!v.childElementCount) v.app
 function showLab(id){
   $$('#labTabs .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lab===id)));
   $$('[data-labpane]').forEach(p => p.hidden = p.dataset.labpane !== id);
-  if (id==='lin') drawLin(); if (id==='lln') drawLLN(); if (id==='dist') drawDist(); if (id==='venn') drawVennLab(); if (id==='tree') drawTree();
+  if (id==='lin') drawLin(); if (id==='lln') drawLLN(); if (id==='dist') drawDist(); if (id==='venn') drawVennLab(); if (id==='tree') drawTree(); if (id==='fam') drawFam(); if (id==='joint') drawJoint();
 }
 $$('#labTabs .chip').forEach(b => b.addEventListener('click', () => showLab(b.dataset.lab)));
 
@@ -3685,6 +4463,150 @@ function drawTree(){
 $$('[data-tp]').forEach(b => b.addEventListener('click', () => setTree(b.dataset.tp)));
 $('#tBname') && $('#tBname').addEventListener('input', drawTree);
 renderTreeRows();
+/* ================= families lab (unit 7) ================= */
+const FAM = {f:'bin', n:10, p:0.3, lam:3, a:1, b:6, k:3};
+function lgamma1(n){ let s=0; for (let i=2;i<=n;i++) s+=Math.log(i); return s; }
+function famPmf(){
+  const F = FAM, d = [];
+  if (F.f==='bin'){ for (let k=0;k<=F.n;k++) d.push([k, Math.exp(lgamma1(F.n)-lgamma1(k)-lgamma1(F.n-k)+k*Math.log(F.p)+(F.n-k)*Math.log(1-F.p))]); }
+  else if (F.f==='geo'){ for (let k=1;k<=60;k++){ const q=Math.pow(1-F.p,k-1)*F.p; if (k>3 && q<5e-4) break; d.push([k,q]); } }
+  else if (F.f==='poi'){ for (let k=0;k<=80;k++){ const q=Math.exp(-F.lam+k*Math.log(F.lam)-lgamma1(k)); if (k>F.lam && q<5e-4) break; d.push([k,q]); } }
+  else { for (let k=F.a;k<=F.b;k++) d.push([k, 1/(F.b-F.a+1)]); }
+  return d;
+}
+function famInfo(){
+  const F = FAM; const p=F.p, n=F.n, l=F.lam, a=F.a, b=F.b;
+  if (F.f==='bin') return {name:'X ~ Bin('+n+', '+r4(p)+')', E:n*p, V:n*p*(1-p), Ef:'np = '+n+'·'+r4(p), Vf:'np(1−p) = '+n+'·'+r4(p)+'·'+r4(1-p),
+    pk:k=>'C('+n+','+k+')·'+r4(p)+'^'+k+'·'+r4(1-p)+'^'+(n-k), story:'מספר ההצלחות ב־'+n+' ניסיונות ב״ת, כל אחד מצליח בהסתברות '+r4(p)+'.'};
+  if (F.f==='geo') return {name:'X ~ G('+r4(p)+')', E:1/p, V:(1-p)/(p*p), Ef:'1/p = 1/'+r4(p), Vf:'(1−p)/p² = '+r4(1-p)+'/'+r4(p*p),
+    pk:k=>r4(1-p)+'^'+(k-1)+'·'+r4(p), story:'מספר הניסיונות עד ההצלחה הראשונה (כולל), כשכל ניסיון מצליח בהסתברות '+r4(p)+'.', tail:k=>'Pr(X > '+k+') = '+r4(1-p)+'^'+k+' = '+r4(Math.pow(1-p,k))};
+  if (F.f==='poi') return {name:'X ~ Pois('+r4(l)+')', E:l, V:l, Ef:'λ = '+r4(l), Vf:'λ = '+r4(l),
+    pk:k=>'e^(−'+r4(l)+')·'+r4(l)+'^'+k+'/'+k+'!', story:'מספר אירועים בפרק זמן, כשבממוצע יש '+r4(l)+' אירועים בפרק זמן כזה.'};
+  return {name:'X ~ U['+a+', '+b+']', E:(a+b)/2, V:((b-a+1)**2-1)/12, Ef:'(a+b)/2 = ('+a+'+'+b+')/2', Vf:'((b−a+1)²−1)/12 = ('+(b-a+1)+'²−1)/12',
+    pk:()=> '1/(b−a+1) = 1/'+(b-a+1), story:'מספר שלם אקראי בין '+a+' ל־'+b+', כל אחד באותה הסתברות.'};
+}
+function famControls(){
+  const F = FAM, c = $('#fCtl'); let h = '';
+  const sl = (id,lab,min,max,step,val) => '<div class="slider"><label for="'+id+'">'+lab+'</label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"><output>'+r4(val)+'</output></div>';
+  if (F.f==='bin') h = sl('fN','n',1,30,1,F.n) + sl('fP','p',0.05,0.95,0.05,F.p);
+  else if (F.f==='geo') h = sl('fP','p',0.05,0.95,0.05,F.p);
+  else if (F.f==='poi') h = sl('fL','λ',0.5,15,0.5,F.lam);
+  else h = sl('fA','a',-5,10,1,F.a) + sl('fB','b',-4,15,1,F.b);
+  c.innerHTML = h;
+  $$('input[type=range]', c).forEach(inp => inp.addEventListener('input', () => {
+    const v = +inp.value; inp.nextElementSibling.textContent = r4(v);
+    if (inp.id==='fN') F.n=v; if (inp.id==='fP') F.p=v; if (inp.id==='fL') F.lam=v;
+    if (inp.id==='fA'){ F.a=v; if (F.b<=F.a){ F.b=F.a+1; famControls(); } }
+    if (inp.id==='fB'){ F.b=v; if (F.b<=F.a){ F.a=F.b-1; famControls(); } }
+    drawFam();
+  }));
+}
+function drawFam(){
+  const d = famPmf(), I = famInfo(), F = FAM;
+  const ks = d.map(e=>e[0]); const kmin = ks[0], kmax = ks[ks.length-1];
+  const ks2 = $('#fK'); ks2.min = kmin; ks2.max = kmax; if (F.k<kmin) F.k=kmin; if (F.k>kmax) F.k=kmax; ks2.value = F.k; $('#fKo').textContent = F.k;
+  $('#fPmf').outerHTML = pmfSVG(d, {x:F.k, mean:true, lo:kmin-1, hi:kmax+1}).replace('<svg class="fig"', '<svg class="fig" id="fPmf"');
+  const k = F.k, at = d.find(e=>e[0]===k), pk = at?at[1]:0;
+  const le = d.filter(e=>e[0]<=k).reduce((s,e)=>s+e[1],0);
+  const ge = F.f==='bin'||F.f==='uni' ? d.filter(e=>e[0]>=k).reduce((s,e)=>s+e[1],0) : 1 - le + pk;
+  $('#fOut').innerHTML =
+    '<p class="small">'+I.story+'</p>'+
+    '<div class="read">'+
+    '<div class="rc"><span class="k">ההתפלגות</span><span class="v">'+I.name+'</span></div>'+
+    '<div class="rc"><span class="k">𝔼(X)</span><span class="v">'+I.Ef+' = '+r4(I.E)+'</span></div>'+
+    '<div class="rc"><span class="k">V(X)</span><span class="v">'+I.Vf+' = '+r4(I.V)+'</span></div>'+
+    '<div class="rc"><span class="k">σ(X)</span><span class="v">'+r4(Math.sqrt(I.V))+'</span></div>'+
+    '</div><div class="read">'+
+    '<div class="rc"><span class="k">p('+k+') = Pr(X = '+k+')</span><span class="v">'+I.pk(k)+' = '+r4(pk)+'</span></div>'+
+    '<div class="rc"><span class="k">Pr(X ≤ '+k+')</span><span class="v">'+r4(Math.min(1,le))+'</span></div>'+
+    '<div class="rc"><span class="k">Pr(X ≥ '+k+') = 1 − Pr(X ≤ '+(k-1)+')</span><span class="v">'+r4(Math.min(1,Math.max(0,ge)))+'</span></div>'+
+    (I.tail ? '<div class="rc"><span class="k">זנב (גיאומטרית)</span><span class="v">'+I.tail(k)+'</span></div>' : '')+
+    '</div>'+
+    ((F.f==='geo'||F.f==='poi') ? '<p class="small muted">התומך אינסופי. הגרף מציג רק ערכים עם הסתברות של לפחות 0.0005, ולכן ״לפחות k״ מחושב כמשלים.</p>' : '');
+}
+$$('#fFam .chip').forEach(b => b.addEventListener('click', () => {
+  $$('#fFam .chip').forEach(x => x.setAttribute('aria-pressed', String(x===b)));
+  FAM.f = b.dataset.ff; if (b.dataset.fn) FAM.n=+b.dataset.fn; if (b.dataset.fp) FAM.p=+b.dataset.fp; if (b.dataset.fl) FAM.lam=+b.dataset.fl;
+  if (b.dataset.fa) { FAM.a=+b.dataset.fa; FAM.b=+b.dataset.fb2; }
+  FAM.k = FAM.f==='geo' ? 3 : FAM.f==='uni' ? FAM.a : Math.round(FAM.f==='bin'?FAM.n*FAM.p:FAM.lam);
+  famControls(); drawFam();
+}));
+$('#fK').addEventListener('input', e => { FAM.k = +e.target.value; drawFam(); });
+
+/* ================= joint table lab (unit 8) ================= */
+const JPRE = {
+  coins: {xn:'X = עץ בהטלה הראשונה', yn:'Y = מספר העצים ב־3 הטלות', xs:['0','1'], ys:['0','1','2','3'], P:[['1/8','2/8','1/8','0'],['0','1/8','2/8','1/8']]},
+  two:   {xn:'X', yn:'Y', xs:['0','1'], ys:['0','1'], P:[['0.1','0.3'],['0.2','0.4']]},
+  ella:  {xn:'X = ימים עד הביקור', yn:'Y = ימי מחלה עד הביקור', xs:['3','4','5'], ys:['0','1','2','3'], P:[['0','0','0','1/64'],['0','0','0','9/256'],['243/1024','405/1024','135/512','27/512']]},
+  sq:    {xn:'X אחיד על {−1,0,1}', yn:'Y = X²', xs:['-1','0','1'], ys:['0','1'], P:[['0','1/3'],['1/3','0'],['0','1/3']]},
+  ind:   {xn:'X', yn:'Y', xs:['0','1'], ys:['0','1','2'], P:[['0.12','0.2','0.08'],['0.18','0.3','0.12']]}
+};
+let JL = JSON.parse(JSON.stringify(JPRE.coins)); let JROW = 1;
+function renderJoint(){
+  const t = $('#jTab'); const J = JL;
+  let h = '<thead><tr><th class="small">'+'X \\ Y'+'</th>' + J.ys.map((y,j)=>'<th><input data-jy="'+j+'" value="'+y+'" aria-label="ערך של Y"></th>').join('') + '<th class="small muted">p_X</th></tr></thead><tbody>';
+  J.xs.forEach((x,i) => { h += '<tr><th><input data-jx="'+i+'" value="'+x+'" aria-label="ערך של X"></th>' + J.ys.map((y,j)=>'<td><input data-jp="'+i+','+j+'" value="'+J.P[i][j]+'" aria-label="הסתברות"></td>').join('') + '<td class="n" data-jmx="'+i+'"></td></tr>'; });
+  h += '<tr class="tot"><th class="small muted">p_Y</th>' + J.ys.map((y,j)=>'<td class="n" data-jmy="'+j+'"></td>').join('') + '<td class="n" id="jSum"></td></tr></tbody>';
+  t.innerHTML = h;
+  $$('input', t).forEach(inp => inp.addEventListener('input', () => {
+    if (inp.dataset.jy!=null) J.ys[+inp.dataset.jy] = inp.value;
+    else if (inp.dataset.jx!=null) J.xs[+inp.dataset.jx] = inp.value;
+    else { const [i,j] = inp.dataset.jp.split(',').map(Number); J.P[i][j] = inp.value; }
+    drawJoint();
+  }));
+  $('#jNames').textContent = J.xn + ' · ' + J.yn;
+  drawJoint();
+}
+function drawJoint(){
+  const J = JL, t = $('#jTab');
+  const xs = J.xs.map(parseNum), ys = J.ys.map(parseNum);
+  const P = J.P.map(r => r.map(parseNum)); let bad = false;
+  $$('input[data-jp]', t).forEach(inp => { const v = parseNum(inp.value); const b = !(isFinite(v) && v>=0 && v<=1); inp.classList.toggle('badin', b); if (b) bad = true; });
+  $$('input[data-jx],input[data-jy]', t).forEach(inp => { const b = !isFinite(parseNum(inp.value)); inp.classList.toggle('badin', b); if (b) bad = true; });
+  const px = P.map(r => r.reduce((s,v)=>s+(isFinite(v)?v:0),0)), py = ys.map((_,j) => P.reduce((s,r)=>s+(isFinite(r[j])?r[j]:0),0));
+  px.forEach((v,i) => { const c = $('[data-jmx="'+i+'"]', t); if (c) c.textContent = r4(v); });
+  py.forEach((v,j) => { const c = $('[data-jmy="'+j+'"]', t); if (c) c.textContent = r4(v); });
+  const sum = px.reduce((s,v)=>s+v,0); $('#jSum').textContent = r4(sum);
+  const out = $('#jOut');
+  if (bad){ out.innerHTML = '<div class="verd bad">יש תאים לא תקינים (באדום). הסתברות צריכה להיות מספר בין 0 ל־1, ואפשר לכתוב שבר כמו 1/8.</div>'; return; }
+  if (Math.abs(sum-1) > 1e-6){ out.innerHTML = '<div class="verd bad">סכום הטבלה הוא <m>'+r4(sum)+'</m> ולא 1. בטבלה משותפת סכום <b>כל</b> התאים הוא 1.</div>'; return; }
+  const EX = xs.reduce((s,x,i)=>s+x*px[i],0), EY = ys.reduce((s,y,j)=>s+y*py[j],0);
+  const EX2 = xs.reduce((s,x,i)=>s+x*x*px[i],0), EY2 = ys.reduce((s,y,j)=>s+y*y*py[j],0);
+  let EXY = 0; xs.forEach((x,i)=>ys.forEach((y,j)=>{ EXY += x*y*P[i][j]; }));
+  const VX = Math.max(0,EX2-EX*EX), VY = Math.max(0,EY2-EY*EY), C = EXY-EX*EY;
+  const rho = (VX>1e-12 && VY>1e-12) ? C/Math.sqrt(VX*VY) : NaN;
+  let fail = null, fail0 = null; xs.forEach((x,i)=>ys.forEach((y,j)=>{ if (Math.abs(P[i][j]-px[i]*py[j])>1e-6){ if (!fail) fail=[i,j]; if (!fail0 && P[i][j]===0) fail0=[i,j]; } })); if (fail0) fail = fail0;
+  const indep = fail ? '<div class="verd bad"><b>תלויים.</b> בתא <m>X = '+r4(xs[fail[0]])+', Y = '+r4(ys[fail[1]])+'</m> ההסתברות היא <m>'+r4(P[fail[0]][fail[1]])+'</m>, אבל מכפלת השוליים היא <m>'+r4(px[fail[0]])+' · '+r4(py[fail[1]])+' = '+r4(px[fail[0]]*py[fail[1]])+'</m>. '+(P[fail[0]][fail[1]]===0?'תא 0 עם שוליים חיוביים: ההוכחה הכי קצרה.':'תא אחד מספיק.')+'</div>'
+    : '<div class="verd ok"><b>בלתי תלויים:</b> בכל התאים <m>p(k,l) = p_X(k)·p_Y(l)</m>. ולכן גם <m>Cov = 0</m>.</div>';
+  const corr = Math.abs(C)<1e-9 ? (fail ? '<div class="verd info"><b>בלתי מתואמים אבל תלויים.</b> <m>Cov = 0</m> לא מוכיח אי־תלות.</div>' : '') : '<div class="verd info"><b>מתואמים</b> ('+(C>0?'חיובית':'שלילית')+'): <m>Cov = '+r4(C)+' ≠ 0</m>.</div>';
+  if (JROW >= xs.length) JROW = 0;
+  const rs = px[JROW];
+  let cond = '';
+  if (rs > 1e-12){
+    const cd = ys.map((y,j)=>[y, P[JROW][j]/rs]); const Ec = cd.reduce((s,[y,q])=>s+y*q,0);
+    cond = '<h3>התפלגות מותנית</h3><div class="row" id="jRows">'+xs.map((x,i)=>'<button class="chip" data-jr="'+i+'" aria-pressed="'+(i===JROW)+'">בהינתן X = '+r4(x)+'</button>').join('')+'</div>'+
+      '<div class="tbl-wrap"><table><thead><tr><th class="n">l</th>'+cd.map(([y])=>'<th class="n">'+r4(y)+'</th>').join('')+'</tr></thead><tbody><tr><th>Pr(Y = l | X = '+r4(xs[JROW])+')</th>'+cd.map(([,q])=>'<td class="n">'+r4(q)+'</td>').join('')+'</tr></tbody></table></div>'+
+      '<p class="small">כל תא בשורה חולק בסכום השורה, <m>'+r4(rs)+'</m>.</p><div class="read"><div class="rc"><span class="k">𝔼(Y | X = '+r4(xs[JROW])+')</span><span class="v">'+r4(Ec)+'</span></div></div>';
+  }
+  out.innerHTML = indep + corr +
+    '<div class="read">'+
+    '<div class="rc"><span class="k">𝔼(X)</span><span class="v">'+r4(EX)+'</span></div>'+
+    '<div class="rc"><span class="k">𝔼(Y)</span><span class="v">'+r4(EY)+'</span></div>'+
+    '<div class="rc"><span class="k">V(X)</span><span class="v">'+r4(VX)+'</span></div>'+
+    '<div class="rc"><span class="k">V(Y)</span><span class="v">'+r4(VY)+'</span></div>'+
+    '<div class="rc"><span class="k">𝔼(XY) = ΣΣ k·l·p(k,l)</span><span class="v">'+r4(EXY)+'</span></div>'+
+    '<div class="rc"><span class="k">Cov = 𝔼(XY) − 𝔼(X)𝔼(Y)</span><span class="v">'+r4(EXY)+' − '+r4(EX*EY)+' = '+r4(C)+'</span></div>'+
+    '<div class="rc"><span class="k">ρ = Cov/(σ(X)σ(Y))</span><span class="v">'+(isFinite(rho)?r4(rho):'לא מוגדר')+'</span></div>'+
+    '<div class="rc"><span class="k">V(X+Y) = V(X)+V(Y)+2Cov</span><span class="v">'+r4(VX+VY+2*C)+'</span></div>'+
+    '</div>' + cond;
+  $$('#jRows .chip').forEach(b => b.addEventListener('click', () => { JROW = +b.dataset.jr; drawJoint(); }));
+}
+$$('[data-jpre]').forEach(b => b.addEventListener('click', () => { JL = JSON.parse(JSON.stringify(JPRE[b.dataset.jpre])); JROW = JL.xs.length-1; renderJoint(); }));
+$('#jAddR').addEventListener('click', () => { JL.xs.push(String(JL.xs.length)); JL.P.push(JL.ys.map(()=> '0')); renderJoint(); });
+$('#jAddC').addEventListener('click', () => { JL.ys.push(String(JL.ys.length)); JL.P.forEach(r=>r.push('0')); renderJoint(); });
+$('#jDelR').addEventListener('click', () => { if (JL.xs.length>1){ JL.xs.pop(); JL.P.pop(); renderJoint(); } });
+$('#jDelC').addEventListener('click', () => { if (JL.ys.length>1){ JL.ys.pop(); JL.P.forEach(r=>r.pop()); renderJoint(); } });
+famControls(); drawFam(); renderJoint();
 
 /* ---------- distribution lab ---------- */
 let DL = PRESETS.coins.split(',').map(t => { const i=t.lastIndexOf(':'); return {k:t.slice(0,i), p:t.slice(i+1)}; });

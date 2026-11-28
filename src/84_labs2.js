@@ -1,0 +1,144 @@
+/* ================= families lab (unit 7) ================= */
+const FAM = {f:'bin', n:10, p:0.3, lam:3, a:1, b:6, k:3};
+function lgamma1(n){ let s=0; for (let i=2;i<=n;i++) s+=Math.log(i); return s; }
+function famPmf(){
+  const F = FAM, d = [];
+  if (F.f==='bin'){ for (let k=0;k<=F.n;k++) d.push([k, Math.exp(lgamma1(F.n)-lgamma1(k)-lgamma1(F.n-k)+k*Math.log(F.p)+(F.n-k)*Math.log(1-F.p))]); }
+  else if (F.f==='geo'){ for (let k=1;k<=60;k++){ const q=Math.pow(1-F.p,k-1)*F.p; if (k>3 && q<5e-4) break; d.push([k,q]); } }
+  else if (F.f==='poi'){ for (let k=0;k<=80;k++){ const q=Math.exp(-F.lam+k*Math.log(F.lam)-lgamma1(k)); if (k>F.lam && q<5e-4) break; d.push([k,q]); } }
+  else { for (let k=F.a;k<=F.b;k++) d.push([k, 1/(F.b-F.a+1)]); }
+  return d;
+}
+function famInfo(){
+  const F = FAM; const p=F.p, n=F.n, l=F.lam, a=F.a, b=F.b;
+  if (F.f==='bin') return {name:'X ~ Bin('+n+', '+r4(p)+')', E:n*p, V:n*p*(1-p), Ef:'np = '+n+'·'+r4(p), Vf:'np(1−p) = '+n+'·'+r4(p)+'·'+r4(1-p),
+    pk:k=>'C('+n+','+k+')·'+r4(p)+'^'+k+'·'+r4(1-p)+'^'+(n-k), story:'מספר ההצלחות ב־'+n+' ניסיונות ב״ת, כל אחד מצליח בהסתברות '+r4(p)+'.'};
+  if (F.f==='geo') return {name:'X ~ G('+r4(p)+')', E:1/p, V:(1-p)/(p*p), Ef:'1/p = 1/'+r4(p), Vf:'(1−p)/p² = '+r4(1-p)+'/'+r4(p*p),
+    pk:k=>r4(1-p)+'^'+(k-1)+'·'+r4(p), story:'מספר הניסיונות עד ההצלחה הראשונה (כולל), כשכל ניסיון מצליח בהסתברות '+r4(p)+'.', tail:k=>'Pr(X > '+k+') = '+r4(1-p)+'^'+k+' = '+r4(Math.pow(1-p,k))};
+  if (F.f==='poi') return {name:'X ~ Pois('+r4(l)+')', E:l, V:l, Ef:'λ = '+r4(l), Vf:'λ = '+r4(l),
+    pk:k=>'e^(−'+r4(l)+')·'+r4(l)+'^'+k+'/'+k+'!', story:'מספר אירועים בפרק זמן, כשבממוצע יש '+r4(l)+' אירועים בפרק זמן כזה.'};
+  return {name:'X ~ U['+a+', '+b+']', E:(a+b)/2, V:((b-a+1)**2-1)/12, Ef:'(a+b)/2 = ('+a+'+'+b+')/2', Vf:'((b−a+1)²−1)/12 = ('+(b-a+1)+'²−1)/12',
+    pk:()=> '1/(b−a+1) = 1/'+(b-a+1), story:'מספר שלם אקראי בין '+a+' ל־'+b+', כל אחד באותה הסתברות.'};
+}
+function famControls(){
+  const F = FAM, c = $('#fCtl'); let h = '';
+  const sl = (id,lab,min,max,step,val) => '<div class="slider"><label for="'+id+'">'+lab+'</label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"><output>'+r4(val)+'</output></div>';
+  if (F.f==='bin') h = sl('fN','n',1,30,1,F.n) + sl('fP','p',0.05,0.95,0.05,F.p);
+  else if (F.f==='geo') h = sl('fP','p',0.05,0.95,0.05,F.p);
+  else if (F.f==='poi') h = sl('fL','λ',0.5,15,0.5,F.lam);
+  else h = sl('fA','a',-5,10,1,F.a) + sl('fB','b',-4,15,1,F.b);
+  c.innerHTML = h;
+  $$('input[type=range]', c).forEach(inp => inp.addEventListener('input', () => {
+    const v = +inp.value; inp.nextElementSibling.textContent = r4(v);
+    if (inp.id==='fN') F.n=v; if (inp.id==='fP') F.p=v; if (inp.id==='fL') F.lam=v;
+    if (inp.id==='fA'){ F.a=v; if (F.b<=F.a){ F.b=F.a+1; famControls(); } }
+    if (inp.id==='fB'){ F.b=v; if (F.b<=F.a){ F.a=F.b-1; famControls(); } }
+    drawFam();
+  }));
+}
+function drawFam(){
+  const d = famPmf(), I = famInfo(), F = FAM;
+  const ks = d.map(e=>e[0]); const kmin = ks[0], kmax = ks[ks.length-1];
+  const ks2 = $('#fK'); ks2.min = kmin; ks2.max = kmax; if (F.k<kmin) F.k=kmin; if (F.k>kmax) F.k=kmax; ks2.value = F.k; $('#fKo').textContent = F.k;
+  $('#fPmf').outerHTML = pmfSVG(d, {x:F.k, mean:true, lo:kmin-1, hi:kmax+1}).replace('<svg class="fig"', '<svg class="fig" id="fPmf"');
+  const k = F.k, at = d.find(e=>e[0]===k), pk = at?at[1]:0;
+  const le = d.filter(e=>e[0]<=k).reduce((s,e)=>s+e[1],0);
+  const ge = F.f==='bin'||F.f==='uni' ? d.filter(e=>e[0]>=k).reduce((s,e)=>s+e[1],0) : 1 - le + pk;
+  $('#fOut').innerHTML =
+    '<p class="small">'+I.story+'</p>'+
+    '<div class="read">'+
+    '<div class="rc"><span class="k">ההתפלגות</span><span class="v">'+I.name+'</span></div>'+
+    '<div class="rc"><span class="k">𝔼(X)</span><span class="v">'+I.Ef+' = '+r4(I.E)+'</span></div>'+
+    '<div class="rc"><span class="k">V(X)</span><span class="v">'+I.Vf+' = '+r4(I.V)+'</span></div>'+
+    '<div class="rc"><span class="k">σ(X)</span><span class="v">'+r4(Math.sqrt(I.V))+'</span></div>'+
+    '</div><div class="read">'+
+    '<div class="rc"><span class="k">p('+k+') = Pr(X = '+k+')</span><span class="v">'+I.pk(k)+' = '+r4(pk)+'</span></div>'+
+    '<div class="rc"><span class="k">Pr(X ≤ '+k+')</span><span class="v">'+r4(Math.min(1,le))+'</span></div>'+
+    '<div class="rc"><span class="k">Pr(X ≥ '+k+') = 1 − Pr(X ≤ '+(k-1)+')</span><span class="v">'+r4(Math.min(1,Math.max(0,ge)))+'</span></div>'+
+    (I.tail ? '<div class="rc"><span class="k">זנב (גיאומטרית)</span><span class="v">'+I.tail(k)+'</span></div>' : '')+
+    '</div>'+
+    ((F.f==='geo'||F.f==='poi') ? '<p class="small muted">התומך אינסופי. הגרף מציג רק ערכים עם הסתברות של לפחות 0.0005, ולכן ״לפחות k״ מחושב כמשלים.</p>' : '');
+}
+$$('#fFam .chip').forEach(b => b.addEventListener('click', () => {
+  $$('#fFam .chip').forEach(x => x.setAttribute('aria-pressed', String(x===b)));
+  FAM.f = b.dataset.ff; if (b.dataset.fn) FAM.n=+b.dataset.fn; if (b.dataset.fp) FAM.p=+b.dataset.fp; if (b.dataset.fl) FAM.lam=+b.dataset.fl;
+  if (b.dataset.fa) { FAM.a=+b.dataset.fa; FAM.b=+b.dataset.fb2; }
+  FAM.k = FAM.f==='geo' ? 3 : FAM.f==='uni' ? FAM.a : Math.round(FAM.f==='bin'?FAM.n*FAM.p:FAM.lam);
+  famControls(); drawFam();
+}));
+$('#fK').addEventListener('input', e => { FAM.k = +e.target.value; drawFam(); });
+
+/* ================= joint table lab (unit 8) ================= */
+const JPRE = {
+  coins: {xn:'X = עץ בהטלה הראשונה', yn:'Y = מספר העצים ב־3 הטלות', xs:['0','1'], ys:['0','1','2','3'], P:[['1/8','2/8','1/8','0'],['0','1/8','2/8','1/8']]},
+  two:   {xn:'X', yn:'Y', xs:['0','1'], ys:['0','1'], P:[['0.1','0.3'],['0.2','0.4']]},
+  ella:  {xn:'X = ימים עד הביקור', yn:'Y = ימי מחלה עד הביקור', xs:['3','4','5'], ys:['0','1','2','3'], P:[['0','0','0','1/64'],['0','0','0','9/256'],['243/1024','405/1024','135/512','27/512']]},
+  sq:    {xn:'X אחיד על {−1,0,1}', yn:'Y = X²', xs:['-1','0','1'], ys:['0','1'], P:[['0','1/3'],['1/3','0'],['0','1/3']]},
+  ind:   {xn:'X', yn:'Y', xs:['0','1'], ys:['0','1','2'], P:[['0.12','0.2','0.08'],['0.18','0.3','0.12']]}
+};
+let JL = JSON.parse(JSON.stringify(JPRE.coins)); let JROW = 1;
+function renderJoint(){
+  const t = $('#jTab'); const J = JL;
+  let h = '<thead><tr><th class="small">'+'X \\ Y'+'</th>' + J.ys.map((y,j)=>'<th><input data-jy="'+j+'" value="'+y+'" aria-label="ערך של Y"></th>').join('') + '<th class="small muted">p_X</th></tr></thead><tbody>';
+  J.xs.forEach((x,i) => { h += '<tr><th><input data-jx="'+i+'" value="'+x+'" aria-label="ערך של X"></th>' + J.ys.map((y,j)=>'<td><input data-jp="'+i+','+j+'" value="'+J.P[i][j]+'" aria-label="הסתברות"></td>').join('') + '<td class="n" data-jmx="'+i+'"></td></tr>'; });
+  h += '<tr class="tot"><th class="small muted">p_Y</th>' + J.ys.map((y,j)=>'<td class="n" data-jmy="'+j+'"></td>').join('') + '<td class="n" id="jSum"></td></tr></tbody>';
+  t.innerHTML = h;
+  $$('input', t).forEach(inp => inp.addEventListener('input', () => {
+    if (inp.dataset.jy!=null) J.ys[+inp.dataset.jy] = inp.value;
+    else if (inp.dataset.jx!=null) J.xs[+inp.dataset.jx] = inp.value;
+    else { const [i,j] = inp.dataset.jp.split(',').map(Number); J.P[i][j] = inp.value; }
+    drawJoint();
+  }));
+  $('#jNames').textContent = J.xn + ' · ' + J.yn;
+  drawJoint();
+}
+function drawJoint(){
+  const J = JL, t = $('#jTab');
+  const xs = J.xs.map(parseNum), ys = J.ys.map(parseNum);
+  const P = J.P.map(r => r.map(parseNum)); let bad = false;
+  $$('input[data-jp]', t).forEach(inp => { const v = parseNum(inp.value); const b = !(isFinite(v) && v>=0 && v<=1); inp.classList.toggle('badin', b); if (b) bad = true; });
+  $$('input[data-jx],input[data-jy]', t).forEach(inp => { const b = !isFinite(parseNum(inp.value)); inp.classList.toggle('badin', b); if (b) bad = true; });
+  const px = P.map(r => r.reduce((s,v)=>s+(isFinite(v)?v:0),0)), py = ys.map((_,j) => P.reduce((s,r)=>s+(isFinite(r[j])?r[j]:0),0));
+  px.forEach((v,i) => { const c = $('[data-jmx="'+i+'"]', t); if (c) c.textContent = r4(v); });
+  py.forEach((v,j) => { const c = $('[data-jmy="'+j+'"]', t); if (c) c.textContent = r4(v); });
+  const sum = px.reduce((s,v)=>s+v,0); $('#jSum').textContent = r4(sum);
+  const out = $('#jOut');
+  if (bad){ out.innerHTML = '<div class="verd bad">יש תאים לא תקינים (באדום). הסתברות צריכה להיות מספר בין 0 ל־1, ואפשר לכתוב שבר כמו 1/8.</div>'; return; }
+  if (Math.abs(sum-1) > 1e-6){ out.innerHTML = '<div class="verd bad">סכום הטבלה הוא <m>'+r4(sum)+'</m> ולא 1. בטבלה משותפת סכום <b>כל</b> התאים הוא 1.</div>'; return; }
+  const EX = xs.reduce((s,x,i)=>s+x*px[i],0), EY = ys.reduce((s,y,j)=>s+y*py[j],0);
+  const EX2 = xs.reduce((s,x,i)=>s+x*x*px[i],0), EY2 = ys.reduce((s,y,j)=>s+y*y*py[j],0);
+  let EXY = 0; xs.forEach((x,i)=>ys.forEach((y,j)=>{ EXY += x*y*P[i][j]; }));
+  const VX = Math.max(0,EX2-EX*EX), VY = Math.max(0,EY2-EY*EY), C = EXY-EX*EY;
+  const rho = (VX>1e-12 && VY>1e-12) ? C/Math.sqrt(VX*VY) : NaN;
+  let fail = null, fail0 = null; xs.forEach((x,i)=>ys.forEach((y,j)=>{ if (Math.abs(P[i][j]-px[i]*py[j])>1e-6){ if (!fail) fail=[i,j]; if (!fail0 && P[i][j]===0) fail0=[i,j]; } })); if (fail0) fail = fail0;
+  const indep = fail ? '<div class="verd bad"><b>תלויים.</b> בתא <m>X = '+r4(xs[fail[0]])+', Y = '+r4(ys[fail[1]])+'</m> ההסתברות היא <m>'+r4(P[fail[0]][fail[1]])+'</m>, אבל מכפלת השוליים היא <m>'+r4(px[fail[0]])+' · '+r4(py[fail[1]])+' = '+r4(px[fail[0]]*py[fail[1]])+'</m>. '+(P[fail[0]][fail[1]]===0?'תא 0 עם שוליים חיוביים: ההוכחה הכי קצרה.':'תא אחד מספיק.')+'</div>'
+    : '<div class="verd ok"><b>בלתי תלויים:</b> בכל התאים <m>p(k,l) = p_X(k)·p_Y(l)</m>. ולכן גם <m>Cov = 0</m>.</div>';
+  const corr = Math.abs(C)<1e-9 ? (fail ? '<div class="verd info"><b>בלתי מתואמים אבל תלויים.</b> <m>Cov = 0</m> לא מוכיח אי־תלות.</div>' : '') : '<div class="verd info"><b>מתואמים</b> ('+(C>0?'חיובית':'שלילית')+'): <m>Cov = '+r4(C)+' ≠ 0</m>.</div>';
+  if (JROW >= xs.length) JROW = 0;
+  const rs = px[JROW];
+  let cond = '';
+  if (rs > 1e-12){
+    const cd = ys.map((y,j)=>[y, P[JROW][j]/rs]); const Ec = cd.reduce((s,[y,q])=>s+y*q,0);
+    cond = '<h3>התפלגות מותנית</h3><div class="row" id="jRows">'+xs.map((x,i)=>'<button class="chip" data-jr="'+i+'" aria-pressed="'+(i===JROW)+'">בהינתן X = '+r4(x)+'</button>').join('')+'</div>'+
+      '<div class="tbl-wrap"><table><thead><tr><th class="n">l</th>'+cd.map(([y])=>'<th class="n">'+r4(y)+'</th>').join('')+'</tr></thead><tbody><tr><th>Pr(Y = l | X = '+r4(xs[JROW])+')</th>'+cd.map(([,q])=>'<td class="n">'+r4(q)+'</td>').join('')+'</tr></tbody></table></div>'+
+      '<p class="small">כל תא בשורה חולק בסכום השורה, <m>'+r4(rs)+'</m>.</p><div class="read"><div class="rc"><span class="k">𝔼(Y | X = '+r4(xs[JROW])+')</span><span class="v">'+r4(Ec)+'</span></div></div>';
+  }
+  out.innerHTML = indep + corr +
+    '<div class="read">'+
+    '<div class="rc"><span class="k">𝔼(X)</span><span class="v">'+r4(EX)+'</span></div>'+
+    '<div class="rc"><span class="k">𝔼(Y)</span><span class="v">'+r4(EY)+'</span></div>'+
+    '<div class="rc"><span class="k">V(X)</span><span class="v">'+r4(VX)+'</span></div>'+
+    '<div class="rc"><span class="k">V(Y)</span><span class="v">'+r4(VY)+'</span></div>'+
+    '<div class="rc"><span class="k">𝔼(XY) = ΣΣ k·l·p(k,l)</span><span class="v">'+r4(EXY)+'</span></div>'+
+    '<div class="rc"><span class="k">Cov = 𝔼(XY) − 𝔼(X)𝔼(Y)</span><span class="v">'+r4(EXY)+' − '+r4(EX*EY)+' = '+r4(C)+'</span></div>'+
+    '<div class="rc"><span class="k">ρ = Cov/(σ(X)σ(Y))</span><span class="v">'+(isFinite(rho)?r4(rho):'לא מוגדר')+'</span></div>'+
+    '<div class="rc"><span class="k">V(X+Y) = V(X)+V(Y)+2Cov</span><span class="v">'+r4(VX+VY+2*C)+'</span></div>'+
+    '</div>' + cond;
+  $$('#jRows .chip').forEach(b => b.addEventListener('click', () => { JROW = +b.dataset.jr; drawJoint(); }));
+}
+$$('[data-jpre]').forEach(b => b.addEventListener('click', () => { JL = JSON.parse(JSON.stringify(JPRE[b.dataset.jpre])); JROW = JL.xs.length-1; renderJoint(); }));
+$('#jAddR').addEventListener('click', () => { JL.xs.push(String(JL.xs.length)); JL.P.push(JL.ys.map(()=> '0')); renderJoint(); });
+$('#jAddC').addEventListener('click', () => { JL.ys.push(String(JL.ys.length)); JL.P.forEach(r=>r.push('0')); renderJoint(); });
+$('#jDelR').addEventListener('click', () => { if (JL.xs.length>1){ JL.xs.pop(); JL.P.pop(); renderJoint(); } });
+$('#jDelC').addEventListener('click', () => { if (JL.ys.length>1){ JL.ys.pop(); JL.P.forEach(r=>r.pop()); renderJoint(); } });
+famControls(); drawFam(); renderJoint();

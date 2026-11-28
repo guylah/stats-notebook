@@ -99,7 +99,51 @@
       <button class="chip" data-lab="ftr" aria-pressed="false">מאמן F</button>
       <button class="chip" data-lab="lin" aria-pressed="false">aX+b</button>
       <button class="chip" data-lab="lln" aria-pressed="false">חוק המספרים הגדולים</button>
+      <button class="chip" data-lab="fam" aria-pressed="false">משפחות ההתפלגות</button>
+      <button class="chip" data-lab="joint" aria-pressed="false">טבלה משותפת</button>
     </div>
+  </div>
+
+  <!-- families lab -->
+  <div class="card lab" data-labpane="fam" hidden>
+    <div class="stack">
+      <h2>משפחות ההתפלגות</h2>
+      <p class="muted small">בוחרים משפחה ומזיזים את הפרמטרים. המעבדה מציירת את <m>p(k)</m>, מציבה בנוסחאות של דף הנוסחאות, ומחשבת הסתברות לכל k.</p>
+    </div>
+    <div class="row" id="fFam">
+      <button class="chip" data-ff="bin" data-fn="10" data-fp="0.3" aria-pressed="true">בינומית</button>
+      <button class="chip" data-ff="geo" data-fp="0.3" aria-pressed="false">גיאומטרית</button>
+      <button class="chip" data-ff="poi" data-fl="3" aria-pressed="false">פואסון</button>
+      <button class="chip" data-ff="uni" data-fa="1" data-fb2="6" aria-pressed="false">אחידה בדידה</button>
+    </div>
+    <div id="fCtl"></div>
+    <svg class="fig" id="fPmf" viewBox="0 0 420 248" role="img" aria-label="פונקציית ההסתברות"></svg>
+    <div class="slider"><label for="fK">k</label><input type="range" id="fK" min="0" max="10" step="1" value="3"><output id="fKo">3</output></div>
+    <div class="out" id="fOut"></div>
+  </div>
+
+  <!-- joint table lab -->
+  <div class="card lab" data-labpane="joint" hidden>
+    <div class="stack">
+      <h2>טבלה משותפת</h2>
+      <p class="muted small">כותבים ערכים של X (שורות), של Y (עמודות) והסתברויות (אפשר שברים). המעבדה מחשבת שוליים, בודקת אי־תלות תא אחר תא, ומחשבת <m>Cov</m>, <m>ρ</m> והתפלגות מותנית.</p>
+    </div>
+    <div class="row"><span class="small muted">דוגמאות:</span>
+      <button class="chip" data-jpre="coins">שלושה מטבעות</button>
+      <button class="chip" data-jpre="two">טבלה 2×2</button>
+      <button class="chip" data-jpre="ella">אלה והרופאה</button>
+      <button class="chip" data-jpre="sq">Y = X² (תלויים, Cov = 0)</button>
+      <button class="chip" data-jpre="ind">בלתי תלויים</button>
+    </div>
+    <p class="small" id="jNames"></p>
+    <div class="tbl-wrap"><table class="dtab" id="jTab"></table></div>
+    <div class="row">
+      <button class="btn sm" id="jAddR" type="button">+ שורה (ערך X)</button>
+      <button class="btn sm" id="jAddC" type="button">+ עמודה (ערך Y)</button>
+      <button class="btn sm ghost" id="jDelR" type="button">− שורה</button>
+      <button class="btn sm ghost" id="jDelC" type="button">− עמודה</button>
+    </div>
+    <div class="out" id="jOut"></div>
   </div>
 
   <!-- venn lab -->
@@ -162,11 +206,11 @@
       <div class="stack">
         <svg class="fig" id="dPmf" viewBox="0 0 420 240" role="img" aria-label="פונקציית ההסתברות"></svg>
         <svg class="fig" id="dCdf" viewBox="0 0 420 240" role="img" aria-label="הפונקציה המצטברת"></svg>
-        <div class="slider"><label for="dX">x</label><input type="range" id="dX" min="0" max="1" step="0.25" value="0"><output id="dXo">0</output></div>
+        <div class="slider"><label for="dX">t</label><input type="range" id="dX" min="0" max="1" step="0.25" value="0"><output id="dXo">0</output></div>
         <div class="read">
-          <div class="rc"><span class="k">Pr(X = x)</span><span class="v" id="dPx">–</span></div>
-          <div class="rc"><span class="k">F(x) = Pr(X ≤ x)</span><span class="v" id="dF">–</span></div>
-          <div class="rc"><span class="k">Pr(X &gt; x)</span><span class="v" id="dS">–</span></div>
+          <div class="rc"><span class="k">p(t) = Pr(X = t)</span><span class="v" id="dPx">–</span></div>
+          <div class="rc"><span class="k">F(t) = Pr(X ≤ t)</span><span class="v" id="dF">–</span></div>
+          <div class="rc"><span class="k">Pr(X &gt; t) = 1 − F(t)</span><span class="v" id="dS">–</span></div>
         </div>
       </div>
     </div>
